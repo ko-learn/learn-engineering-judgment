@@ -19,6 +19,8 @@ Pisahkan klaim agent menjadi tiga. Klaim yang sudah diuji: agent menjalankan ses
 
 Bukti yang baik ialah perintah dan keluarannya, bukan kalimat "sudah dites dan berjalan". Kamu harus bisa menjalankan perintah yang sama dan mendapat hasil yang sama. Dua hal yang sering lolos tanpa bukti: "semua tes lulus" tanpa jumlah tes, dan "nggak ada perubahan lain" tanpa diff.
 
+![Alur memverifikasi klaim agent](../../../assets/diagrams/verify-flow.svg)
+
 ```js
 function check(claim) {
   const evidence = claim.evidence ?? [];

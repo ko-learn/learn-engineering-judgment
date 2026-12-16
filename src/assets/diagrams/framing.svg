@@ -1,1 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#279b3a"/></marker></defs><path d="M179 205H219" stroke="#279b3a" stroke-width="2.5" fill="none" marker-end="url(#a)"/><path d="M379 205H419" stroke="#279b3a" stroke-width="2.5" fill="none" marker-end="url(#a)"/><path d="M579 205H619" stroke="#279b3a" stroke-width="2.5" fill="none" marker-end="url(#a)"/><rect x="25" y="160" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="100" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Permintaan</text><rect x="225" y="160" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="300" y="200" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Masalah di</text><text x="300" y="220" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">baliknya</text><rect x="425" y="160" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="500" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Kriteria selesai</text><rect x="625" y="160" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="700" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Solusi</text><text x="400" y="428" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#555">Bingkai masalah sebelum menulis kode</text></svg>
+<svg width="859pt" height="543pt"
+ viewBox="0.00 0.00 859.00 543.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 513.76)">
+<title>G</title>
+<text xml:space="preserve" text-anchor="middle" x="400.5" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Bingkai masalah sebelum menulis kode</text>
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M175.52,-299.28C175.52,-299.28 12.49,-299.28 12.49,-299.28 6.49,-299.28 0.49,-293.28 0.49,-287.28 0.49,-287.28 0.49,-232.08 0.49,-232.08 0.49,-226.08 6.49,-220.08 12.49,-220.08 12.49,-220.08 175.52,-220.08 175.52,-220.08 181.52,-220.08 187.52,-226.08 187.52,-232.08 187.52,-232.08 187.52,-287.28 187.52,-287.28 187.52,-293.28 181.52,-299.28 175.52,-299.28"/>
+<text xml:space="preserve" text-anchor="middle" x="94" y="-250.68" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Permintaan</text>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M411.44,-317.28C411.44,-317.28 252.57,-317.28 252.57,-317.28 246.57,-317.28 240.57,-311.28 240.57,-305.28 240.57,-305.28 240.57,-214.08 240.57,-214.08 240.57,-208.08 246.57,-202.08 252.57,-202.08 252.57,-202.08 411.44,-202.08 411.44,-202.08 417.44,-202.08 423.44,-208.08 423.44,-214.08 423.44,-214.08 423.44,-305.28 423.44,-305.28 423.44,-311.28 417.44,-317.28 411.44,-317.28"/>
+<text xml:space="preserve" text-anchor="middle" x="332" y="-268.68" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Masalah di</text>
+<text xml:space="preserve" text-anchor="middle" x="332" y="-232.68" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">baliknya</text>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M188.95,-259.68C200.09,-259.68 211.53,-259.68 222.85,-259.68"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="222.76,-263.88 234.76,-259.68 222.76,-255.48 222.76,-263.88"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M609.84,-317.28C609.84,-317.28 490.16,-317.28 490.16,-317.28 484.16,-317.28 478.16,-311.28 478.16,-305.28 478.16,-305.28 478.16,-214.08 478.16,-214.08 478.16,-208.08 484.16,-202.08 490.16,-202.08 490.16,-202.08 609.84,-202.08 609.84,-202.08 615.84,-202.08 621.84,-208.08 621.84,-214.08 621.84,-214.08 621.84,-305.28 621.84,-305.28 621.84,-311.28 615.84,-317.28 609.84,-317.28"/>
+<text xml:space="preserve" text-anchor="middle" x="550" y="-268.68" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Kriteria</text>
+<text xml:space="preserve" text-anchor="middle" x="550" y="-232.68" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">selesai</text>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M424.92,-259.68C436.7,-259.68 448.75,-259.68 460.48,-259.68"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="460.25,-263.88 472.25,-259.68 460.25,-255.48 460.25,-263.88"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M788.72,-299.28C788.72,-299.28 687.29,-299.28 687.29,-299.28 681.29,-299.28 675.29,-293.28 675.29,-287.28 675.29,-287.28 675.29,-232.08 675.29,-232.08 675.29,-226.08 681.29,-220.08 687.29,-220.08 687.29,-220.08 788.72,-220.08 788.72,-220.08 794.72,-220.08 800.72,-226.08 800.72,-232.08 800.72,-232.08 800.72,-287.28 800.72,-287.28 800.72,-293.28 794.72,-299.28 788.72,-299.28"/>
+<text xml:space="preserve" text-anchor="middle" x="738" y="-250.68" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Solusi</text>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M623.18,-259.68C634.43,-259.68 646.11,-259.68 657.52,-259.68"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="657.4,-263.88 669.4,-259.68 657.4,-255.48 657.4,-263.88"/>
+</g>
+</g>
+</svg>

@@ -1,1 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#279b3a"/></marker></defs><path d="M179 205H219" stroke="#279b3a" stroke-width="2.5" fill="none" marker-end="url(#a)"/><path d="M379 205H419" stroke="#279b3a" stroke-width="2.5" fill="none" marker-end="url(#a)"/><path d="M579 205H619" stroke="#279b3a" stroke-width="2.5" fill="none" marker-end="url(#a)"/><rect x="25" y="160" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="100" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Status</text><rect x="225" y="160" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="300" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Konteks</text><rect x="425" y="160" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="500" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Keputusan</text><rect x="625" y="160" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="700" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Konsekuensi</text><text x="400" y="428" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#555">Satu halaman, tersimpan bersama kode</text></svg>
+<svg width="878pt" height="553pt"
+ viewBox="0.00 0.00 878.00 553.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 524.57)">
+<title>G</title>
+<text xml:space="preserve" text-anchor="middle" x="410.11" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Satu halaman, tersimpan bersama kode</text>
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M112.09,-304.69C112.09,-304.69 12.35,-304.69 12.35,-304.69 6.35,-304.69 0.35,-298.69 0.35,-292.69 0.35,-292.69 0.35,-237.49 0.35,-237.49 0.35,-231.49 6.35,-225.49 12.35,-225.49 12.35,-225.49 112.09,-225.49 112.09,-225.49 118.09,-225.49 124.09,-231.49 124.09,-237.49 124.09,-237.49 124.09,-292.69 124.09,-292.69 124.09,-298.69 118.09,-304.69 112.09,-304.69"/>
+<text xml:space="preserve" text-anchor="middle" x="62.22" y="-256.09" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Status</text>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M316.42,-304.69C316.42,-304.69 190.03,-304.69 190.03,-304.69 184.03,-304.69 178.03,-298.69 178.03,-292.69 178.03,-292.69 178.03,-237.49 178.03,-237.49 178.03,-231.49 184.03,-225.49 190.03,-225.49 190.03,-225.49 316.42,-225.49 316.42,-225.49 322.42,-225.49 328.42,-231.49 328.42,-237.49 328.42,-237.49 328.42,-292.69 328.42,-292.69 328.42,-298.69 322.42,-304.69 316.42,-304.69"/>
+<text xml:space="preserve" text-anchor="middle" x="253.22" y="-256.09" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Konteks</text>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M125.37,-265.09C136.69,-265.09 148.71,-265.09 160.67,-265.09"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="160.32,-269.29 172.32,-265.09 160.32,-260.89 160.32,-269.29"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M548.57,-304.69C548.57,-304.69 393.87,-304.69 393.87,-304.69 387.87,-304.69 381.87,-298.69 381.87,-292.69 381.87,-292.69 381.87,-237.49 381.87,-237.49 381.87,-231.49 387.87,-225.49 393.87,-225.49 393.87,-225.49 548.57,-225.49 548.57,-225.49 554.57,-225.49 560.57,-231.49 560.57,-237.49 560.57,-237.49 560.57,-292.69 560.57,-292.69 560.57,-298.69 554.57,-304.69 548.57,-304.69"/>
+<text xml:space="preserve" text-anchor="middle" x="471.22" y="-256.09" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Keputusan</text>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M329.77,-265.09C340.93,-265.09 352.6,-265.09 364.24,-265.09"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="364.09,-269.29 376.09,-265.09 364.09,-260.89 364.09,-269.29"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M807.91,-304.69C807.91,-304.69 626.53,-304.69 626.53,-304.69 620.53,-304.69 614.53,-298.69 614.53,-292.69 614.53,-292.69 614.53,-237.49 614.53,-237.49 614.53,-231.49 620.53,-225.49 626.53,-225.49 626.53,-225.49 807.91,-225.49 807.91,-225.49 813.91,-225.49 819.91,-231.49 819.91,-237.49 819.91,-237.49 819.91,-292.69 819.91,-292.69 819.91,-298.69 813.91,-304.69 807.91,-304.69"/>
+<text xml:space="preserve" text-anchor="middle" x="717.22" y="-256.09" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Konsekuensi</text>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M562.04,-265.09C573.4,-265.09 585.16,-265.09 596.89,-265.09"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="596.86,-269.29 608.86,-265.09 596.86,-260.89 596.86,-269.29"/>
+</g>
+</g>
+</svg>

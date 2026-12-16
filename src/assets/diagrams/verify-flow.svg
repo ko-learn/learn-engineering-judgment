@@ -1,0 +1,45 @@
+<svg width="894pt" height="562pt"
+ viewBox="0.00 0.00 894.00 562.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 533.42)">
+<title>G</title>
+<text xml:space="preserve" text-anchor="middle" x="417.97" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Tanpa bukti yang bisa diulang, klaim belum teruji</text>
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M185.86,-309.11C185.86,-309.11 12.01,-309.11 12.01,-309.11 6.01,-309.11 0.01,-303.11 0.01,-297.11 0.01,-297.11 0.01,-241.91 0.01,-241.91 0.01,-235.91 6.01,-229.91 12.01,-229.91 12.01,-229.91 185.86,-229.91 185.86,-229.91 191.86,-229.91 197.86,-235.91 197.86,-241.91 197.86,-241.91 197.86,-297.11 197.86,-297.11 197.86,-303.11 191.86,-309.11 185.86,-309.11"/>
+<text xml:space="preserve" text-anchor="middle" x="98.94" y="-260.51" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Klaim agent</text>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M388.28,-327.11C388.28,-327.11 263.59,-327.11 263.59,-327.11 257.59,-327.11 251.59,-321.11 251.59,-315.11 251.59,-315.11 251.59,-223.91 251.59,-223.91 251.59,-217.91 257.59,-211.91 263.59,-211.91 263.59,-211.91 388.28,-211.91 388.28,-211.91 394.28,-211.91 400.28,-217.91 400.28,-223.91 400.28,-223.91 400.28,-315.11 400.28,-315.11 400.28,-321.11 394.28,-327.11 388.28,-327.11"/>
+<text xml:space="preserve" text-anchor="middle" x="325.94" y="-278.51" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Minta</text>
+<text xml:space="preserve" text-anchor="middle" x="325.94" y="-242.51" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">perintah</text>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M199.28,-269.51C210.75,-269.51 222.4,-269.51 233.76,-269.51"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="233.58,-273.71 245.58,-269.51 233.58,-265.31 233.58,-273.71"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M597.62,-327.11C597.62,-327.11 466.26,-327.11 466.26,-327.11 460.26,-327.11 454.26,-321.11 454.26,-315.11 454.26,-315.11 454.26,-223.91 454.26,-223.91 454.26,-217.91 460.26,-211.91 466.26,-211.91 466.26,-211.91 597.62,-211.91 597.62,-211.91 603.62,-211.91 609.62,-217.91 609.62,-223.91 609.62,-223.91 609.62,-315.11 609.62,-315.11 609.62,-321.11 603.62,-327.11 597.62,-327.11"/>
+<text xml:space="preserve" text-anchor="middle" x="531.94" y="-278.51" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Jalankan</text>
+<text xml:space="preserve" text-anchor="middle" x="531.94" y="-242.51" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">sendiri</text>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M401.74,-269.51C413.1,-269.51 424.95,-269.51 436.66,-269.51"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="436.52,-273.71 448.52,-269.51 436.52,-265.31 436.52,-273.71"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M823.96,-327.11C823.96,-327.11 675.92,-327.11 675.92,-327.11 669.92,-327.11 663.92,-321.11 663.92,-315.11 663.92,-315.11 663.92,-223.91 663.92,-223.91 663.92,-217.91 669.92,-211.91 675.92,-211.91 675.92,-211.91 823.96,-211.91 823.96,-211.91 829.96,-211.91 835.96,-217.91 835.96,-223.91 835.96,-223.91 835.96,-315.11 835.96,-315.11 835.96,-321.11 829.96,-327.11 823.96,-327.11"/>
+<text xml:space="preserve" text-anchor="middle" x="749.94" y="-278.51" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Cocokkan</text>
+<text xml:space="preserve" text-anchor="middle" x="749.94" y="-242.51" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">keluaran</text>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M610.92,-269.51C622.47,-269.51 634.51,-269.51 646.47,-269.51"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="646.12,-273.71 658.12,-269.51 646.12,-265.31 646.12,-273.71"/>
+</g>
+</g>
+</svg>

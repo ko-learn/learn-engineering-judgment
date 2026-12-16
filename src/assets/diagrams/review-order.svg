@@ -1,1 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#279b3a"/></marker></defs><path d="M179 107.5H219" stroke="#279b3a" stroke-width="2.5" fill="none" marker-end="url(#a)"/><path d="M379 107.5H419" stroke="#279b3a" stroke-width="2.5" fill="none" marker-end="url(#a)"/><path d="M579 107.5H619" stroke="#279b3a" stroke-width="2.5" fill="none" marker-end="url(#a)"/><path d="M700 156.5V205H100V251.5" stroke="#279b3a" stroke-width="2.5" fill="none" marker-end="url(#a)"/><rect x="25" y="62.5" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="100" y="112.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Tujuan</text><rect x="225" y="62.5" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="300" y="112.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Kebenaran</text><rect x="425" y="62.5" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="500" y="112.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Desain</text><rect x="625" y="62.5" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="700" y="112.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Tes</text><rect x="25" y="257.5" width="150" height="90" rx="12" fill="#e2f8e6" stroke="#279b3a" stroke-width="2"/><text x="100" y="307.5" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="600" fill="#1b1b1f">Gaya</text><text x="400" y="428" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="15" fill="#555">Dari yang paling mahal kalau salah ke yang paling murah</text></svg>
+<svg width="930pt" height="583pt"
+ viewBox="0.00 0.00 930.00 583.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 554.16)">
+<title>G</title>
+<text xml:space="preserve" text-anchor="middle" x="436.4" y="-10.6" font-family="Inter, Arial, sans-serif" font-size="22.00" fill="#555555">Dari yang paling mahal kalau salah ke yang paling murah</text>
+<g id="node1" class="node">
+<title>n0</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M123.5,-319.48C123.5,-319.48 12.12,-319.48 12.12,-319.48 6.12,-319.48 0.12,-313.48 0.12,-307.48 0.12,-307.48 0.12,-252.28 0.12,-252.28 0.12,-246.28 6.12,-240.28 12.12,-240.28 12.12,-240.28 123.5,-240.28 123.5,-240.28 129.5,-240.28 135.5,-246.28 135.5,-252.28 135.5,-252.28 135.5,-307.48 135.5,-307.48 135.5,-313.48 129.5,-319.48 123.5,-319.48"/>
+<text xml:space="preserve" text-anchor="middle" x="67.81" y="-270.88" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Tujuan</text>
+</g>
+<g id="node2" class="node">
+<title>n1</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M357.97,-319.48C357.97,-319.48 201.65,-319.48 201.65,-319.48 195.65,-319.48 189.65,-313.48 189.65,-307.48 189.65,-307.48 189.65,-252.28 189.65,-252.28 189.65,-246.28 195.65,-240.28 201.65,-240.28 201.65,-240.28 357.97,-240.28 357.97,-240.28 363.97,-240.28 369.97,-246.28 369.97,-252.28 369.97,-252.28 369.97,-307.48 369.97,-307.48 369.97,-313.48 363.97,-319.48 357.97,-319.48"/>
+<text xml:space="preserve" text-anchor="middle" x="279.81" y="-270.88" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Kebenaran</text>
+</g>
+<g id="edge1" class="edge">
+<title>n0&#45;&gt;n1</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M136.99,-279.88C148.27,-279.88 160.2,-279.88 172.16,-279.88"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="171.88,-284.08 183.88,-279.88 171.88,-275.68 171.88,-284.08"/>
+</g>
+<g id="node3" class="node">
+<title>n2</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M545.66,-319.48C545.66,-319.48 435.96,-319.48 435.96,-319.48 429.96,-319.48 423.96,-313.48 423.96,-307.48 423.96,-307.48 423.96,-252.28 423.96,-252.28 423.96,-246.28 429.96,-240.28 435.96,-240.28 435.96,-240.28 545.66,-240.28 545.66,-240.28 551.66,-240.28 557.66,-246.28 557.66,-252.28 557.66,-252.28 557.66,-307.48 557.66,-307.48 557.66,-313.48 551.66,-319.48 545.66,-319.48"/>
+<text xml:space="preserve" text-anchor="middle" x="490.81" y="-270.88" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Desain</text>
+</g>
+<g id="edge2" class="edge">
+<title>n1&#45;&gt;n2</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M371.26,-279.88C382.83,-279.88 394.62,-279.88 406.07,-279.88"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="405.99,-284.08 417.99,-279.88 405.99,-275.68 405.99,-284.08"/>
+</g>
+<g id="node4" class="node">
+<title>n3</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M692.67,-319.48C692.67,-319.48 622.95,-319.48 622.95,-319.48 616.95,-319.48 610.95,-313.48 610.95,-307.48 610.95,-307.48 610.95,-252.28 610.95,-252.28 610.95,-246.28 616.95,-240.28 622.95,-240.28 622.95,-240.28 692.67,-240.28 692.67,-240.28 698.67,-240.28 704.67,-246.28 704.67,-252.28 704.67,-252.28 704.67,-307.48 704.67,-307.48 704.67,-313.48 698.67,-319.48 692.67,-319.48"/>
+<text xml:space="preserve" text-anchor="middle" x="657.81" y="-270.88" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Tes</text>
+</g>
+<g id="edge3" class="edge">
+<title>n2&#45;&gt;n3</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M558.92,-279.88C570.18,-279.88 581.83,-279.88 593,-279.88"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="592.93,-284.08 604.93,-279.88 592.93,-275.68 592.93,-284.08"/>
+</g>
+<g id="node5" class="node">
+<title>n4</title>
+<path fill="#e2f8e6" stroke="#279b3a" stroke-width="3" d="M860.66,-319.48C860.66,-319.48 770.96,-319.48 770.96,-319.48 764.96,-319.48 758.96,-313.48 758.96,-307.48 758.96,-307.48 758.96,-252.28 758.96,-252.28 758.96,-246.28 764.96,-240.28 770.96,-240.28 770.96,-240.28 860.66,-240.28 860.66,-240.28 866.66,-240.28 872.66,-246.28 872.66,-252.28 872.66,-252.28 872.66,-307.48 872.66,-307.48 872.66,-313.48 866.66,-319.48 860.66,-319.48"/>
+<text xml:space="preserve" text-anchor="middle" x="815.81" y="-270.88" font-family="Inter, Arial, sans-serif" font-size="30.00" fill="#1b1b1f">Gaya</text>
+</g>
+<g id="edge4" class="edge">
+<title>n3&#45;&gt;n4</title>
+<path fill="none" stroke="#279b3a" stroke-width="3" d="M706.04,-279.88C717.2,-279.88 729.36,-279.88 741.37,-279.88"/>
+<polygon fill="#279b3a" stroke="#279b3a" stroke-width="3" points="741.02,-284.08 753.02,-279.88 741.02,-275.68 741.02,-284.08"/>
+</g>
+</g>
+</svg>
