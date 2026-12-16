@@ -1,45 +1,45 @@
 ---
-title: Catatan Keputusan Arsitektur (ADR)
-description: Mencatat keputusan teknis penting dalam ADR pendek berisi status, konteks, keputusan, dan konsekuensi, supaya orang yang datang belakangan tahu kenapa sistem dibuat begini.
+title: "Architecture Decision Records (ADR)"
+description: "Record important technical decisions in a short ADR with a status, context, decision, and consequences, so people who arrive later know why the system is built the way it is."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Enam bulan setelah sebuah keputusan dibuat, hampir nggak ada yang ingat alasannya. Anggota baru bertanya "kenapa kita pakai Redis, bukan Postgres?", dan jawabannya hilang bersama orang yang sudah pindah tim. ADR (architecture decision record) ialah catatan pendek yang menyelamatkan alasan itu.
+Six months after a decision is made, almost nobody remembers the reason. A new member asks "why do we use Redis instead of Postgres?", and the answer left with the people who moved to another team. An ADR (architecture decision record) is a short note that saves that reason.
 
-![Ilustrasi untuk bab Catatan Keputusan Arsitektur (ADR)](../../../assets/chapter-art/decisions-adr.svg)
+![Illustration for the chapter Architecture Decision Records (ADR)](../../../assets/chapter-art/decisions-adr.svg)
 
-## Apa isi sebuah ADR
+## What goes in an ADR
 
-ADR yang baik pendek, satu halaman, dan selalu punya empat bagian. Status menyebut apakah keputusan ini diusulkan, diterima, atau digantikan. Konteks menjelaskan situasi dan tekanan yang membuat keputusan perlu diambil. Keputusan menyatakan apa yang dipilih dalam kalimat aktif. Konsekuensi mencatat apa yang jadi lebih mudah dan apa yang jadi lebih sulit sesudahnya, termasuk sisi buruknya.
+A good ADR is short, one page, and always has four parts. Status says whether the decision is proposed, accepted, or superseded. Context explains the situation and the pressures that made the decision necessary. Decision states what was chosen in active sentences. Consequences note what becomes easier and what becomes harder afterward, including the downsides.
 
-![Empat bagian sebuah ADR](../../../assets/diagrams/adr-parts.svg)
+![The four parts of an ADR](../../../assets/diagrams/adr-parts.svg)
 
-Berikut contoh ADR lengkap. Simpan sebagai berkas di repositori, misalnya di folder `docs/adr`, supaya ikut versi kode dan ditinjau lewat pull request seperti perubahan lainnya.
+Here is a complete ADR example. Keep it as a file in the repository, for example in a `docs/adr` folder, so it versions with the code and is reviewed through a pull request like any other change.
 
 ```md title="adr-001.md"
-# ADR 001: Antrean pesan untuk pengiriman email
+# ADR 001: Message queue for sending email
 
 ## Status
-Diterima, 2026-03-10
+Accepted, 2026-03-10
 
-## Konteks
-Pengiriman email konfirmasi dilakukan langsung di request checkout. Saat layanan email lambat, checkout ikut lambat dan p95 naik di atas 3 detik. Beban sekitar 40 pesanan per menit, dengan puncak 3 kali lipat.
+## Context
+Confirmation emails are sent directly inside the checkout request. When the email service is slow, checkout gets slow too and p95 goes above 3 seconds. The load is about 40 orders per minute, with a peak of 3 times that.
 
-## Keputusan
-Kita memasukkan pekerjaan email ke antrean dan memprosesnya dengan satu worker terpisah. Checkout hanya menaruh pesan dan langsung menjawab.
+## Decision
+We put the email work into a queue and process it with one separate worker. Checkout only drops a message and answers right away.
 
-## Konsekuensi
-Checkout jadi cepat dan tahan terhadap layanan email yang mati. Email bisa terlambat beberapa detik. Kita perlu memantau kedalaman antrean dan memastikan pengiriman idempoten.
+## Consequences
+Checkout becomes fast and survives a dead email service. Emails can be a few seconds late. We need to watch the queue depth and make sure sending is idempotent.
 ```
 
-Berkas itu bukan dokumen panjang. Dua sampai lima kalimat per bagian sudah cukup. Nilainya ada di keberadaannya, bukan di ketebalannya.
+That file isn't a long document. Two to five sentences per part is enough. The value is in its existence, not its thickness.
 
-## Memeriksa strukturnya
+## Checking the structure
 
-Karena formatnya tetap, strukturnya bisa diperiksa dengan perintah sederhana. Perintah ini menghitung jumlah judul tingkat dua, yang seharusnya empat: Status, Konteks, Keputusan, dan Konsekuensi.
+Because the format is fixed, the structure can be checked with a simple command. This command counts the second-level headings, which should be four: Status, Context, Decision, and Consequences.
 
 ```bash
 grep -c '^## ' adr-001.md
@@ -49,25 +49,25 @@ grep -c '^## ' adr-001.md
 4
 ```
 
-Pemeriksaan seperti ini bisa dipasang di CI supaya setiap ADR baru lengkap. Tim yang membiasakan templat tetap jarang menulis ADR yang bolong.
+A check like this can be put in CI so every new ADR is complete. Teams that get used to a fixed template rarely write ADRs with holes in them.
 
-## Kapan menulis ADR
+## When to write an ADR
 
-Jangan menulis ADR untuk setiap keputusan. Tulis untuk keputusan yang sulit dibatalkan atau yang akan dipertanyakan orang: memilih database, pola komunikasi antar-layanan, kerangka kerja, atau batas modul. Pertanyaan pemandu: kalau orang baru bertanya "kenapa begini?" enam bulan lagi, apakah jawabannya layak ditulis? Kalau ya, tulis.
+Don't write an ADR for every decision. Write one for decisions that are hard to undo or that people will question: choosing a database, the communication pattern between services, a framework, or module boundaries. A guiding question: if a new person asks "why is it like this?" in six months, is the answer worth writing down? If yes, write it.
 
-## ADR nggak pernah dihapus
+## ADRs are never deleted
 
-Saat keputusan berubah, jangan mengedit ADR lama. Tulis ADR baru yang menyatakan "menggantikan ADR 001", dan ubah status ADR lama menjadi digantikan. Dengan begitu riwayat berpikir tetap utuh, dan kamu bisa melihat bahwa keputusan lama dulu masuk akal pada konteksnya, bukan sebuah kesalahan.
+When a decision changes, don't edit the old ADR. Write a new ADR that says "supersedes ADR 001", and change the old ADR's status to superseded. That way the history of thinking stays whole, and you can see that the old decision made sense in its context, rather than being a mistake.
 
-Sertakan opsi yang ditolak beserta alasannya. Bagian ini paling berguna saat seseorang mengusulkan ulang opsi yang sudah pernah dipertimbangkan, karena kamu bisa menunjuk catatan, bukan mengulang debat.
+Include the options that were rejected, with the reasons. This part is most useful when someone proposes again an option that was already considered, because you can point to the record instead of repeating the debate.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Agent bisa membuat draf ADR dari diskusi atau diff dengan cepat. Tugasmu memeriksa bagian konteks dan konsekuensi, karena di situ agent cenderung menulis hal umum yang terdengar benar. Minta angka dan kendala nyata proyekmu, dan pastikan sisi buruk keputusan ikut tertulis.
+<Aside type="tip" title="If an AI agent does the work">
+An agent can draft an ADR quickly from a discussion or a diff. Your job is to check the context and consequences, because that is where the agent tends to write generic things that sound right. Ask for your project's real numbers and constraints, and make sure the downsides of the decision are written down.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- ADR ialah catatan pendek satu halaman yang menyimpan alasan sebuah keputusan teknis.
-- Empat bagian tetap: status, konteks, keputusan, dan konsekuensi, termasuk sisi buruknya.
-- Tulis untuk keputusan yang sulit dibatalkan atau akan dipertanyakan, bukan untuk semua keputusan.
-- Jangan mengedit ADR lama. Tulis yang baru dan tandai yang lama sebagai digantikan.
+- An ADR is a short one-page note that keeps the reason for a technical decision.
+- Four fixed parts: status, context, decision, and consequences, including the downsides.
+- Write one for decisions that are hard to undo or will be questioned, not for every decision.
+- Don't edit an old ADR. Write a new one and mark the old one as superseded.

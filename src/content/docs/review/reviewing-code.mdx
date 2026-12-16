@@ -1,53 +1,53 @@
 ---
-title: Mereview Kode dengan Berguna
-description: Menentukan apa yang layak diperiksa saat review, dari kebenaran sampai keterbacaan, memakai daftar periksa berurutan, dan menjaga review kecil dan cepat supaya benar-benar menangkap masalah.
+title: "Reviewing Code Usefully"
+description: "Decide what is worth checking in a review, from correctness to readability, use an ordered checklist, and keep reviews small and quick so they really catch problems."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Review kode ialah salah satu kebiasaan paling berpengaruh dalam tim. Tapi review yang buruk, yang cuma mengomentari spasi atau langsung menyetujui diff besar, memberi rasa aman palsu. Review yang baik tahu apa yang dicari dan dalam urutan apa.
+Code review is one of the most influential habits in a team. But a bad review, one that only comments on spacing or approves a huge diff right away, gives a false sense of safety. A good review knows what to look for and in what order.
 
-![Ilustrasi untuk bab Mereview Kode dengan Berguna](../../../assets/chapter-art/review-reviewing-code.svg)
+![Illustration for the chapter Reviewing Code Usefully](../../../assets/chapter-art/review-reviewing-code.svg)
 
-## Urutan yang masuk akal
+## A sensible order
 
-Mulai dari hal yang paling mahal kalau salah, turun ke yang paling murah. Pertama, apakah perubahan ini memecahkan masalah yang dimaksud? Baca deskripsinya dulu, baru kodenya. Kedua, apakah benar: kasus tepi, penanganan kegagalan, dan keamanan. Ketiga, apakah desainnya cocok dengan sisa sistem: nama, batas modul, dan duplikasi. Keempat, apakah ada tes yang akan gagal kalau perilakunya rusak. Terakhir, gaya dan keterbacaan, yang idealnya sudah ditangani formatter dan linter, bukan manusia.
+Start from what is most expensive when wrong, and work down to what is cheapest. First, does this change solve the intended problem? Read the description first, then the code. Second, is it correct: edge cases, failure handling, and security. Third, does the design fit the rest of the system: names, module boundaries, and duplication. Fourth, is there a test that will fail if the behavior breaks. Last, style and readability, which ideally are already handled by a formatter and linter, not by a human.
 
-![Urutan memeriksa sebuah perubahan](../../../assets/diagrams/review-order.svg)
+![The order for checking a change](../../../assets/diagrams/review-order.svg)
 
-Urutan ini mencegah kesalahan umum: menghabiskan seluruh energi pada nama variabel sementara celah keamanan lolos.
+This order prevents a common mistake: spending all your energy on variable names while a security hole gets through.
 
-## Apa yang dicari di dalam diff
+## What to look for in the diff
 
-Beberapa pola yang layak selalu dicurigai: input dari luar yang langsung dipakai tanpa validasi, kueri database di dalam perulangan, error yang ditelan diam-diam, perubahan yang menyentuh data pengguna tanpa tes, dan konfigurasi atau rahasia yang ikut ter-commit. Tabel berikut merangkum tiga di antaranya, lengkap dengan contoh baris yang biasanya muncul di diff. Pola seperti ini bisa dicari otomatis dengan linter, sehingga perhatianmu bebas untuk hal yang butuh penilaian.
+A few patterns are worth being suspicious of every time: outside input used directly with no validation, database queries inside a loop, errors swallowed silently, changes that touch user data with no tests, and config or secrets that got committed. The table below sums up three of them, with example lines that usually show up in a diff. Patterns like these can be searched for automatically with a linter, which frees your attention for things that need judgment.
 
-| Pola di diff | Contoh baris | Kenapa berbahaya |
+| Pattern in the diff | Example line | Why it is dangerous |
 | --- | --- | --- |
-| SQL dirangkai dari string | `db.query("SELECT ... WHERE id = " + req.query.id)` | Membuka celah SQL injection |
-| Error ditelan | `catch (e) {}` | Kegagalan hilang tanpa jejak, data bisa tersimpan setengah jalan |
-| Rahasia ter-commit | `const key = "sk_live_abc123"` | Kunci bocor ke riwayat repositori |
+| SQL built from strings | `db.query("SELECT ... WHERE id = " + req.query.id)` | Opens the door to SQL injection |
+| Error swallowed | `catch (e) {}` | The failure disappears without a trace, data can be saved halfway |
+| Secret committed | `const key = "sk_live_abc123"` | The key leaks into the repository history |
 
-Ketiga pola itu serius dan layak memblokir penggabungan. Perhatikan bahwa yang paling berharga dari review bukan menemukan salah ketik, tapi menangkap hal yang baru terasa mahal beberapa minggu kemudian.
+All three patterns are serious and worth blocking the merge. Notice that the most valuable thing a review does isn't finding typos, but catching what only becomes expensive a few weeks later.
 
-## Ukuran menentukan kualitas
+## Size decides quality
 
-Penelitian dan pengalaman sama-sama menunjukkan: makin besar diff, makin dangkal review. Orang yang melihat empat ratus baris cenderung menyetujui dengan cepat, tapi sepuluh baris diperiksa teliti. Kalau kamu penulisnya, pecah perubahan jadi bagian kecil yang masing-masing punya satu tujuan. Kalau kamu pereviewnya dan diff terlalu besar, mintalah dipecah. Itu bukan sikap menyulitkan, tapi cara menjaga kualitas.
+Research and experience both show it: the bigger the diff, the shallower the review. A person who sees four hundred lines tends to approve quickly, but ten lines get checked carefully. If you are the author, split the change into small parts that each have one purpose. If you are the reviewer and the diff is too big, ask for it to be split. That isn't being difficult, it is a way of keeping quality up.
 
-Review juga perlu cepat. Diff yang menunggu dua hari memblokir penulisnya dan memaksanya berpindah konteks. Tetapkan kebiasaan tim, misalnya merespons dalam satu hari kerja.
+Reviews also need to be quick. A diff that waits two days blocks its author and forces a context switch. Set a team habit, for example responding within one working day.
 
-## Pahami sebelum menyetujui
+## Understand before approving
 
-Persetujuan berarti kamu ikut bertanggung jawab. Kalau ada bagian yang nggak kamu pahami, katakan, jangan menyetujui supaya cepat. Menyetujui kode yang nggak kamu mengerti ialah cara terbaik membuat review jadi formalitas.
+Approving means you share the responsibility. If there is a part you don't understand, say so, and don't approve just to be quick. Approving code you don't understand is the best way to turn a review into a formality.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Diff buatan agent sering besar dan rapi, sehingga mudah disetujui sekilas. Perlakukan lebih ketat: jalankan tesnya sendiri, cari file yang diubah di luar permintaan, dan periksa apakah ada tes yang dilemahkan atau dihapus supaya hasilnya hijau. Diff yang rapi bukan bukti diff yang benar.
+<Aside type="tip" title="If an AI agent does the work">
+An agent's diffs are often big and tidy, so they are easy to approve at a glance. Treat them more strictly: run the tests yourself, look for files changed outside the request, and check whether any test was weakened or deleted to turn the result green. A tidy diff isn't proof of a correct diff.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Review dari yang paling mahal ke yang paling murah: tujuan, kebenaran, desain, tes, lalu gaya.
-- Otomatiskan yang bisa diotomatiskan, dan fokuskan perhatian manusia pada hal yang butuh penilaian.
-- Diff besar menghasilkan review dangkal, jadi pecah perubahan jadi bagian kecil dan tinjau dengan cepat.
-- Menyetujui berarti ikut bertanggung jawab, termasuk untuk diff buatan agent.
+- Review from the most expensive to the cheapest: the goal, correctness, design, tests, then style.
+- Automate what can be automated, and focus human attention on what needs judgment.
+- A big diff gets a shallow review, so split changes into small parts and review them quickly.
+- Approving means sharing responsibility, including for agent-written diffs.

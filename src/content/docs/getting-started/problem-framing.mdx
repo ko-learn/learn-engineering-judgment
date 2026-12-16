@@ -1,52 +1,52 @@
 ---
-title: Membingkai Masalah
-description: Menggeser pertanyaan dari "bagaimana membangunnya" ke "masalah apa yang sebenarnya dipecahkan", dengan pernyataan masalah yang bisa diuji, kriteria selesai, dan batas yang jelas.
+title: "Framing the Problem"
+description: "Shift the question from \"how do we build it\" to \"what problem are we really solving\", with a testable problem statement, a definition of done, and clear limits."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Developer pemula biasanya diukur dari seberapa cepat tiket selesai. Developer senior diukur dari seberapa sering tiket yang dikerjakannya memang layak dikerjakan. Selisihnya ada di satu kebiasaan: membingkai masalah sebelum menulis kode.
+Beginner developers are usually measured by how fast tickets get done. Senior developers are measured by how often the tickets they work on were worth working on. The difference lies in one habit: framing the problem before writing code.
 
-![Ilustrasi untuk bab Membingkai Masalah](../../../assets/chapter-art/getting-started-problem-framing.svg)
+![Illustration for the chapter Framing the Problem](../../../assets/chapter-art/getting-started-problem-framing.svg)
 
-## Permintaan bukan masalah
+## A request is not a problem
 
-Permintaan datang dalam bentuk solusi: "tambahkan tombol ekspor ke Excel di halaman laporan". Itu sudah keputusan desain yang dibuat orang lain, dengan informasi yang kamu belum punya. Masalah di baliknya mungkin "tim keuangan perlu mengirim angka bulanan ke auditor", dan itu bisa dipecahkan dengan cara yang jauh lebih murah, misalnya laporan terjadwal lewat email.
+Requests arrive in the form of a solution: "add an Excel export button to the report page". That is already a design decision made by someone else, with information you don't have. The problem behind it may be "the finance team needs to send monthly numbers to the auditor", and that can be solved in a much cheaper way, for example a scheduled report by email.
 
-![Dari permintaan ke solusi lewat masalah](../../../assets/diagrams/framing.svg)
+![From request to solution through the problem](../../../assets/diagrams/framing.svg)
 
-Kalau kamu langsung membangun tombolnya, kamu mengerjakan tiket dengan benar tapi bisa saja memecahkan masalah yang salah. Bingkai ulang dulu dengan tiga pertanyaan: siapa yang mengalami masalah ini, apa yang mereka coba capai, dan apa yang terjadi kalau kita nggak melakukan apa-apa.
+If you go straight to building the button, you are doing the ticket right but may be solving the wrong problem. Reframe first with three questions: who has this problem, what are they trying to achieve, and what happens if we do nothing?
 
-## Pernyataan masalah yang bisa diuji
+## A testable problem statement
 
-Pernyataan masalah yang baik menyebut siapa, apa yang sulit, dan bagaimana kita tahu sudah teratasi. Tabel ini bisa kamu salin sebagai templat bingkai. Isinya contoh untuk permintaan tombol ekspor tadi.
+A good problem statement says who, what is hard, and how we will know it is solved. You can copy this table as a framing template. It holds an example for the export button request above.
 
-| Bagian | Contoh isinya | Kalau kosong |
+| Part | Example content | If it is empty |
 | --- | --- | --- |
-| Siapa | tim keuangan | Kamu membangun untuk "pengguna" yang abstrak |
-| Rasa sakit | menyalin angka bulanan ke email auditor secara manual, 2 jam tiap bulan | Nggak ada alasan untuk menilai apakah masalah ini layak |
-| Selesai kalau | auditor menerima laporan otomatis tanggal 1 tanpa campur tangan manusia | Proyek nggak pernah berakhir |
-| Nggak dikerjakan | ekspor bebas untuk semua halaman | Cakupan melebar tanpa terasa |
+| Who | the finance team | You build for an abstract "user" |
+| Pain | manually copying monthly numbers into the auditor's email, 2 hours each month | There is no reason to judge whether this problem is worth it |
+| Done when | the auditor gets a report automatically on the 1st with no human involved | The project never ends |
+| Not doing | free export for every page | The scope widens without anyone noticing |
 
-Empat bagian itu masing-masing punya fungsi. Bagian siapa mencegah kamu membangun untuk "pengguna" yang abstrak. Rasa sakit yang diukur, seperti dua jam tiap bulan, memberi alasan untuk menilai apakah masalah ini layak. Kriteria selesai mencegah proyek yang nggak pernah berakhir. Dan bagian yang sengaja nggak dikerjakan menetapkan batas, yang sering lebih menentukan daripada daftar fitur.
+Each of those four parts has a job. The who part keeps you from building for an abstract "user". Measured pain, like two hours a month, gives a reason to judge whether the problem is worth solving. The definition of done prevents a project that never ends. And the part about what is deliberately not being done sets the boundary, which often decides more than the feature list.
 
-## Cari akar, jangan berhenti di gejala
+## Find the root, don't stop at the symptom
 
-Teknik lima kali kenapa membantu: dari "laporan lambat" tanya kenapa sampai kamu menemukan hal yang bisa diubah. Laporan lambat karena query berat, query berat karena tabel nggak punya indeks, tabel nggak punya indeks karena nggak ada yang meninjau skema. Perbaikan di lapisan paling bawah yang masih ada dalam kendalimu biasanya paling awet. Tapi berhenti saat jawabannya sudah di luar kendalimu, jangan sampai menyalahkan "budaya perusahaan" untuk masalah yang bisa diselesaikan dengan satu indeks.
+The five whys technique helps: from "the report is slow", ask why until you find something you can change. The report is slow because the query is heavy, the query is heavy because the table has no index, the table has no index because nobody reviews the schema. A fix at the lowest layer that is still within your control usually lasts the longest. But stop when the answer is out of your control, and don't blame "company culture" for a problem one index could solve.
 
-## Biaya diam
+## The cost of doing nothing
 
-Pertanyaan yang sering terlupa: bagaimana kalau kita nggak melakukan apa-apa? Kalau jawabannya "tim keuangan tetap menyalin dua jam sebulan", itu masalah nyata tapi kecil. Kalau jawabannya "auditor menolak laporan dan perusahaan kena denda", prioritasnya berubah drastis. Membandingkan biaya masalah dengan biaya solusi ialah inti dari menilai apakah sebuah pekerjaan layak diambil.
+A question that is often forgotten: what if we do nothing? If the answer is "the finance team keeps copying two hours a month", that is a real but small problem. If the answer is "the auditor rejects the report and the company is fined", the priority changes drastically. Comparing the cost of the problem with the cost of the solution is the core of judging whether a piece of work is worth taking.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Agent akan dengan senang hati membangun apa pun yang kamu minta, termasuk solusi untuk masalah yang salah. Sebelum memberi tugas, tulis tiga baris: siapa yang terdampak, apa kriteria selesai, dan apa yang nggak dikerjakan. Tempel ketiganya di awal prompt supaya agent punya batas yang sama denganmu.
+<Aside type="tip" title="If an AI agent does the work">
+An agent will happily build whatever you ask for, including a solution to the wrong problem. Before handing over a task, write three lines: who is affected, what the definition of done is, and what isn't being done. Paste all three at the start of the prompt so the agent has the same limits you do.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Permintaan sering sudah berbentuk solusi. Gali masalah di baliknya sebelum membangun.
-- Pernyataan masalah yang baik menyebut siapa, rasa sakitnya yang terukur, kriteria selesai, dan apa yang nggak dikerjakan.
-- Lima kali kenapa membantu menemukan akar, dan berhenti saat jawabannya di luar kendalimu.
-- Bandingkan biaya masalah dengan biaya solusi, termasuk biaya kalau nggak melakukan apa-apa.
+- Requests often come already shaped as a solution. Dig out the problem behind them before building.
+- A good problem statement names who, the measured pain, the definition of done, and what isn't being done.
+- Five whys helps find the root, and stop when the answer is out of your control.
+- Compare the cost of the problem with the cost of the solution, including the cost of doing nothing.

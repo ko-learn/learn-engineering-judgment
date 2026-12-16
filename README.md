@@ -1,6 +1,6 @@
 # Learn Engineering Judgment
 
-An Indonesian-language website: Keputusan dan kerja tim. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
+An English-language website: Keputusan dan kerja tim. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
 
 Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The site is published at https://ko-learn.github.io/learn-engineering-judgment/.
 
@@ -23,12 +23,12 @@ The lessons are located in `src/content/docs/`, with one folder per section:
 
 | Folder | Topics |
 |---|---|
-| `getting-started/` | Membingkai Masalah, Menggali Kebutuhan dengan Pertanyaan Tepat |
-| `review/` | Mereview Kode dengan Berguna, Memberi Umpan Balik yang Diterima |
-| `decisions/` | Catatan Keputusan Arsitektur (ADR), Matriks Trade-off, Keputusan yang Bisa Dibalik dan yang Sulit Dibalik |
-| `estimation/` | Estimasi yang Jujur, Memotong Cakupan, Memutuskan Soal Utang Teknis |
-| `writing/` | Tulisan Teknis yang Dibaca, Deskripsi Pull Request yang Membantu Reviewer, Update Status yang Jelas |
-| `ai/` | Mendelegasikan Kerja ke AI Agent, Bertanggung Jawab atas Hasil AI, Memverifikasi Klaim Agent |
+| `getting-started/` | Framing the Problem, Digging Out Requirements with the Right Questions |
+| `review/` | Reviewing Code Usefully, Giving Feedback That Gets Accepted |
+| `decisions/` | Architecture Decision Records (ADR), The Trade-off Matrix, Reversible and Hard-to-Reverse Decisions |
+| `estimation/` | Honest Estimates, Slicing the Scope, Deciding About Technical Debt |
+| `writing/` | Technical Writing That Gets Read, Pull Request Descriptions That Help Reviewers, Clear Status Updates |
+| `ai/` | Delegating Work to AI Agents, Owning What the AI Produces, Verifying an Agent's Claims |
 
 The order of chapters in the sidebar is controlled by `sidebar.order` in each file's frontmatter.
 

@@ -1,49 +1,49 @@
 ---
-title: Menggali Kebutuhan dengan Pertanyaan Tepat
-description: Menyusun pertanyaan klarifikasi yang mengungkap asumsi tersembunyi, membedakan kebutuhan dari keinginan, dan mengubah jawaban menjadi daftar kasus tepi yang bisa diuji.
+title: "Digging Out Requirements with the Right Questions"
+description: "Put together clarifying questions that reveal hidden assumptions, tell needs from wants, and turn the answers into a list of edge cases that can be tested."
 sidebar:
   order: 2
 ---
 
-Kebanyakan bug mahal bukan kesalahan kode, tapi kesalahpahaman yang baru ketahuan setelah rilis. Pertanyaan yang tepat di awal murah, tapi memperbaiki fitur yang salah arah mahal.
+Most expensive bugs aren't code mistakes, but misunderstandings that only come to light after the release. The right questions at the start are cheap, but fixing a feature that went the wrong way is expensive.
 
-![Ilustrasi untuk bab Menggali Kebutuhan dengan Pertanyaan Tepat](../../../assets/chapter-art/getting-started-clarifying-requirements.svg)
+![Illustration for the chapter Digging Out Requirements with the Right Questions](../../../assets/chapter-art/getting-started-clarifying-requirements.svg)
 
-## Asumsi yang nggak terucap
+## Assumptions nobody says out loud
 
-Setiap permintaan membawa asumsi yang menurut penulisnya terlalu jelas untuk disebut. "Pengguna bisa membatalkan pesanan" terdengar lengkap. Tapi kapan? Sebelum dibayar, sebelum dikirim, atau kapan saja? Apakah uangnya dikembalikan otomatis? Bagaimana dengan pesanan yang sudah dipecah jadi dua pengiriman? Tiap pertanyaan itu mengubah desain, dan penjawabnya sering orang berbeda: produk, keuangan, atau logistik.
+Every request carries assumptions that its author thinks are too obvious to mention. "Users can cancel an order" sounds complete. But when? Before payment, before shipping, or any time? Is the money refunded automatically? What about an order that has been split into two shipments? Each of those questions changes the design, and the people who answer are often different: product, finance, or logistics.
 
-Tugasmu bukan menyetujui permintaan, melainkan mengubahnya jadi sesuatu yang bisa diuji. Cara cepatnya: bayangkan sebuah tes untuk fitur itu, lalu lihat bagian mana yang nggak bisa kamu tulis karena jawabannya belum ada.
+Your job isn't to agree to the request, it is to turn it into something that can be tested. A quick way: imagine a test for the feature, then see which parts you can't write because the answer doesn't exist yet.
 
-## Kategori pertanyaan
+## Categories of questions
 
-Daftar kategori membantu supaya nggak ada yang terlewat. Untuk fitur apa pun, tanyakan seputar: siapa pemakainya dan apa izinnya, kondisi awal dan akhir, kasus kosong dan kasus ekstrem, kegagalan (apa yang terjadi saat layanan luar mati), skala (seratus baris atau sejuta), dan efek ke sistem lain. Tabel berikut mengubah kategori itu menjadi pertanyaan siap pakai, supaya bisa jadi templat rapat.
+A list of categories helps so nothing is missed. For any feature, ask about: who uses it and what they are allowed to do, the starting and ending conditions, empty cases and extreme cases, failures (what happens when an outside service is down), scale (a hundred rows or a million), and effects on other systems. The table below turns those categories into ready-made questions, so it can become a meeting template.
 
-| Kategori | Pertanyaan untuk fitur "batalkan pesanan" |
+| Category | Question for the "cancel order" feature |
 | --- | --- |
-| Siapa | Siapa yang boleh membatalkan, dan siapa yang terdampak? |
-| Kasus kosong | Apa yang terjadi saat datanya kosong atau belum ada? |
-| Ekstrem | Berapa jumlah terbesar yang masuk akal? |
-| Kegagalan | Apa yang terjadi kalau layanan yang dipanggil gagal di tengah jalan? |
-| Efek | Sistem atau tim lain apa yang ikut terpengaruh? |
+| Who | Who may cancel, and who is affected? |
+| Empty case | What happens when the data is empty or doesn't exist yet? |
+| Extreme | What is the largest amount that makes sense? |
+| Failure | What happens if the service being called fails halfway? |
+| Effects | Which other systems or teams are affected? |
 
-Tabel semacam ini bukan pengganti berpikir. Fungsinya memaksa pertanyaan yang biasanya kamu lewati karena merasa sudah paham.
+A table like this doesn't replace thinking. Its job is to force the questions you usually skip because you feel you already understand.
 
-## Kebutuhan, keinginan, dan solusi
+## Needs, wants, and solutions
 
-Saat jawaban datang, pilah. Kebutuhan ialah hal yang kalau hilang, fitur gagal mencapai tujuan. Keinginan ialah hal yang menyenangkan tapi bisa ditunda. Solusi ialah cara tertentu mewujudkan keduanya. Peminta sering mencampur ketiganya dalam satu kalimat. Memisahkannya memberimu ruang: kebutuhan harus dipenuhi, keinginan bisa dijadwalkan, dan solusi boleh diganti kalau ada cara yang lebih murah.
+When the answers come, sort them. A need is something that, if missing, makes the feature fail its goal. A want is nice to have but can wait. A solution is one particular way to deliver both. Requesters often mix the three in a single sentence. Separating them gives you room: needs must be met, wants can be scheduled, and solutions may be swapped if there is a cheaper way.
 
-Tanyakan juga "kalau hanya bisa memilih satu, mana yang paling penting?" Jawabannya memberitahumu prioritas sebenarnya, yang sering berbeda dari urutan di tiket.
+Also ask "if you could only pick one, which matters most?" The answer tells you the real priority, which is often different from the order in the ticket.
 
-## Menulis ulang sebagai contoh
+## Rewriting as examples
 
-Cara memverifikasi pemahaman paling kuat ialah menulis contoh konkret dan menunjukkannya ke peminta: "kalau pesanan sudah dikirim, tombol batal hilang dan pengguna melihat opsi retur. Benar?" Contoh dengan angka dan kondisi spesifik lebih mudah dikoreksi daripada paragraf umum. Orang yang bilang "iya" pada kalimat abstrak sering menolak contoh konkret yang sama.
+The strongest way to verify understanding is to write a concrete example and show it to the requester: "if the order has shipped, the cancel button disappears and the user sees a return option. Right?" An example with numbers and specific conditions is easier to correct than a general paragraph. People who say "yes" to an abstract sentence often reject the same thing as a concrete example.
 
-Setelah itu, catat kesepakatan di tempat yang bisa ditemukan lagi: tiket atau dokumen, bukan hanya di obrolan. Keputusan yang hanya ada di kepala akan terlupakan atau diingat berbeda oleh tiap orang.
+After that, write down the agreement somewhere it can be found again: a ticket or a document, not only in chat. A decision that lives only in heads will be forgotten or remembered differently by each person.
 
-## Ringkasan
+## Summary
 
-- Setiap permintaan membawa asumsi yang nggak terucap, dan di situlah kesalahpahaman mahal bersembunyi.
-- Pakai kategori pertanyaan: siapa, kasus kosong, ekstrem, kegagalan, dan efek ke sistem lain.
-- Pisahkan kebutuhan, keinginan, dan solusi, lalu tanyakan mana yang paling penting kalau harus memilih satu.
-- Konfirmasi lewat contoh konkret dan catat kesepakatan di tempat yang bisa ditemukan lagi.
+- Every request carries assumptions nobody says out loud, and that is where costly misunderstandings hide.
+- Use categories of questions: who, empty cases, extremes, failures, and effects on other systems.
+- Separate needs, wants, and solutions, then ask which matters most if you must pick one.
+- Confirm through concrete examples and write down the agreement where it can be found again.

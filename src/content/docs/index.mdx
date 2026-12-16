@@ -1,17 +1,17 @@
 ---
 title: Learn Engineering Judgment
-description: "Belajar keterampilan non-kode seorang software engineer dalam bahasa Indonesia: menggali masalah, code review, ADR, trade-off, estimasi, tulisan teknis, dan cara mendelegasikan kerja ke AI agent."
+description: "Learn the non-code skills of a software engineer in English: framing problems, code review, ADRs, trade-offs, estimation, technical writing, and how to delegate work to AI agents."
 template: splash
 hero:
-  tagline: Naik kelas bukan cuma soal kode yang lebih rumit, tapi keputusan yang lebih baik. Pelajari cara menggali masalah, mereview, memutuskan, dan mengarahkan agent.
+  tagline: Moving up isn't about more complicated code, it is about better decisions. Learn to dig into problems, review, decide, and direct an agent.
   image:
     file: ../../assets/hero.svg
     alt: ""
   actions:
-    - text: Mulai belajar
+    - text: Start learning
       link: getting-started/problem-framing/
       icon: right-arrow
-    - text: Langsung ke ADR
+    - text: Jump to ADR
       link: decisions/adr/
       variant: minimal
 ---
@@ -19,31 +19,31 @@ hero:
 import { Icon } from '@astrojs/starlight/components';
 
 <div class="home-stats">
-	<div><strong>16</strong><span>bab pendek</span></div>
-	<div><strong>6</strong><span>bagian materi</span></div>
-	<div><strong>5</strong><span>blok kode untuk dicoba</span></div>
+	<div><strong>16</strong><span>short chapters</span></div>
+	<div><strong>6</strong><span>sections</span></div>
+	<div><strong>5</strong><span>code blocks to try</span></div>
 </div>
 
-## Isi materi
+## What is inside
 
 <div class="home-chapters">
 
 <section class="chap" data-section="getting-started" data-total="2">
 <img class="chap__art" src="sections/getting-started.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Mulai
+### Getting started
 
-<p class="chap__desc">Apa itu judgment, dan cara membingkai masalah sebelum menulis kode.</p>
-<p class="chap__meta">2 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__desc">What judgment is, and how to frame a problem before writing code.</p>
+<p class="chap__meta">2 chapters · about 10 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 2 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Mulai">
-<form method="dialog" class="chap__dialog-head"><strong>Mulai</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Getting started chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Getting started</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="getting-started/problem-framing/" title="Menggeser pertanyaan dari &quot;bagaimana membangunnya&quot; ke &quot;masalah apa yang sebenarnya dipecahkan&quot;, dengan pernyataan masalah yang bisa diuji, kriteria selesai, dan batas yang jelas.">Membingkai Masalah</a><small>5 mnt</small></li>
-<li><a href="getting-started/clarifying-requirements/" title="Menyusun pertanyaan klarifikasi yang mengungkap asumsi tersembunyi, membedakan kebutuhan dari keinginan, dan mengubah jawaban menjadi daftar kasus tepi yang bisa diuji.">Menggali Kebutuhan dengan Pertanyaan Tepat</a><small>4 mnt</small></li>
+<li><a href="getting-started/problem-framing/" title="Shift the question from &quot;how do we build it&quot; to &quot;what problem are we really solving&quot;, with a testable problem statement, a definition of done, and clear limits.">Framing the Problem</a><small>5 min</small></li>
+<li><a href="getting-started/clarifying-requirements/" title="Put together clarifying questions that reveal hidden assumptions, tell needs from wants, and turn the answers into a list of edge cases that can be tested.">Digging Out Requirements with the Right Questions</a><small>4 min</small></li>
 </ol>
 
 </dialog>
@@ -55,17 +55,17 @@ import { Icon } from '@astrojs/starlight/components';
 
 ### Review
 
-<p class="chap__desc">Mereview kode dengan berguna dan memberi umpan balik yang diterima.</p>
-<p class="chap__meta">2 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__desc">Reviewing code usefully and giving feedback that gets accepted.</p>
+<p class="chap__meta">2 chapters · about 10 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 2 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 2 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Review">
-<form method="dialog" class="chap__dialog-head"><strong>Review</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Review chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Review</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="review/reviewing-code/" title="Menentukan apa yang layak diperiksa saat review, dari kebenaran sampai keterbacaan, memakai daftar periksa berurutan, dan menjaga review kecil dan cepat supaya benar-benar menangkap masalah.">Mereview Kode dengan Berguna</a><small>5 mnt</small></li>
-<li><a href="review/giving-feedback/" title="Menulis komentar review yang jelas, spesifik, dan menghargai penulisnya, membedakan yang wajib diubah dari saran, dan menerima umpan balik tanpa defensif.">Memberi Umpan Balik yang Diterima</a><small>4 mnt</small></li>
+<li><a href="review/reviewing-code/" title="Decide what is worth checking in a review, from correctness to readability, use an ordered checklist, and keep reviews small and quick so they really catch problems.">Reviewing Code Usefully</a><small>5 min</small></li>
+<li><a href="review/giving-feedback/" title="Write review comments that are clear, specific, and respectful of the author, tell what must change apart from suggestions, and receive feedback without getting defensive.">Giving Feedback That Gets Accepted</a><small>4 min</small></li>
 </ol>
 
 </dialog>
@@ -75,20 +75,20 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="decisions" data-total="3">
 <img class="chap__art" src="sections/decisions.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Keputusan
+### Decision
 
-<p class="chap__desc">Mencatat keputusan dengan ADR dan membandingkan opsi.</p>
-<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__desc">Recording decisions with ADRs and comparing options.</p>
+<p class="chap__meta">3 chapters · about 10 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 3 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Keputusan">
-<form method="dialog" class="chap__dialog-head"><strong>Keputusan</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Decisions chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Decisions</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="decisions/adr/" title="Mencatat keputusan teknis penting dalam ADR pendek berisi status, konteks, keputusan, dan konsekuensi, supaya orang yang datang belakangan tahu kenapa sistem dibuat begini.">Catatan Keputusan Arsitektur (ADR)</a><small>4 mnt</small></li>
-<li><a href="decisions/trade-off-matrix/" title="Membandingkan opsi teknis secara terstruktur dengan kriteria berbobot, menguji sensitivitas hasil terhadap bobot, dan memakai matriks untuk memicu diskusi, bukan menggantikannya.">Matriks Trade-off</a><small>4 mnt</small></li>
-<li><a href="decisions/reversible-decisions/" title="Membedakan keputusan pintu dua arah dari pintu satu arah, menyesuaikan seberapa lama kamu berpikir dengan harga kesalahannya, dan membuat keputusan sulit jadi lebih mudah dibalik.">Keputusan yang Bisa Dibalik dan yang Sulit Dibalik</a><small>4 mnt</small></li>
+<li><a href="decisions/adr/" title="Record important technical decisions in a short ADR with a status, context, decision, and consequences, so people who arrive later know why the system is built the way it is.">Architecture Decision Records (ADR)</a><small>4 min</small></li>
+<li><a href="decisions/trade-off-matrix/" title="Compare technical options in a structured way with weighted criteria, test how sensitive the result is to the weights, and use the matrix to start a discussion, not to replace it.">The Trade-off Matrix</a><small>4 min</small></li>
+<li><a href="decisions/reversible-decisions/" title="Tell two-way doors from one-way doors, match how long you think to the price of a mistake, and make hard decisions easier to reverse.">Reversible and Hard-to-Reverse Decisions</a><small>4 min</small></li>
 </ol>
 
 </dialog>
@@ -98,20 +98,20 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="estimation" data-total="3">
 <img class="chap__art" src="sections/estimation.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Estimasi
+### Estimation
 
-<p class="chap__desc">Memperkirakan pekerjaan dan memotong cakupan.</p>
-<p class="chap__meta">3 bab · sekitar 15 menit<em data-progress></em></p>
+<p class="chap__desc">Estimating work and slicing scope.</p>
+<p class="chap__meta">3 chapters · about 15 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 3 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Estimasi">
-<form method="dialog" class="chap__dialog-head"><strong>Estimasi</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Estimation chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Estimation</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="estimation/estimating/" title="Memperkirakan pekerjaan dengan rentang alih-alih satu angka, memecah tugas, memakai data nyata dari pekerjaan lalu, dan menyampaikan ketidakpastian tanpa menjadi janji.">Estimasi yang Jujur</a><small>5 mnt</small></li>
-<li><a href="estimation/scope-slicing/" title="Mengiris fitur besar jadi potongan tipis yang bisa dirilis sendiri, memilih potongan pertama yang memberi nilai dan pelajaran, dan menunda sisanya tanpa merusak keseluruhan.">Memotong Cakupan</a><small>5 mnt</small></li>
-<li><a href="estimation/technical-debt/" title="Menimbang kapan utang teknis layak diambil dan kapan harus dilunasi, dengan cara mencatatnya, menaksir bunganya, dan memilih yang paling mahal untuk dibereskan lebih dulu.">Memutuskan Soal Utang Teknis</a><small>4 mnt</small></li>
+<li><a href="estimation/estimating/" title="Estimate work with ranges instead of a single number, break tasks down, use real data from past work, and communicate uncertainty without it turning into a promise.">Honest Estimates</a><small>5 min</small></li>
+<li><a href="estimation/scope-slicing/" title="Cut a big feature into thin slices that can ship on their own, pick the first slice for the value and lessons it gives, and postpone the rest without breaking the whole.">Slicing the Scope</a><small>5 min</small></li>
+<li><a href="estimation/technical-debt/" title="Weigh when technical debt is worth taking and when it must be paid off, by recording it, estimating its interest, and fixing the most expensive first.">Deciding About Technical Debt</a><small>4 min</small></li>
 </ol>
 
 </dialog>
@@ -121,20 +121,20 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="writing" data-total="3">
 <img class="chap__art" src="sections/writing.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Menulis
+### Writing
 
-<p class="chap__desc">Tulisan teknis yang dibaca dan deskripsi PR yang membantu reviewer.</p>
-<p class="chap__meta">3 bab · sekitar 10 menit<em data-progress></em></p>
+<p class="chap__desc">Technical writing that gets read and PR descriptions that help reviewers.</p>
+<p class="chap__meta">3 chapters · about 10 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 3 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Menulis">
-<form method="dialog" class="chap__dialog-head"><strong>Menulis</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Writing chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Writing</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="writing/technical-writing/" title="Menulis dokumen teknis yang jelas dengan menaruh kesimpulan di depan, memakai kalimat pendek dan contoh konkret, dan memeriksa keterbacaan dengan ukuran sederhana.">Tulisan Teknis yang Dibaca</a><small>5 mnt</small></li>
-<li><a href="writing/pr-descriptions/" title="Menulis deskripsi PR berisi alasan, perubahan, cara menguji, dan risiko, memakai templat, dan memeriksa kelengkapannya otomatis supaya reviewer nggak perlu menebak.">Deskripsi Pull Request yang Membantu Reviewer</a><small>4 mnt</small></li>
-<li><a href="writing/status-updates/" title="Menulis kabar kemajuan yang bisa dibaca dalam hitungan detik oleh orang sibuk, dengan struktur capaian, hambatan, dan permintaan, serta menghindari kebiasaan yang menyembunyikan masalah.">Update Status yang Jelas</a><small>3 mnt</small></li>
+<li><a href="writing/technical-writing/" title="Write clear technical documents by putting the conclusion first, using short sentences and concrete examples, and checking readability with simple measures.">Technical Writing That Gets Read</a><small>5 min</small></li>
+<li><a href="writing/pr-descriptions/" title="Write a PR description with the reason, the changes, how to test, and the risks, use a template, and check completeness automatically so reviewers don't have to guess.">Pull Request Descriptions That Help Reviewers</a><small>4 min</small></li>
+<li><a href="writing/status-updates/" title="Write progress news that a busy person can read in seconds, with a structure of what got done, what is blocked, and what you need, and avoid habits that hide problems.">Clear Status Updates</a><small>3 min</small></li>
 </ol>
 
 </dialog>
@@ -144,20 +144,20 @@ import { Icon } from '@astrojs/starlight/components';
 <section class="chap" data-section="ai" data-total="3">
 <img class="chap__art" src="sections/ai.svg" alt="" width="240" height="96" loading="lazy" />
 
-### Bersama AI
+### Working with AI
 
-<p class="chap__desc">Mendelegasikan ke agent dan tetap bertanggung jawab atas hasilnya.</p>
-<p class="chap__meta">3 bab · sekitar 15 menit<em data-progress></em></p>
+<p class="chap__desc">Delegating to an agent and staying responsible for the result.</p>
+<p class="chap__meta">3 chapters · about 15 min<em data-progress></em></p>
 
-<button type="button" class="chap__open" data-chap-open>Lihat 3 bab</button>
+<button type="button" class="chap__open" data-chap-open>View 3 chapters</button>
 
-<dialog class="chap__dialog" aria-label="Daftar bab Bersama AI">
-<form method="dialog" class="chap__dialog-head"><strong>Bersama AI</strong><button type="submit" aria-label="Tutup">&times;</button></form>
+<dialog class="chap__dialog" aria-label="Working with AI chapters">
+<form method="dialog" class="chap__dialog-head"><strong>Working with AI</strong><button type="submit" aria-label="Close">&times;</button></form>
 
 <ol class="chap__list">
-<li><a href="ai/delegating-to-agents/" title="Memberi tugas ke agent dengan konteks, batas, dan kriteria selesai yang jelas, memilih tugas yang cocok didelegasikan, dan menentukan titik pemeriksaan sebelum hasilnya dipercaya.">Mendelegasikan Kerja ke AI Agent</a><small>5 mnt</small></li>
-<li><a href="ai/owning-ai-output/" title="Memperlakukan kode buatan agent sebagai kode milikmu sendiri, dengan memeriksa klaim, memahami sebelum menggabungkan, dan menjaga standar yang sama untuk kode buatan manusia dan mesin.">Bertanggung Jawab atas Hasil AI</a><small>4 mnt</small></li>
-<li><a href="ai/verifying-ai-claims/" title="Membiasakan diri memeriksa apa yang dikatakan agent dengan bukti yang bisa dijalankan sendiri, membedakan klaim yang sudah diuji dari yang cuma terdengar meyakinkan, dan menentukan kedalaman verifikasi menurut risikonya.">Memverifikasi Klaim Agent</a><small>4 mnt</small></li>
+<li><a href="ai/delegating-to-agents/" title="Give an agent a task with clear context, limits, and a definition of done, choose which tasks suit delegation, and decide on checkpoints before you trust the result.">Delegating Work to AI Agents</a><small>5 min</small></li>
+<li><a href="ai/owning-ai-output/" title="Treat agent-written code as your own code by checking its claims, understanding it before merging, and holding human and machine code to the same standard.">Owning What the AI Produces</a><small>4 min</small></li>
+<li><a href="ai/verifying-ai-claims/" title="Build the habit of checking what an agent says with evidence you can run yourself, tell claims that were tested apart from ones that just sound convincing, and set the depth of verification by risk.">Verifying an Agent's Claims</a><small>4 min</small></li>
 </ol>
 
 </dialog>
@@ -170,11 +170,11 @@ import { Icon } from '@astrojs/starlight/components';
 
 <div class="home-sample__text">
 
-## Seperti ini isi babnya
+## What a chapter looks like
 
-Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
+Every chapter has examples you can run, with their output.
 
-<a class="sample-link" href="decisions/adr/">Dari bab Catatan Keputusan</a>
+<a class="sample-link" href="decisions/adr/">From the chapter Architecture Decision Records (ADR)</a>
 
 </div>
 
@@ -182,52 +182,52 @@ Tiap bab berisi contoh yang bisa dijalankan, lengkap dengan output.
 
 </div>
 
-## Cocok untuk siapa
+## Who this is for
 
 <div class="fit">
-<div><Icon name="open-book" /><strong>Cocok untuk</strong><ul><li>Developer menengah yang menuju senior</li><li>Senior yang ingin lebih berdampak</li><li>Yang memimpin kerja bersama AI agent</li></ul></div>
-<div><Icon name="setting" /><strong>Perlu disiapkan</strong><ul><li>Pengalaman menulis kode dalam tim</li><li>Pernah membuat atau mereview pull request</li><li>Terminal dasar, contoh memakai Bash dan Git</li></ul></div>
-<div><Icon name="approve-check" /><strong>Setelah selesai</strong><ul><li>Bisa membingkai masalah dan mengajukan pertanyaan yang tepat</li><li>Bisa mereview, memutuskan, dan menulis dengan jelas</li><li>Bisa mendelegasikan ke agent dengan tanggung jawab yang jelas</li></ul></div>
+<div><Icon name="open-book" /><strong>Good for</strong><ul><li>Mid-level developers heading toward senior</li><li>Seniors who want more impact</li><li>People who lead work done with AI agents</li></ul></div>
+<div><Icon name="setting" /><strong>What you need</strong><ul><li>Experience writing code in a team</li><li>Have created or reviewed a pull request</li><li>Basic terminal skills, with examples in Bash and Git</li></ul></div>
+<div><Icon name="approve-check" /><strong>When you finish</strong><ul><li>Frame a problem and ask the right questions</li><li>Review, decide, and write clearly</li><li>Delegate to an agent with clear responsibility</li></ul></div>
 </div>
 
-## Jalur belajar
+## Learning path
 
 <ol class="path">
-<li><strong>Mulai</strong><span><a href="getting-started/problem-framing/">Membingkai Masalah</a><a href="getting-started/clarifying-requirements/">Menggali Kebutuhan dengan Pertanyaan Tepat</a></span></li>
-<li><strong>Review</strong><span><a href="review/reviewing-code/">Mereview Kode dengan Berguna</a><a href="review/giving-feedback/">Memberi Umpan Balik yang Diterima</a></span></li>
-<li><strong>Keputusan</strong><span><a href="decisions/adr/">Catatan Keputusan Arsitektur (ADR)</a><a href="decisions/trade-off-matrix/">Matriks Trade-off</a><a href="decisions/reversible-decisions/">Keputusan yang Bisa Dibalik dan yang Sulit Dibalik</a></span></li>
-<li><strong>Estimasi</strong><span><a href="estimation/estimating/">Estimasi yang Jujur</a><a href="estimation/scope-slicing/">Memotong Cakupan</a><a href="estimation/technical-debt/">Memutuskan Soal Utang Teknis</a></span></li>
-<li><strong>Menulis</strong><span><a href="writing/technical-writing/">Tulisan Teknis yang Dibaca</a><a href="writing/pr-descriptions/">Deskripsi Pull Request yang Membantu Reviewer</a><a href="writing/status-updates/">Update Status yang Jelas</a></span></li>
-<li><strong>Bersama AI</strong><span><a href="ai/delegating-to-agents/">Mendelegasikan Kerja ke AI Agent</a><a href="ai/owning-ai-output/">Bertanggung Jawab atas Hasil AI</a><a href="ai/verifying-ai-claims/">Memverifikasi Klaim Agent</a></span></li>
+<li><strong>Getting started</strong><span><a href="getting-started/problem-framing/">Framing the Problem</a><a href="getting-started/clarifying-requirements/">Digging Out Requirements with the Right Questions</a></span></li>
+<li><strong>Review</strong><span><a href="review/reviewing-code/">Reviewing Code Usefully</a><a href="review/giving-feedback/">Giving Feedback That Gets Accepted</a></span></li>
+<li><strong>Decisions</strong><span><a href="decisions/adr/">Architecture Decision Records (ADR)</a><a href="decisions/trade-off-matrix/">The Trade-off Matrix</a><a href="decisions/reversible-decisions/">Reversible and Hard-to-Reverse Decisions</a></span></li>
+<li><strong>Estimation</strong><span><a href="estimation/estimating/">Honest Estimates</a><a href="estimation/scope-slicing/">Slicing the Scope</a><a href="estimation/technical-debt/">Deciding About Technical Debt</a></span></li>
+<li><strong>Writing</strong><span><a href="writing/technical-writing/">Technical Writing That Gets Read</a><a href="writing/pr-descriptions/">Pull Request Descriptions That Help Reviewers</a><a href="writing/status-updates/">Clear Status Updates</a></span></li>
+<li><strong>Working with AI</strong><span><a href="ai/delegating-to-agents/">Delegating Work to AI Agents</a><a href="ai/owning-ai-output/">Owning What the AI Produces</a><a href="ai/verifying-ai-claims/">Verifying an Agent's Claims</a></span></li>
 </ol>
 
-## Cara belajar di sini
+## How learning works here
 
 <div class="how">
-<div><Icon name="document" /><strong>Bab pendek</strong><span>Rata-rata 4 menit per bab</span></div>
-<div><Icon name="laptop" /><strong>Bisa dicoba</strong><span>Contoh jalan di komputermu</span></div>
-<div><Icon name="approve-check" /><strong>Output dicek</strong><span>Cocokkan hasil baris demi baris</span></div>
-<div><Icon name="star" /><strong>Progres tersimpan</strong><span>Centang bab di browsermu</span></div>
+<div><Icon name="document" /><strong>Short chapters</strong><span>About 4 minutes each</span></div>
+<div><Icon name="laptop" /><strong>Runnable</strong><span>Examples run on your computer</span></div>
+<div><Icon name="approve-check" /><strong>Output checked</strong><span>Compare results line by line</span></div>
+<div><Icon name="star" /><strong>Progress saved</strong><span>Finished chapters get a tick in your browser</span></div>
 </div>
 
-## Pertanyaan umum
+## FAQ
 
 <div class="faq">
 <details>
-<summary>Kenapa ada kode di materi non-kode?</summary>
-<p>Contohnya berupa berkas nyata (ADR, template PR) yang diperiksa dengan perintah sederhana, supaya terasa praktis.</p>
+<summary>Why is there code in non-code material?</summary>
+<p>The examples are real files (ADRs, PR templates) checked with simple commands, so it feels practical.</p>
 </details>
 <details>
-<summary>Ini soal soft skill?</summary>
-<p>Sebagian. Tapi dibahas sebagai kebiasaan kerja yang konkret, lengkap dengan templat yang bisa kamu pakai besok.</p>
+<summary>Is this about soft skills?</summary>
+<p>Partly. But it is taught as concrete working habits, with templates you can use tomorrow.</p>
 </details>
 <details>
-<summary>Cocok untuk yang baru mulai?</summary>
-<p>Cocok, terutama bab review dan menulis. Bab keputusan dan estimasi lebih terasa setelah beberapa proyek.</p>
+<summary>Is it good for beginners?</summary>
+<p>Yes, especially the review and writing chapters. The decisions and estimation chapters make more sense after a few projects.</p>
 </details>
 </div>
 
 <div class="cta">
-<div><strong>Mulai dari bab 1</strong><span>Membingkai Masalah</span></div>
-<a href="getting-started/problem-framing/">Buka bab</a>
+<div><strong>Start with chapter 1</strong><span>Framing the Problem</span></div>
+<a href="getting-started/problem-framing/">Open chapter</a>
 </div>

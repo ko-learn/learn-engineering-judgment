@@ -1,53 +1,53 @@
 ---
-title: Memotong Cakupan
-description: Mengiris fitur besar jadi potongan tipis yang bisa dirilis sendiri, memilih potongan pertama yang memberi nilai dan pelajaran, dan menunda sisanya tanpa merusak keseluruhan.
+title: "Slicing the Scope"
+description: "Cut a big feature into thin slices that can ship on their own, pick the first slice for the value and lessons it gives, and postpone the rest without breaking the whole."
 sidebar:
   order: 2
 ---
 
-Saat estimasi terlalu besar, godaannya ialah bekerja lebih cepat atau lebih lama. Pilihan yang lebih baik hampir selalu: kerjakan lebih sedikit. Memotong cakupan ialah keterampilan paling berharga untuk menepati jadwal tanpa mengorbankan kualitas.
+When an estimate is too big, the temptation is to work faster or longer. The better choice is almost always: do less. Slicing scope is the most valuable skill for keeping to a schedule without giving up quality.
 
-![Ilustrasi untuk bab Memotong Cakupan](../../../assets/chapter-art/estimation-scope-slicing.svg)
+![Illustration for the chapter Slicing the Scope](../../../assets/chapter-art/estimation-scope-slicing.svg)
 
-## Irisan vertikal, bukan horizontal
+## Vertical slices, not horizontal
 
-Cara memotong yang umum tapi keliru ialah per lapisan: minggu pertama database, minggu kedua API, minggu ketiga tampilan. Selama tiga minggu nggak ada yang bisa dipakai atau dicoba, dan masalah integrasi baru muncul di akhir. Irisan vertikal memotong menurut kemampuan: satu alur sempit yang menembus semua lapisan, dari tampilan sampai database, dan sudah bisa dipakai.
+The common but mistaken way to cut is by layer: the database in week one, the API in week two, the screens in week three. For three weeks nothing can be used or tried, and integration problems only show up at the end. A vertical slice cuts by capability: one narrow flow that goes through every layer, from the screen to the database, and is already usable.
 
-![Irisan vertikal menembus semua lapisan](../../../assets/diagrams/vertical-slice.svg)
+![A vertical slice cutting through every layer](../../../assets/diagrams/vertical-slice.svg)
 
-Contoh fitur "laporan penjualan". Irisan horizontal: skema laporan, lalu endpoint, lalu halaman. Irisan vertikal: pertama, satu laporan harian total penjualan, tanpa filter, dengan tabel sederhana. Kedua, filter tanggal. Ketiga, ekspor. Keempat, grafik. Setelah irisan pertama, ada sesuatu yang bisa diperlihatkan ke pengguna, dan kamu belajar apakah arah kerjanya benar.
+Take a "sales report" feature. Horizontal slices: the report schema, then the endpoint, then the page. Vertical slices: first, one daily report of total sales, with no filters, in a simple table. Second, a date filter. Third, export. Fourth, a chart. After the first slice, there is something to show users, and you learn whether the direction is right.
 
-## Menyusun dan memilih irisan
+## Arranging and choosing slices
 
-Tabel berikut menyusun irisan berdasarkan nilai per hari kerja, lalu memilih sebanyak yang muat dalam anggaran waktu. Ini menyederhanakan kenyataan, tapi memperlihatkan cara berpikirnya: urutkan berdasarkan nilai yang dibagi usaha, dan berhenti saat anggaran habis.
+The table below ranks slices by value per working day, then picks as many as fit in the time budget. It simplifies reality, but it shows the way of thinking: sort by value divided by effort, and stop when the budget runs out.
 
-| Irisan | Hari | Nilai | Nilai per hari |
+| Slice | Days | Value | Value per day |
 | --- | --- | --- | --- |
-| filter tanggal | 1 | 5 | 5 |
-| laporan harian total | 2 | 8 | 4 |
-| ekspor CSV | 2 | 4 | 2 |
-| laporan per produk | 3 | 6 | 2 |
-| grafik tren | 4 | 5 | 1,25 |
+| date filter | 1 | 5 | 5 |
+| daily total report | 2 | 8 | 4 |
+| CSV export | 2 | 4 | 2 |
+| report per product | 3 | 6 | 2 |
+| trend chart | 4 | 5 | 1.25 |
 
-Dengan anggaran 6 hari, tiga baris teratas muat: filter tanggal, laporan harian total, dan ekspor CSV, total 5 hari.
+With a budget of 6 days, the top three rows fit: the date filter, the daily total report, and the CSV export, 5 days in total.
 
-Perhatikan bahwa urutan pengerjaan nggak sama dengan urutan nilai per hari. Filter tanggal nggak berguna tanpa laporan dasarnya, jadi dalam praktik kamu memperhatikan ketergantungan. Tabel ini alat berpikir, bukan penjadwal. Yang penting ialah kebiasaannya: tiap potongan punya nilai dan biaya yang eksplisit, sehingga yang ditunda dipilih dengan sadar.
+Notice that the order of work isn't the same as the order of value per day. A date filter is useless without the basic report behind it, so in practice you watch the dependencies. This table is a thinking tool, not a scheduler. What matters is the habit: each slice has an explicit value and cost, so what gets postponed is chosen on purpose.
 
-## Potongan pertama harus mengajarkan sesuatu
+## The first slice must teach something
 
-Pilih irisan pertama yang menjawab pertanyaan paling berisiko. Kalau ketidakpastian terbesar ialah apakah API partner bisa diandalkan, irisan pertama sebaiknya satu panggilan nyata ke API itu, bukan tampilan yang cantik. Dengan begitu, kabar buruk datang di hari kedua, bukan di minggu keenam. Prinsipnya: kerjakan hal yang paling berisiko lebih dulu, bukan yang paling mudah.
+Pick the first slice that answers the riskiest question. If the biggest uncertainty is whether the partner API can be relied on, the first slice should be one real call to that API, not a pretty screen. That way the bad news arrives on day two, not in week six. The principle: do the riskiest thing first, not the easiest.
 
-## Yang ditunda tetap tercatat
+## What is postponed stays on record
 
-Memotong cakupan bukan membuang. Catat apa yang ditunda dan alasannya, supaya pemangku kepentingan tahu bahwa grafik tren ada di giliran berikutnya, bukan dilupakan. Sampaikan dalam bentuk pilihan: "kita bisa rilis laporan dasar minggu depan, atau semua fitur dalam enam minggu. Mana yang lebih berguna?" Pilihan yang jelas membuat percakapan jadi soal prioritas, bukan soal kamu terlalu lambat.
+Slicing scope isn't throwing away. Note what is postponed and why, so stakeholders know the trend chart is next in line, not forgotten. Present it as a choice: "we can release the basic report next week, or all the features in six weeks. Which is more useful?" A clear choice turns the conversation into one about priorities, not about you being too slow.
 
-## Hati-hati dengan pemotongan yang merusak
+## Beware of cuts that do damage
 
-Ada hal yang nggak boleh dipotong demi jadwal: keamanan, pencadangan data, dan tes untuk logika yang menyentuh uang atau data pengguna. Memotong bagian ini menciptakan utang yang bunganya jauh lebih mahal daripada fitur yang tertunda. Potong lebar fitur, bukan kualitas fondasinya.
+Some things must not be cut for the schedule: security, data backups, and tests for logic that touches money or user data. Cutting these creates debt whose interest is far more expensive than a delayed feature. Cut the breadth of the feature, not the quality of the foundation.
 
-## Ringkasan
+## Summary
 
-- Saat estimasi terlalu besar, kerjakan lebih sedikit, bukan lebih cepat.
-- Iris secara vertikal: tiap potongan menembus semua lapisan dan sudah bisa dipakai.
-- Pilih potongan pertama yang menjawab ketidakpastian terbesar, lalu urutkan sisanya menurut nilai dibanding usaha.
-- Catat yang ditunda, sampaikan sebagai pilihan, dan jangan memotong keamanan atau tes untuk logika kritis.
+- When an estimate is too big, do less, not faster.
+- Slice vertically: each slice goes through every layer and is already usable.
+- Pick the first slice that answers the biggest uncertainty, then order the rest by value against effort.
+- Note what is postponed, present it as a choice, and don't cut security or tests for critical logic.

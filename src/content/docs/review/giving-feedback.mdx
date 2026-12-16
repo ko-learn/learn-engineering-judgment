@@ -1,51 +1,51 @@
 ---
-title: Memberi Umpan Balik yang Diterima
-description: Menulis komentar review yang jelas, spesifik, dan menghargai penulisnya, membedakan yang wajib diubah dari saran, dan menerima umpan balik tanpa defensif.
+title: "Giving Feedback That Gets Accepted"
+description: "Write review comments that are clear, specific, and respectful of the author, tell what must change apart from suggestions, and receive feedback without getting defensive."
 sidebar:
   order: 2
 ---
 
-Komentar review yang benar secara teknis tapi disampaikan buruk sering menghasilkan perdebatan, bukan perbaikan. Cara menyampaikan menentukan apakah komentarmu diterapkan dengan senang hati atau diterima dengan kesal.
+A review comment that is technically right but delivered badly often leads to an argument, not a fix. How you deliver it decides whether your comment is applied gladly or taken with irritation.
 
-![Ilustrasi untuk bab Memberi Umpan Balik yang Diterima](../../../assets/chapter-art/review-giving-feedback.svg)
+![Illustration for the chapter Giving Feedback That Gets Accepted](../../../assets/chapter-art/review-giving-feedback.svg)
 
-## Kritik kode, bukan orangnya
+## Critique the code, not the person
 
-Bandingkan dua komentar tentang hal yang sama. "Kamu selalu lupa menangani error" menyerang orang dan melebih-lebihkan. "Fungsi ini nggak menangani kegagalan jaringan, jadi pesanan bisa tersimpan setengah jalan" menunjuk masalah spesifik dan akibatnya. Yang kedua memberi informasi, dan penulisnya bisa langsung bertindak.
+Compare two comments about the same thing. "You always forget to handle errors" attacks the person and exaggerates. "This function doesn't handle network failures, so an order can be saved halfway" points at a specific problem and its consequence. The second one gives information, and the author can act on it right away.
 
-Pola komentar yang berguna punya tiga bagian: apa yang kamu amati, kenapa itu penting, dan saran yang bisa dilakukan. Pertanyaan sering lebih baik daripada perintah: "bagaimana kalau `fetch` ini gagal di tengah transaksi?" mengajak penulis berpikir, tapi "tambahkan try/catch" bisa terasa seperti diperintah dan mungkin bukan solusi terbaik.
+A useful comment pattern has three parts: what you observed, why it matters, and a suggestion that can be acted on. A question is often better than an order: "what if this `fetch` fails in the middle of the transaction?" invites the author to think, but "add try/catch" can feel like being ordered around and may not be the best fix.
 
-## Tandai tingkat kewajiban
+## Mark how mandatory it is
 
-Penulis sering nggak tahu mana komentar yang wajib dan mana yang sekadar selera, jadi semuanya diperlakukan sama berat atau sama ringan. Tandai dengan awalan yang disepakati tim. Contoh berikut memperlihatkan lima komentar pada satu PR, dengan awalan yang menunjukkan mana yang masih menghalangi penggabungan.
+Authors often don't know which comments are required and which are just taste, so they treat everything as equally heavy or equally light. Mark them with a prefix your team agrees on. The example below shows five comments on one PR, with prefixes that show which ones still block the merge.
 
-| Awalan | Komentar | Menghalangi penggabungan? |
+| Prefix | Comment | Blocks the merge? |
 | --- | --- | --- |
-| blocker | query ini rentan SQL injection | Ya |
-| blocker | nggak ada tes untuk kasus stok habis | Ya |
-| saran | nama `tmp` kurang jelas, mungkin `pendingOrders` | Nggak |
-| nit | spasi berlebih di baris 40 | Nggak |
-| pertanyaan | kenapa timeout-nya 30 detik? | Nggak, tapi perlu dijawab |
+| blocker | this query is open to SQL injection | Yes |
+| blocker | there is no test for the out-of-stock case | Yes |
+| suggestion | the name `tmp` is unclear, maybe `pendingOrders` | No |
+| nit | extra space on line 40 | No |
+| question | why is the timeout 30 seconds? | No, but it needs an answer |
 
-Dengan awalan itu, penulis tahu persis dua hal yang harus beres, dan sisanya boleh dipertimbangkan. Tanpa awalan, lima komentar itu terasa seperti lima tuntutan yang sama beratnya.
+With those prefixes, the author knows exactly which two things must be settled, and the rest can be considered. Without prefixes, those five comments feel like five demands of equal weight.
 
-## Puji yang bagus
+## Praise what is good
 
-Review nggak harus selalu berisi masalah. Kalau ada solusi yang elegan atau tes yang teliti, katakan. Bukan basa-basi, tapi supaya penulis tahu apa yang perlu diulang. Orang yang hanya menerima kritik belajar menyembunyikan pekerjaan, tapi orang yang juga menerima pengakuan yang spesifik belajar lebih cepat.
+A review doesn't always have to be about problems. If there is an elegant solution or a careful test, say so. Not as small talk, but so the author knows what to repeat. People who only receive criticism learn to hide their work, but people who also receive specific recognition learn faster.
 
-## Kapan pindah dari teks
+## When to move off text
 
-Kalau komentar bolak-balik lebih dari dua kali tentang hal yang sama, berhenti. Teks kehilangan nada dan mudah salah dibaca. Ajak bicara singkat lewat panggilan atau tatap muka, lalu catat hasil keputusannya di diff supaya reviewer berikutnya paham.
+If comments go back and forth more than twice about the same thing, stop. Text loses tone and is easy to misread. Have a short talk by call or in person, then write the outcome of the decision in the diff so the next reviewer understands.
 
-## Saat kamu yang menerima
+## When you are the one receiving
 
-Terima umpan balik sebagai informasi tentang kodemu, bukan penilaian atas dirimu. Beberapa kebiasaan membantu: baca semua komentar sebelum membalas, tanyakan maksudnya kalau belum jelas, dan kalau kamu nggak setuju, jelaskan alasannya dengan fakta, bukan perasaan. Kalau komentarnya benar, cukup tulis "benar, diperbaiki" dan kerjakan. Nggak perlu membela diri atas hal yang jelas keliru.
+Take feedback as information about your code, not a judgment of yourself. A few habits help: read all the comments before replying, ask what is meant if it isn't clear, and if you disagree, explain why with facts, not feelings. If the comment is right, just write "right, fixed" and do it. There is no need to defend yourself over something that is plainly wrong.
 
-Sesekali kamu memang benar dan reviewernya keliru. Tetap sampaikan dengan sopan dan sertakan bukti, misalnya tes atau tautan dokumentasi. Debat yang berlarut-larut jarang dimenangkan lewat volume.
+Once in a while you are right and the reviewer is wrong. Say so politely and bring evidence, such as a test or a link to the documentation. A long argument is rarely won by volume.
 
-## Ringkasan
+## Summary
 
-- Kritik kodenya dan jelaskan akibatnya. Komentar yang baik punya pengamatan, alasan, dan saran.
-- Tandai tingkat kewajiban dengan awalan seperti blocker, saran, nit, dan pertanyaan.
-- Puji hal yang bagus secara spesifik, dan pindah ke percakapan langsung kalau komentar berputar-putar.
-- Saat menerima, anggap umpan balik sebagai informasi, dan bantah dengan fakta, bukan perasaan.
+- Critique the code and explain the consequence. A good comment has an observation, a reason, and a suggestion.
+- Mark how mandatory a comment is with prefixes like blocker, suggestion, nit, and question.
+- Praise what is good in a specific way, and move to a live conversation if comments go in circles.
+- When receiving, treat feedback as information, and push back with facts, not feelings.

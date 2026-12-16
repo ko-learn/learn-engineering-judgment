@@ -1,57 +1,57 @@
 ---
-title: Keputusan yang Bisa Dibalik dan yang Sulit Dibalik
-description: Membedakan keputusan pintu dua arah dari pintu satu arah, menyesuaikan seberapa lama kamu berpikir dengan harga kesalahannya, dan membuat keputusan sulit jadi lebih mudah dibalik.
+title: "Reversible and Hard-to-Reverse Decisions"
+description: "Tell two-way doors from one-way doors, match how long you think to the price of a mistake, and make hard decisions easier to reverse."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Tim sering menghabiskan seminggu memperdebatkan warna tombol dan sepuluh menit memutuskan skema database. Urutannya terbalik. Waktu berpikir seharusnya mengikuti harga kesalahan, dan harga itu ditentukan oleh seberapa mudah keputusannya dibalik.
+Teams often spend a week arguing about a button color and ten minutes deciding on a database schema. The order is backward. Thinking time should follow the price of a mistake, and that price is set by how easy the decision is to reverse.
 
-![Ilustrasi untuk bab Keputusan yang Bisa Dibalik dan yang Sulit Dibalik](../../../assets/chapter-art/decisions-reversible-decisions.svg)
+![Illustration for the chapter Reversible and Hard-to-Reverse Decisions](../../../assets/chapter-art/decisions-reversible-decisions.svg)
 
-## Pintu dua arah dan satu arah
+## Two-way and one-way doors
 
-Keputusan pintu dua arah bisa kamu lewati lalu kembali kalau ternyata keliru. Memilih nama fungsi, struktur folder, atau pustaka kecil termasuk di sini. Salah memilih, kamu menggantinya dengan biaya kecil. Keputusan pintu satu arah sulit atau mahal dibalik: format data yang sudah tersimpan jutaan baris, API publik yang dipakai pihak luar, vendor yang datanya terkunci di dalamnya.
+A two-way door decision is one you can walk through and come back from if it turns out wrong. Picking a function name, a folder structure, or a small library belongs here. If you choose wrong, you swap it at a small cost. A one-way door decision is hard or expensive to reverse: a data format already stored in millions of rows, a public API used by outsiders, a vendor your data is locked into.
 
-Untuk pintu dua arah, putuskan cepat, coba, dan koreksi nanti. Untuk pintu satu arah, perlambat: kumpulkan informasi, bandingkan opsi, dan tulis alasannya.
+For two-way doors, decide fast, try it, and correct later. For one-way doors, slow down: gather information, compare options, and write down the reasons.
 
-## Tiga pertanyaan penyaring
+## Three filtering questions
 
-Sebelum menghabiskan waktu pada sebuah keputusan, tanyakan tiga hal. Berapa biaya kalau salah, dan siapa yang menanggungnya? Berapa lama dan berapa mahal membalikkannya? Apakah ada cara mendapat informasi lebih murah dari sekadar berdebat, seperti prototipe kecil?
+Before spending time on a decision, ask three things. What does it cost if wrong, and who pays? How long and how expensive is it to reverse? Is there a way to get information cheaper than arguing, like a small prototype?
 
-![Menilai kesulitan membalik keputusan](../../../assets/diagrams/door-flow.svg)
+![Judging how hard a decision is to reverse](../../../assets/diagrams/door-flow.svg)
 
-Contoh: memilih pustaka untuk memformat tanggal. Biaya salah kecil, penggantiannya satu hari, jadi pilih yang tampak wajar dan lanjut. Sebaliknya memilih cara menyimpan data pelanggan yang akan dibaca banyak layanan: salah memilih akan terasa bertahun-tahun, jadi layak ditulis sebagai ADR dan ditinjau.
+An example: choosing a library to format dates. The cost of being wrong is small, replacing it takes a day, so pick one that looks reasonable and move on. By contrast, choosing how to store customer data that many services will read: a wrong choice will be felt for years, so it deserves to be written up as an ADR and reviewed.
 
-## Membuat keputusan lebih mudah dibalik
+## Making decisions easier to reverse
 
-Banyak keputusan satu arah bisa dijadikan dua arah dengan sedikit rancangan. Bungkus pustaka eksternal di balik antarmuka kecil milikmu, sehingga menggantinya hanya menyentuh satu berkas. Rilis fitur di balik feature flag supaya bisa dimatikan tanpa deploy. Migrasi data dalam tahap dengan dua jalur berjalan bersamaan sebelum yang lama dimatikan.
+Many one-way decisions can be turned into two-way ones with a little design. Wrap an external library behind a small interface of your own, so replacing it only touches one file. Release a feature behind a feature flag so it can be turned off without a deploy. Migrate data in stages with two paths running together before the old one is switched off.
 
-```text title="Contoh: membungkus vendor"
-Aplikasi -> PengirimEmail (antarmuka milik kita) -> Vendor A
-Nanti, kalau berganti: Aplikasi -> PengirimEmail -> Vendor B
-Hanya satu adapter yang berubah.
+```text title="Example: wrapping a vendor"
+App -> EmailSender (our own interface) -> Vendor A
+Later, if we switch: App -> EmailSender -> Vendor B
+Only one adapter changes.
 ```
 
-Biayanya sedikit pekerjaan di awal, dan keuntungannya keputusan vendor berubah dari pintu satu arah jadi pintu dua arah.
+The cost is a bit of work up front, and the gain is that a vendor decision changes from a one-way door into a two-way door.
 
-## Hati-hati dengan kebalikannya
+## Watch out for the opposite
 
-Memperlakukan semua keputusan seperti pintu satu arah membuat tim lambat dan takut. Memperlakukan semuanya sebagai pintu dua arah membuat tim menumpuk utang yang mahal. Kemampuan membedakan keduanya ialah bagian dari penilaian teknis yang baik, dan latihannya ialah menanyakan "kalau salah, apa yang terjadi?" secara rutin.
+Treating every decision like a one-way door makes a team slow and afraid. Treating every decision as a two-way door makes a team pile up expensive debt. The ability to tell them apart is part of good technical judgment, and the practice is asking "if this is wrong, what happens?" routinely.
 
-## Catat yang penting
+## Write down what matters
 
-Untuk pintu satu arah, tuliskan keputusan, alternatif yang dipertimbangkan, dan alasannya. Setahun kemudian, catatan itu menghemat perdebatan ulang dan membantu orang baru memahami konteksnya.
+For one-way doors, write down the decision, the alternatives that were considered, and the reasons. A year later, that note saves a repeat argument and helps new people understand the context.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Agent cenderung memperlakukan semua pilihan setara dan memutuskan cepat. Minta ia menandai keputusan mana yang sulit dibalik, seperti skema data dan API publik, dan berhenti meminta persetujuanmu sebelum melanjutkan pada yang itu.
+<Aside type="tip" title="If an AI agent does the work">
+Agents tend to treat all choices as equal and decide fast. Ask it to mark which decisions are hard to reverse, like data schemas and public APIs, and to stop and ask for your approval before going on with those.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Keputusan pintu dua arah dibuat cepat dan dikoreksi nanti, tapi pintu satu arah perlu perlambatan.
-- Tiga pertanyaan: biaya kalau salah, biaya membalik, dan adakah cara murah untuk belajar.
-- Antarmuka pembungkus, feature flag, dan migrasi bertahap mengubah pintu satu arah jadi dua arah.
-- Catat keputusan yang sulit dibalik beserta alasannya.
+- Make two-way door decisions fast and correct later, but one-way doors need slowing down.
+- Three questions: the cost if wrong, the cost to reverse, and whether there is a cheap way to learn.
+- Wrapper interfaces, feature flags, and staged migrations turn one-way doors into two-way ones.
+- Write down the hard-to-reverse decisions along with their reasons.

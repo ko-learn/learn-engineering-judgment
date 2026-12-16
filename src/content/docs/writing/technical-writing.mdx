@@ -1,51 +1,51 @@
 ---
-title: Tulisan Teknis yang Dibaca
-description: Menulis dokumen teknis yang jelas dengan menaruh kesimpulan di depan, memakai kalimat pendek dan contoh konkret, dan memeriksa keterbacaan dengan ukuran sederhana.
+title: "Technical Writing That Gets Read"
+description: "Write clear technical documents by putting the conclusion first, using short sentences and concrete examples, and checking readability with simple measures."
 sidebar:
   order: 1
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Semakin senior seorang engineer, semakin besar porsi pekerjaannya yang berupa tulisan: proposal desain, postmortem, dokumentasi, dan pesan yang meyakinkan orang lain. Kode yang bagus nggak berarti banyak kalau orang lain nggak paham kenapa harus dipakai.
+The more senior an engineer is, the bigger the share of their work that is writing: design proposals, postmortems, documentation, and messages that persuade others. Good code doesn't count for much if others don't understand why it should be used.
 
-![Ilustrasi untuk bab Tulisan Teknis yang Dibaca](../../../assets/chapter-art/writing-technical-writing.svg)
+![Illustration for the chapter Technical Writing That Gets Read](../../../assets/chapter-art/writing-technical-writing.svg)
 
-## Kesimpulan dulu
+## Conclusion first
 
-Pembaca teknis sibuk dan sering berhenti membaca di paragraf pertama. Taruh yang terpenting di awal: apa yang kamu minta, apa yang kamu putuskan, atau apa yang ditemukan. Detail dan latar belakang menyusul bagi yang ingin tahu. Bandingkan dua pembuka. Versi pertama: "Selama beberapa minggu terakhir kami mengamati berbagai pola pada layanan pembayaran dan setelah analisis panjang..." Versi kedua: "Layanan pembayaran perlu timeout 5 detik pada panggilan ke gerbang, karena panggilan tanpa timeout menahan koneksi dan menyebabkan insiden 12 Maret." Versi kedua memberi tahu pembaca apakah dokumen ini relevan baginya dalam satu kalimat.
+Technical readers are busy and often stop reading at the first paragraph. Put the most important thing at the start: what you are asking, what you decided, or what you found. Details and background follow for those who want them. Compare two openings. The first: "Over the past few weeks we have observed various patterns in the payments service and after a long analysis..." The second: "The payments service needs a 5 second timeout on calls to the gateway, because calls with no timeout hold connections and caused the March 12 incident." The second version tells readers in one sentence whether the document is relevant to them.
 
-## Kalimat pendek, kata konkret
+## Short sentences, concrete words
 
-Kalimat panjang dengan banyak anak kalimat melelahkan, terutama kalau pembacanya bukan penutur asli bahasa yang kamu pakai. Satu kalimat, satu gagasan. Ganti kata abstrak dengan yang konkret: bukan "performa perlu ditingkatkan", tapi "halaman daftar pesanan butuh 4 detik, targetnya 1 detik". Angka, nama berkas, dan contoh membuat tulisan bisa diuji dan dibantah, dan itu tanda tulisan yang baik.
+Long sentences with many clauses are tiring, especially when the reader isn't a native speaker of the language you use. One sentence, one idea. Swap abstract words for concrete ones: not "performance needs to be improved", but "the order list page takes 4 seconds, the target is 1 second". Numbers, file names, and examples make writing testable and arguable, and that is the sign of good writing.
 
-Hindari kata pengisi dan penegas kosong seperti "sangat penting" atau "tentu saja". Kalau sesuatu penting, tunjukkan akibatnya.
+Avoid filler and empty emphasis like "very important" or "of course". If something is important, show the consequence.
 
-## Ukur keterbacaan secara kasar
+## Measure readability roughly
 
-Ukuran sederhana nggak menggantikan penilaian, tapi menangkap masalah umum seperti kalimat yang kepanjangan. Hitung jumlah kata per kalimat, lalu tandai yang melewati sekitar 25 kata. Contoh satu paragraf berisi tiga kalimat:
+A simple measure doesn't replace judgment, but it catches common problems like overlong sentences. Count the words per sentence, then flag the ones over about 25 words. An example paragraph with three sentences:
 
-| Kalimat | Jumlah kata |
+| Sentence | Word count |
 | --- | --- |
-| Layanan pembayaran perlu timeout 5 detik. | 6 |
-| Panggilan tanpa timeout menahan koneksi. | 5 |
-| Karena koneksi yang tertahan itu terus menumpuk selama jam sibuk dan akhirnya menghabiskan seluruh kolam koneksi yang tersedia sehingga layanan lain yang bergantung pada database yang sama ikut melambat dan gagal, kita perlu memasang batas waktu pada setiap panggilan keluar. | 40 |
+| Payments needs a 5 second timeout. | 6 |
+| Calls with no timeout hold connections. | 6 |
+| Because those held connections keep piling up at peak hours and use up the whole connection pool, other services on the same database slow down and fail too, so we need to put a time limit on every outgoing call. | 40 |
 
-Rata-rata 17 terlihat wajar, tapi kalimat ketiga berisi 40 kata dan sulit diikuti. Rata-rata menyembunyikan masalah, jadi lihat juga nilai terpanjang. Kalimat itu bisa dipecah menjadi tiga: koneksi yang tertahan menumpuk saat jam sibuk, kolam koneksi habis dan layanan lain ikut melambat, jadi semua panggilan keluar perlu batas waktu.
+An average of 17 looks reasonable, but the third sentence has 40 words and is hard to follow. The average hides the problem, so look at the longest value too. That sentence can be split into three: held connections pile up at peak hours, the connection pool runs out and other services slow down, so every outgoing call needs a time limit.
 
-## Tulis untuk satu pembaca tertentu
+## Write for one specific reader
 
-Tanyakan: siapa yang membaca ini, apa yang sudah ia tahu, dan apa yang ia perlu lakukan setelah membaca? Dokumen untuk anggota baru berbeda dari dokumen untuk manajer yang perlu memutuskan anggaran. Satu dokumen yang mencoba melayani semua pembaca biasanya melayani nggak ada yang baik.
+Ask: who is reading this, what do they already know, and what do they need to do after reading? A document for a new team member is different from one for a manager who has to decide on a budget. One document that tries to serve every reader usually serves none of them well.
 
-Tambahkan contoh. Penjelasan abstrak tentang format respons API jauh lebih jelas dengan satu contoh permintaan dan jawaban nyata. Dan sebelum mengirim, baca ulang dari sudut pembaca yang nggak tahu konteksmu. Singkatan yang belum dijelaskan dan asumsi yang belum disebut paling mudah ketahuan di bacaan kedua.
+Add examples. An abstract explanation of an API response format is much clearer with one real request and reply. And before sending, reread from the point of view of a reader who doesn't know your context. Abbreviations that were never explained and assumptions that were never stated are easiest to spot on a second read.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Tulisan buatan agent biasanya rapi tapi umum: banyak kalimat yang terdengar benar dan nggak memuat apa pun yang spesifik. Periksa tiap paragraf dengan satu pertanyaan: adakah angka, nama, atau contoh yang hanya berlaku untuk proyek ini? Kalau nggak ada, minta agent menambahkannya atau hapus paragrafnya.
+<Aside type="tip" title="If an AI agent does the work">
+Agent-written text is usually tidy but generic: lots of sentences that sound right and hold nothing specific. Check each paragraph with one question: is there a number, a name, or an example that only applies to this project? If not, ask the agent to add one or delete the paragraph.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Taruh kesimpulan atau permintaan di awal, supaya pembaca langsung tahu relevansinya.
-- Satu kalimat satu gagasan, dengan angka, nama, dan contoh yang konkret.
-- Ukuran sederhana seperti panjang kalimat menangkap masalah umum, tapi lihat juga nilai terpanjangnya, bukan hanya rata-rata.
-- Tulis untuk satu pembaca tertentu, dan baca ulang dari sudut orang yang nggak tahu konteksmu.
+- Put the conclusion or request at the start, so readers know right away whether it is relevant.
+- One sentence, one idea, with concrete numbers, names, and examples.
+- Simple measures like sentence length catch common problems, but look at the longest value too, not just the average.
+- Write for one specific reader, and reread from the view of someone who doesn't know your context.

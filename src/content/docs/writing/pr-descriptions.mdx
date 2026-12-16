@@ -1,62 +1,62 @@
 ---
-title: Deskripsi Pull Request yang Membantu Reviewer
-description: Menulis deskripsi PR berisi alasan, perubahan, cara menguji, dan risiko, memakai templat, dan memeriksa kelengkapannya otomatis supaya reviewer nggak perlu menebak.
+title: "Pull Request Descriptions That Help Reviewers"
+description: "Write a PR description with the reason, the changes, how to test, and the risks, use a template, and check completeness automatically so reviewers don't have to guess."
 sidebar:
   order: 2
 ---
 
-Deskripsi pull request ialah tulisan teknis yang paling sering kamu buat dan paling sering diabaikan. Deskripsi kosong memaksa reviewer menyusun ulang konteks dari diff, dan itu memperlambat review sekaligus menurunkan kualitasnya.
+A pull request description is the technical writing you do most often and ignore most often. An empty description forces the reviewer to rebuild the context from the diff, and that slows the review down and lowers its quality.
 
-![Ilustrasi untuk bab Deskripsi Pull Request yang Membantu Reviewer](../../../assets/chapter-art/writing-pr-descriptions.svg)
+![Illustration for the chapter Pull Request Descriptions That Help Reviewers](../../../assets/chapter-art/writing-pr-descriptions.svg)
 
-## Apa yang perlu dijawab
+## What needs answering
 
-Reviewer ingin tahu empat hal sebelum membaca satu baris kode. Kenapa perubahan ini ada, dan masalah apa yang dipecahkan? Apa yang berubah, di tingkat tinggi? Bagaimana kamu mengujinya, dan bagaimana ia bisa mengujinya sendiri? Apa risikonya, dan bagaimana mengembalikannya kalau bermasalah?
+A reviewer wants to know four things before reading a line of code. Why does this change exist, and what problem does it solve? What changed, at a high level? How did you test it, and how can they test it themselves? What are the risks, and how do we roll it back if something goes wrong?
 
-Bagian "kenapa" paling sering hilang, padahal paling berguna. Diff menunjukkan apa yang berubah, tapi nggak pernah menjelaskan alasannya. Tanpa alasan, reviewer nggak bisa menilai apakah pendekatannya tepat, hanya apakah kodenya rapi.
+The "why" is the part most often missing, yet the most useful. A diff shows what changed, but never explains the reason. Without the reason, a reviewer can't judge whether the approach is right, only whether the code is tidy.
 
-## Templat
+## A template
 
-Templat membuat tim konsisten dan membantu penulis nggak lupa bagian penting. Simpan sebagai berkas di repositori supaya otomatis muncul setiap kali PR dibuat. Berikut contoh isinya.
+A template keeps a team consistent and helps authors not forget the important parts. Keep it as a file in the repository so it shows up automatically every time a PR is created. Here is an example of its content.
 
 ```md title="pr-template.md"
-## Kenapa
-Checkout lambat saat layanan email lambat (p95 3 detik). Tiket CHK-412.
+## Why
+Checkout is slow when the email service is slow (p95 3 seconds). Ticket CHK-412.
 
-## Apa yang berubah
-Pengiriman email dipindah ke antrean. Checkout hanya menaruh pesan.
+## What changed
+Sending email moved to a queue. Checkout only drops a message.
 
-## Cara menguji
-Jalankan tes lalu coba checkout dengan layanan email dimatikan. Respons harus tetap di bawah 500 ms.
+## How to test
+Run the tests, then try checkout with the email service turned off. The response must stay under 500 ms.
 
-## Risiko dan rollback
-Email bisa terlambat beberapa detik. Rollback dengan mematikan flag antrean.
+## Risk and rollback
+Emails can be a few seconds late. Roll back by turning off the queue flag.
 ```
 
-Templat itu pendek dengan sengaja. Templat yang terlalu panjang membuat orang mengisi asal atau menghapusnya.
+The template is short on purpose. A template that is too long makes people fill it in carelessly or delete it.
 
-## Memeriksa kelengkapan otomatis
+## Checking completeness automatically
 
-Karena bentuknya tetap, kelengkapan deskripsi mudah diperiksa, oleh reviewer atau oleh aturan CI sederhana yang mengecek apakah tiap bagian ada dan terisi lebih dari sekadar judul. Pegangan untuk reviewer:
+Because the shape is fixed, the completeness of a description is easy to check, by a reviewer or by a simple CI rule that checks each section is there and filled in with more than just a heading. A guide for reviewers:
 
-| Bagian | Lolos kalau | Contoh yang gagal |
+| Section | Passes when | Example that fails |
 | --- | --- | --- |
-| Kenapa | Menyebut masalah dan tiketnya | Kosong, atau hanya "perbaikan" |
-| Apa yang berubah | Satu atau dua kalimat tingkat tinggi | Menyalin daftar file |
-| Cara menguji | Ada perintah atau langkah yang bisa diulang | "Sudah dites" |
-| Risiko dan rollback | Ada cara kembali | Dikosongkan karena "aman" |
+| Why | Names the problem and the ticket | Empty, or just "fix" |
+| What changed | One or two high-level sentences | Copying the list of files |
+| How to test | Has a command or steps that can be repeated | "Tested" |
+| Risk and rollback | Has a way back | Left blank because it is "safe" |
 
-Pemeriksaan mekanis hanya menutup kelalaian: kalimat "perbaikan" di bagian Kenapa akan lolos aturan CI, tapi nggak lolos mata reviewer. Isi yang bagus tetap tanggung jawab penulis.
+A mechanical check only covers neglect: the word "fix" in the Why section will pass a CI rule, but it won't pass a reviewer's eye. Good content is still the author's responsibility.
 
-## Ukuran dan fokus
+## Size and focus
 
-Deskripsi yang baik bergantung pada PR yang fokus. Kalau kamu kesulitan menulis bagian "apa yang berubah" dalam dua kalimat, PR-nya mungkin berisi terlalu banyak hal dan sebaiknya dipecah. Pisahkan perubahan mekanis, seperti penamaan ulang atau pemformatan, dari perubahan perilaku, supaya reviewer bisa melewati bagian pertama dengan cepat dan memusatkan perhatian pada bagian kedua.
+A good description depends on a focused PR. If you struggle to write the "what changed" part in two sentences, the PR may contain too many things and should be split. Separate mechanical changes, like renames or formatting, from behavior changes, so reviewers can skim past the first quickly and focus on the second.
 
-Sertakan tangkapan layar untuk perubahan tampilan dan hasil sebelum dan sesudah untuk perubahan performa. Satu angka nyata lebih meyakinkan daripada tiga kalimat klaim.
+Include a screenshot for a visual change and before and after results for a performance change. One real number is more convincing than three sentences of claims.
 
-## Ringkasan
+## Summary
 
-- Deskripsi PR menjawab kenapa, apa yang berubah, cara menguji, dan risiko beserta rollback.
-- Bagian kenapa paling berguna dan paling sering hilang, karena diff nggak pernah menjelaskan alasan.
-- Simpan templat pendek di repositori, dan periksa kehadiran bagiannya lewat CI.
-- PR yang fokus lebih mudah dijelaskan. Pisahkan perubahan mekanis dari perubahan perilaku.
+- A PR description answers why, what changed, how to test, and the risk along with the rollback.
+- The why is the most useful part and the most often missing, because a diff never explains the reason.
+- Keep a short template in the repository, and check that its sections are present through CI.
+- A focused PR is easier to explain. Separate mechanical changes from behavior changes.

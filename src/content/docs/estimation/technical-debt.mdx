@@ -1,25 +1,25 @@
 ---
-title: Memutuskan Soal Utang Teknis
-description: Menimbang kapan utang teknis layak diambil dan kapan harus dilunasi, dengan cara mencatatnya, menaksir bunganya, dan memilih yang paling mahal untuk dibereskan lebih dulu.
+title: "Deciding About Technical Debt"
+description: "Weigh when technical debt is worth taking and when it must be paid off, by recording it, estimating its interest, and fixing the most expensive first."
 sidebar:
   order: 3
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 
-Utang teknis bukan selalu hal buruk. Seperti utang keuangan, ia bisa jadi alat yang masuk akal: kamu rilis lebih cepat sekarang dan membayar nanti. Masalahnya muncul saat utang menumpuk tanpa dicatat dan tanpa rencana melunasi.
+Technical debt isn't always bad. Like financial debt, it can be a sensible tool: you ship faster now and pay later. The trouble starts when debt piles up unrecorded and with no plan to pay it off.
 
-![Ilustrasi untuk bab Memutuskan Soal Utang Teknis](../../../assets/chapter-art/estimation-technical-debt.svg)
+![Illustration for the chapter Deciding About Technical Debt](../../../assets/chapter-art/estimation-technical-debt.svg)
 
-## Pokok dan bunga
+## Principal and interest
 
-Pikirkan utang teknis dengan dua angka. Pokok ialah biaya membereskannya: berapa hari kerja untuk merapikan modul itu. Bunga ialah biaya tambahan yang kamu bayar setiap kali menyentuh kode itu: setiap fitur di modul itu makan lebih lama, atau setiap insiden butuh waktu ekstra.
+Think of technical debt with two numbers. The principal is the cost of fixing it: how many working days to tidy that module. The interest is the extra cost you pay every time you touch that code: every feature in that module takes longer, or every incident needs extra time.
 
-Utang dengan bunga tinggi di kode yang sering diubah layak dilunasi segera. Utang di kode yang jarang disentuh bisa dibiarkan, karena bunganya hampir nol. Kode yang jelek tapi nggak pernah diubah bukan masalah besar.
+Debt with high interest in code that changes often is worth paying off soon. Debt in code that is rarely touched can be left alone, because its interest is nearly zero. Ugly code that is never changed isn't a big problem.
 
-## Menaksir dengan sederhana
+## Estimating simply
 
-Taksiran kasar sudah cukup untuk memutuskan. Berikut cara menghitung kapan sebuah perbaikan balik modal.
+A rough estimate is enough to decide. Here is how to work out when a fix pays for itself.
 
 ```js
 function paybackWeeks({ fixDays, extraDaysPerChange, changesPerWeek }) {
@@ -28,43 +28,43 @@ function paybackWeeks({ fixDays, extraDaysPerChange, changesPerWeek }) {
 }
 
 const modules = {
-  'modul pembayaran': { fixDays: 6, extraDaysPerChange: 1, changesPerWeek: 3 },
-  'modul laporan lama': { fixDays: 8, extraDaysPerChange: 2, changesPerWeek: 0.1 },
-  'skrip impor data': { fixDays: 2, extraDaysPerChange: 0.5, changesPerWeek: 1 },
+  'payments module': { fixDays: 6, extraDaysPerChange: 1, changesPerWeek: 3 },
+  'old reports module': { fixDays: 8, extraDaysPerChange: 2, changesPerWeek: 0.1 },
+  'data import script': { fixDays: 2, extraDaysPerChange: 0.5, changesPerWeek: 1 },
 };
 
 for (const [name, m] of Object.entries(modules)) {
-  console.log(name, '| balik modal dalam', paybackWeeks(m).toFixed(1), 'minggu');
+  console.log(name, '| pays back in', paybackWeeks(m).toFixed(1), 'weeks');
 }
 ```
 
 ```text
-modul pembayaran | balik modal dalam 2.0 minggu
-modul laporan lama | balik modal dalam 40.0 minggu
-skrip impor data | balik modal dalam 4.0 minggu
+payments module | pays back in 2.0 weeks
+old reports module | pays back in 40.0 weeks
+data import script | pays back in 4.0 weeks
 ```
 
-Modul pembayaran balik modal dalam 2 minggu karena sering disentuh dan tiap perubahan boros sehari. Modul laporan lama butuh 40 minggu, jadi nggak mendesak walau kodenya jelek. Angkanya taksiran, tapi urutannya biasanya cukup meyakinkan untuk memilih prioritas.
+The payments module pays back in 2 weeks because it is touched often and every change wastes a day. The old reports module would take 40 weeks, so it isn't urgent even though its code is ugly. The numbers are estimates, but the order is usually convincing enough to set priorities.
 
-## Mencatat utang
+## Recording debt
 
-Utang yang nggak tercatat nggak bisa dikelola. Simpan daftar sederhana: apa utangnya, di mana, kenapa diambil, perkiraan pokok, dan perkiraan bunga. Daftar itu mengubah keluhan samar seperti "kode ini buruk" menjadi bahan keputusan, dan membantu menjelaskan ke non-teknis kenapa waktu pelunasan diperlukan.
+Debt that isn't recorded can't be managed. Keep a simple list: what the debt is, where, why it was taken, the estimated principal, and the estimated interest. That list turns a vague complaint like "this code is bad" into material for a decision, and helps explain to non-technical people why time for paying it off is needed.
 
-## Kapan sengaja berutang
+## When to take on debt on purpose
 
-Mengambil jalan pintas sering benar: demo untuk pelanggan besok, eksperimen yang mungkin dibuang, atau tenggat tetap. Syaratnya dilakukan sadar dan dicatat. Tuliskan di kode atau di daftar, misalnya "jalan pintas: data disimpan di memori, ganti ke database saat pengguna melebihi 1000". Utang yang diambil dengan sadar bisa dilunasi tepat waktu, tapi yang diambil tanpa sadar baru ketahuan saat menyakitkan.
+Taking a shortcut is often right: a demo for a big customer tomorrow, an experiment that may be thrown away, or a fixed deadline. The condition is that it is done knowingly and recorded. Write it in the code or in the list, for example "shortcut: data is kept in memory, switch to a database when users pass 1000". Debt taken knowingly can be paid off on time, but debt taken unknowingly is only noticed when it hurts.
 
-## Melunasi sedikit demi sedikit
+## Paying it off bit by bit
 
-Hindari proyek pelunasan raksasa yang dijanjikan dikerjakan "nanti kalau senggang". Cara yang lebih berhasil: sisihkan porsi tetap tiap siklus, dan rapikan area yang sedang kamu sentuh untuk fitur. Perbaikan kecil yang konsisten jauh lebih mungkin selesai daripada penulisan ulang besar.
+Avoid giant payoff projects that are promised "later when we have time". A way that works better: set aside a fixed share each cycle, and tidy the area you are already touching for a feature. Small, consistent fixes are far more likely to get finished than a big rewrite.
 
-<Aside type="tip" title="Kalau dikerjakan AI agent">
-Kalau agent mengambil jalan pintas, minta ia menuliskannya sebagai komentar atau entri daftar utang, lengkap dengan kapan sebaiknya dilunasi. Jangan biarkan jalan pintas berlalu tanpa catatan, karena itu akan jadi kejutan nanti.
+<Aside type="tip" title="If an AI agent does the work">
+If an agent takes a shortcut, ask it to write it down as a comment or a debt list entry, along with when it should be paid off. Don't let a shortcut pass without a note, because it will be a surprise later.
 </Aside>
 
-## Ringkasan
+## Summary
 
-- Utang teknis punya pokok (biaya memperbaiki) dan bunga (biaya tambahan tiap menyentuh kode itu).
-- Lunasi dulu yang bunganya tinggi di kode yang sering berubah, dan biarkan yang jarang disentuh.
-- Catat utang beserta alasan, pokok, dan perkiraan bunganya.
-- Berutang boleh asalkan sadar dan dicatat, lalu lunasi sedikit demi sedikit secara rutin.
+- Technical debt has a principal (the cost of fixing) and interest (the extra cost each time you touch that code).
+- Pay off high-interest debt in often-changed code first, and leave what is rarely touched.
+- Record the debt with its reason, principal, and estimated interest.
+- Taking on debt is fine as long as it is done knowingly and recorded, then pay it off bit by bit on a regular basis.

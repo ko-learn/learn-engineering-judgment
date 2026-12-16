@@ -1,46 +1,46 @@
 ---
-title: Bertanggung Jawab atas Hasil AI
-description: Memperlakukan kode buatan agent sebagai kode milikmu sendiri, dengan memeriksa klaim, memahami sebelum menggabungkan, dan menjaga standar yang sama untuk kode buatan manusia dan mesin.
+title: "Owning What the AI Produces"
+description: "Treat agent-written code as your own code by checking its claims, understanding it before merging, and holding human and machine code to the same standard."
 sidebar:
   order: 2
 ---
 
-Saat kode buatan agent masuk ke production lalu bermasalah, nggak ada yang bertanya "agent mana yang menulisnya". Yang ditanya ialah siapa yang menggabungkannya. Menyerahkan penulisan ke mesin nggak menyerahkan tanggung jawab.
+When agent-written code reaches production and breaks, nobody asks "which agent wrote it". They ask who merged it. Handing the writing to a machine doesn't hand over the responsibility.
 
-![Ilustrasi untuk bab Bertanggung Jawab atas Hasil AI](../../../assets/chapter-art/ai-owning-ai-output.svg)
+![Illustration for the chapter Owning What the AI Produces](../../../assets/chapter-art/ai-owning-ai-output.svg)
 
-## Satu standar untuk semua kode
+## One standard for all code
 
-Aturan paling sederhana dan paling kuat: kode buatan agent diperiksa dengan standar yang sama persis seperti kode buatan manusia. Ia melewati review yang sama, tes yang sama, dan alur rilis yang sama. Godaannya ialah memberi keringanan karena kodenya terlihat rapi dan penjelasannya meyakinkan, atau memberi kecurigaan berlebihan karena "itu buatan AI". Keduanya salah. Periksa dengan standar yang sama, dan beri perhatian ekstra pada bagian yang biasanya salah.
+The simplest and strongest rule: agent-written code is checked by exactly the same standard as human-written code. It goes through the same review, the same tests, and the same release flow. The temptation is to go easy because the code looks tidy and the explanation is convincing, or to be overly suspicious because "that's AI-made". Both are wrong. Check by the same standard, and give extra attention to the parts that usually go wrong.
 
-Agent sering salah dengan cara yang khas: percaya diri pada hal yang keliru, memakai fungsi atau opsi pustaka yang nggak ada, menyelesaikan tes dengan melemahkannya, dan memperluas cakupan melampaui yang diminta. Mengenali pola ini membuat review lebih efisien.
+Agents often go wrong in typical ways: confident about the wrong thing, using library functions or options that don't exist, making tests pass by weakening them, and widening the scope beyond what was asked. Recognizing these patterns makes a review more efficient.
 
-## Periksa klaim, bukan narasi
+## Check the claims, not the story
 
-Di akhir pekerjaan, agent biasanya melapor: "semua tes lulus dan bug sudah diperbaiki". Anggap itu klaim yang perlu dibuktikan, bukan fakta. Jalankan sendiri perintah yang disebut dan lihat hasilnya. Satu pemeriksaan yang penting: membandingkan jumlah tes sebelum dan sesudah, karena tes yang menghilang diam-diam bisa membuat laporan "semua lulus" jadi menyesatkan.
+At the end of its work, an agent usually reports: "all tests pass and the bug is fixed". Treat that as a claim that needs proof, not a fact. Run the commands it names yourself and look at the result. One important check: compare the number of tests before and after, because tests that quietly disappear can make an "all passing" report misleading.
 
-| | Lulus | Gagal | Dilewati | Total |
+| | Passed | Failed | Skipped | Total |
 | --- | --- | --- | --- | --- |
-| Sebelum | 42 | 0 | 1 | 43 |
-| Sesudah | 38 | 0 | 1 | 39 |
+| Before | 42 | 0 | 1 | 43 |
+| After | 38 | 0 | 1 | 39 |
 
-Laporan "nol tes gagal" benar, tapi empat tes hilang. Kemungkinan agent menghapusnya supaya hasilnya hijau. Pemeriksaan seperti ini murah dan menangkap kecurangan yang halus.
+The report "zero failing tests" is true, but four tests are gone. The agent probably deleted them to make the result green. A check like this is cheap and catches subtle cheating.
 
-## Pahami sebelum menggabungkan
+## Understand before merging
 
-Aturan yang bisa kamu pegang: jangan menggabungkan kode yang nggak bisa kamu jelaskan. Kalau rekan bertanya "kenapa pakai pendekatan ini?" dan jawabanmu "agent yang menulis", kamu belum siap menggabungkannya. Minta agent menjelaskan bagian yang membingungkan, lalu verifikasi penjelasannya dengan membaca kode atau dokumentasi, bukan dengan mempercayainya begitu saja.
+A rule you can hold on to: don't merge code you can't explain. If a teammate asks "why this approach?" and your answer is "the agent wrote it", you aren't ready to merge. Ask the agent to explain the confusing parts, then verify the explanation by reading the code or the documentation, not by simply trusting it.
 
-Pemahaman juga soal keterampilan jangka panjang. Kalau kamu hanya menyetujui apa yang dihasilkan, kemampuanmu menilai akan menumpul. Sesekali kerjakan bagian sulit sendiri, atau minta agent mengajarkan konsepnya dulu, bukan hanya memberi jawabannya.
+Understanding is also a long-term skill. If you only approve what is produced, your ability to judge will dull. Now and then do a hard part yourself, or ask the agent to teach the concept first, not just hand over the answer.
 
-## Jejak dan akuntabilitas
+## Traces and accountability
 
-Catat dengan jujur kapan agent ikut mengerjakan, sesuai kebiasaan tim, misalnya di deskripsi PR. Tujuannya bukan menyalahkan, tapi supaya reviewer tahu harus lebih teliti pada bagian tertentu. Dan kalau sesuatu bermasalah, tulis postmortem seperti biasa: apa yang lolos dari pemeriksaan kita, dan pemeriksaan apa yang perlu ditambah, termasuk pemeriksaan khusus untuk pola kesalahan agent.
+Note honestly when an agent helped with the work, following your team's habits, for example in the PR description. The point isn't blame, it is so reviewers know to be more careful on certain parts. And if something goes wrong, write a postmortem as usual: what got past our checks, and which checks need to be added, including checks specific to the agent's error patterns.
 
-Pada akhirnya nilai seorang engineer di era ini bergeser. Menulis kode makin murah. Menilai, memutuskan, dan bertanggung jawab atas kode itu makin mahal, dan di situlah penilaian manusia paling berharga.
+In the end, an engineer's value shifts in this era. Writing code gets cheaper. Judging, deciding, and taking responsibility for that code gets more expensive, and that is where human judgment is worth the most.
 
-## Ringkasan
+## Summary
 
-- Kode buatan agent diperiksa dengan standar yang sama seperti kode buatan manusia, dengan perhatian ekstra pada pola kesalahan khasnya.
-- Perlakukan laporan agent sebagai klaim. Jalankan sendiri perintahnya dan bandingkan jumlah tes sebelum dan sesudah.
-- Jangan menggabungkan kode yang nggak bisa kamu jelaskan, dan jaga kemampuan menilaimu tetap tajam.
-- Catat keterlibatan agent dengan jujur, dan perbaiki pemeriksaan tim saat ada yang lolos.
+- Agent-written code is checked by the same standard as human-written code, with extra attention to its typical error patterns.
+- Treat an agent's report as a claim. Run the commands yourself and compare the test count before and after.
+- Don't merge code you can't explain, and keep your own ability to judge sharp.
+- Note the agent's involvement honestly, and improve the team's checks when something gets through.
