@@ -37,32 +37,16 @@ Templat itu pendek dengan sengaja. Templat yang terlalu panjang membuat orang me
 
 ## Memeriksa kelengkapan otomatis
 
-Karena bentuknya tetap, kelengkapan deskripsi bisa diperiksa mesin. Skrip ini memeriksa apakah tiap bagian ada dan terisi lebih dari sekadar judul, dan bisa dipasang di CI untuk mengingatkan penulis.
+Karena bentuknya tetap, kelengkapan deskripsi mudah diperiksa, oleh reviewer atau oleh aturan CI sederhana yang mengecek apakah tiap bagian ada dan terisi lebih dari sekadar judul. Pegangan untuk reviewer:
 
-```js
-import fs from 'node:fs';
+| Bagian | Lolos kalau | Contoh yang gagal |
+| --- | --- | --- |
+| Kenapa | Menyebut masalah dan tiketnya | Kosong, atau hanya "perbaikan" |
+| Apa yang berubah | Satu atau dua kalimat tingkat tinggi | Menyalin daftar file |
+| Cara menguji | Ada perintah atau langkah yang bisa diulang | "Sudah dites" |
+| Risiko dan rollback | Ada cara kembali | Dikosongkan karena "aman" |
 
-const body = fs.readFileSync('pr-template.md', 'utf8');
-const required = ['Kenapa', 'Apa yang berubah', 'Cara menguji', 'Risiko dan rollback'];
-
-const sections = body.split(/^## /m).slice(1);
-const problems = [];
-for (const name of required) {
-  const section = sections.find((s) => s.startsWith(name));
-  if (!section) problems.push(`bagian hilang: ${name}`);
-  else if (section.replace(name, '').trim().length < 20) problems.push(`terlalu singkat: ${name}`);
-}
-
-console.log(problems.length === 0 ? 'deskripsi lengkap' : problems.join('\n'));
-console.log('jumlah bagian:', sections.length);
-```
-
-```text
-deskripsi lengkap
-jumlah bagian: 4
-```
-
-Skrip ini hanya memeriksa kehadiran, bukan kualitas. Kalimat "perbaikan" di bagian Kenapa akan lolos. Pemeriksaan mekanis menutup kelalaian, tapi isi yang bagus tetap tanggung jawab penulis.
+Pemeriksaan mekanis hanya menutup kelalaian: kalimat "perbaikan" di bagian Kenapa akan lolos aturan CI, tapi nggak lolos mata reviewer. Isi yang bagus tetap tanggung jawab penulis.
 
 ## Ukuran dan fokus
 

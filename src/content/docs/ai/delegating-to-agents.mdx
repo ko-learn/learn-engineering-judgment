@@ -19,31 +19,15 @@ Pertanyaan penyaring: kalau agent salah, seberapa cepat aku tahu, dan seberapa m
 
 ## Brief yang baik
 
-Tugas yang baik punya konteks, batas, dan kriteria selesai. Konteks: apa tujuan akhirnya dan di mana kodenya. Batas: file mana yang boleh diubah dan apa yang dilarang. Kriteria selesai: perintah yang harus lulus. Skrip ini mengevaluasi sebuah brief terhadap tiga kriteria itu, sebagai pengingat kebiasaan, bukan alat serius.
+Tugas yang baik punya konteks, batas, dan kriteria selesai. Konteks: apa tujuan akhirnya dan di mana kodenya. Batas: file mana yang boleh diubah dan apa yang dilarang. Kriteria selesai: perintah yang harus lulus. Tabel ini membandingkan brief lemah dan brief kuat untuk tugas yang sama.
 
-```js
-function reviewBrief(brief) {
-  const gaps = [];
-  if (!/\b(src|lib|app|test)\b|\.\w{2,4}\b/.test(brief)) gaps.push('konteks: sebut file atau folder');
-  if (!/(jangan|hanya|tanpa)/i.test(brief)) gaps.push('batas: sebut apa yang tidak boleh diubah');
-  if (!/(npm|pytest|make|go test|lulus)/i.test(brief)) gaps.push('selesai: sebut perintah yang harus lulus');
-  return gaps;
-}
+| Unsur | Brief lemah | Brief kuat |
+| --- | --- | --- |
+| Konteks | Perbaiki bug login | Perbaiki bug login di `src/auth.js` |
+| Batas | (nggak disebut) | Jangan ubah skema database |
+| Selesai kalau | (nggak disebut) | `npm test` lulus |
 
-console.log(reviewBrief('Perbaiki bug login'));
-console.log(reviewBrief('Perbaiki bug login di src/auth.js. Jangan ubah skema database. Selesai kalau npm test lulus.'));
-```
-
-```text
-[
-  'konteks: sebut file atau folder',
-  'batas: sebut apa yang tidak boleh diubah',
-  'selesai: sebut perintah yang harus lulus'
-]
-[]
-```
-
-Brief pertama membuat agent menebak: bug yang mana, boleh mengubah apa, dan kapan dianggap selesai. Brief kedua memberi pagar yang jelas. Perbedaan ini sering menentukan apakah hasilnya berguna atau harus dibuang.
+Brief yang lemah membuat agent menebak: bug yang mana, boleh mengubah apa, dan kapan dianggap selesai. Brief yang kuat memberi pagar yang jelas. Perbedaan ini sering menentukan apakah hasilnya berguna atau harus dibuang.
 
 ## Bekerja dalam langkah kecil
 

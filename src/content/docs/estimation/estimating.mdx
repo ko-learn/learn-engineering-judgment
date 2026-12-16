@@ -17,36 +17,16 @@ Estimasi nyaris selalu meleset, dan itu bukan karena developer buruk. Pekerjaan 
 
 Cara praktis: beri tiga angka untuk tiap tugas, yaitu optimis (semuanya lancar), paling mungkin, dan pesimis (hal buruk yang wajar terjadi). Lalu hitung perkiraan berbobot yang condong ke sisi pesimis, karena pekerjaan jarang selesai lebih cepat dari skenario terbaik, tapi sering lebih lambat dari skenario terburuk yang kamu bayangkan.
 
-```js
-function pert({ optimistic, likely, pessimistic }) {
-  const expected = (optimistic + 4 * likely + pessimistic) / 6;
-  const spread = (pessimistic - optimistic) / 6;
-  return { expected: Number(expected.toFixed(1)), spread: Number(spread.toFixed(1)) };
-}
+Rumusnya: perkiraan = (optimis + 4 x paling mungkin + pesimis) / 6, dengan selisih = (pesimis - optimis) / 6. Contoh dalam hari kerja:
 
-const tasks = {
-  'endpoint baru': { optimistic: 1, likely: 2, pessimistic: 4 },
-  'integrasi partner': { optimistic: 2, likely: 4, pessimistic: 12 },
-  'migrasi data': { optimistic: 1, likely: 3, pessimistic: 8 },
-};
+| Tugas | Optimis | Paling mungkin | Pesimis | Perkiraan | Selisih |
+| --- | --- | --- | --- | --- | --- |
+| endpoint baru | 1 | 2 | 4 | 2,2 | 0,5 |
+| integrasi partner | 2 | 4 | 12 | 5 | 1,7 |
+| migrasi data | 1 | 3 | 8 | 3,5 | 1,2 |
+| Total | | | | 10,7 | 2,1 |
 
-let total = 0;
-let variance = 0;
-for (const [name, t] of Object.entries(tasks)) {
-  const r = pert(t);
-  total += r.expected;
-  variance += r.spread ** 2;
-  console.log(name.padEnd(18), r.expected, '+/-', r.spread);
-}
-console.log('total'.padEnd(18), total.toFixed(1), '+/-', Math.sqrt(variance).toFixed(1));
-```
-
-```text
-endpoint baru      2.2 +/- 0.5
-integrasi partner  5 +/- 1.7
-migrasi data       3.5 +/- 1.2
-total              10.7 +/- 2.1
-```
+Selisih total dihitung dari akar jumlah kuadrat selisih tiap tugas, jadi bukan penjumlahan biasa.
 
 Rumus tiga titik ini dikenal sebagai PERT. Hasilnya bukan kebenaran, tapi cara terstruktur untuk memikirkan tugas mana yang paling berisiko. Di sini integrasi partner punya selisih terbesar, jadi di situlah pertanyaan dan prototipe awal paling berharga.
 

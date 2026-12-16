@@ -19,34 +19,15 @@ Urutan ini mencegah kesalahan umum: menghabiskan seluruh energi pada nama variab
 
 ## Apa yang dicari di dalam diff
 
-Beberapa pola yang layak selalu dicurigai: input dari luar yang langsung dipakai tanpa validasi, kueri database di dalam perulangan, error yang ditelan diam-diam, perubahan yang menyentuh data pengguna tanpa tes, dan konfigurasi atau rahasia yang ikut ter-commit. Skrip sederhana berikut memindai diff untuk beberapa tanda itu. Ia bukan pengganti membaca, tapi menunjukkan bagaimana pemeriksaan mekanis bisa membebaskan perhatianmu.
+Beberapa pola yang layak selalu dicurigai: input dari luar yang langsung dipakai tanpa validasi, kueri database di dalam perulangan, error yang ditelan diam-diam, perubahan yang menyentuh data pengguna tanpa tes, dan konfigurasi atau rahasia yang ikut ter-commit. Tabel berikut merangkum tiga di antaranya, lengkap dengan contoh baris yang biasanya muncul di diff. Pola seperti ini bisa dicari otomatis dengan linter, sehingga perhatianmu bebas untuk hal yang butuh penilaian.
 
-```js
-const diff = `
-+  const rows = await db.query("SELECT * FROM users WHERE id = " + req.query.id);
-+  try { await save(order); } catch (e) {}
-+  const key = "sk_live_abc123";
-+  console.log("saved", order.id);
-`;
+| Pola di diff | Contoh baris | Kenapa berbahaya |
+| --- | --- | --- |
+| SQL dirangkai dari string | `db.query("SELECT ... WHERE id = " + req.query.id)` | Membuka celah SQL injection |
+| Error ditelan | `catch (e) {}` | Kegagalan hilang tanpa jejak, data bisa tersimpan setengah jalan |
+| Rahasia ter-commit | `const key = "sk_live_abc123"` | Kunci bocor ke riwayat repositori |
 
-const checks = [
-  { name: 'SQL dirangkai dari string', test: /query\(.*\+/ },
-  { name: 'error ditelan', test: /catch\s*\(\w*\)\s*\{\s*\}/ },
-  { name: 'kemungkinan rahasia', test: /(sk_live|password\s*=|api[_-]?key\s*=)/i },
-];
-
-for (const check of checks) {
-  console.log(check.test.test(diff) ? 'TEMUAN' : 'bersih ', check.name);
-}
-```
-
-```text
-TEMUAN SQL dirangkai dari string
-TEMUAN error ditelan
-TEMUAN kemungkinan rahasia
-```
-
-Ketiga temuan itu serius dan layak memblokir penggabungan. Perhatikan bahwa yang paling berharga dari review bukan menemukan salah ketik, tapi menangkap hal yang baru terasa mahal beberapa minggu kemudian.
+Ketiga pola itu serius dan layak memblokir penggabungan. Perhatikan bahwa yang paling berharga dari review bukan menemukan salah ketik, tapi menangkap hal yang baru terasa mahal beberapa minggu kemudian.
 
 ## Ukuran menentukan kualitas
 

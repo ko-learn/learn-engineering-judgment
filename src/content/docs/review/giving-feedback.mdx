@@ -17,32 +17,15 @@ Pola komentar yang berguna punya tiga bagian: apa yang kamu amati, kenapa itu pe
 
 ## Tandai tingkat kewajiban
 
-Penulis sering nggak tahu mana komentar yang wajib dan mana yang sekadar selera, jadi semuanya diperlakukan sama berat atau sama ringan. Tandai dengan awalan yang disepakati tim. Skrip kecil ini menunjukkan bagaimana awalan membantu menghitung apa yang masih menghalangi penggabungan.
+Penulis sering nggak tahu mana komentar yang wajib dan mana yang sekadar selera, jadi semuanya diperlakukan sama berat atau sama ringan. Tandai dengan awalan yang disepakati tim. Contoh berikut memperlihatkan lima komentar pada satu PR, dengan awalan yang menunjukkan mana yang masih menghalangi penggabungan.
 
-```js
-const comments = [
-  'blocker: query ini rentan SQL injection',
-  'saran: nama `tmp` kurang jelas, mungkin `pendingOrders`',
-  'blocker: tidak ada tes untuk kasus stok habis',
-  'nit: spasi berlebih di baris 40',
-  'pertanyaan: kenapa timeout-nya 30 detik?',
-];
-
-const count = (prefix) => comments.filter((c) => c.startsWith(prefix)).length;
-console.log('blocker  :', count('blocker'));
-console.log('saran    :', count('saran'));
-console.log('nit      :', count('nit'));
-console.log('pertanyaan:', count('pertanyaan'));
-console.log(count('blocker') === 0 ? 'boleh digabung' : 'selesaikan blocker dulu');
-```
-
-```text
-blocker  : 2
-saran    : 1
-nit      : 1
-pertanyaan: 1
-selesaikan blocker dulu
-```
+| Awalan | Komentar | Menghalangi penggabungan? |
+| --- | --- | --- |
+| blocker | query ini rentan SQL injection | Ya |
+| blocker | nggak ada tes untuk kasus stok habis | Ya |
+| saran | nama `tmp` kurang jelas, mungkin `pendingOrders` | Nggak |
+| nit | spasi berlebih di baris 40 | Nggak |
+| pertanyaan | kenapa timeout-nya 30 detik? | Nggak, tapi perlu dijawab |
 
 Dengan awalan itu, penulis tahu persis dua hal yang harus beres, dan sisanya boleh dipertimbangkan. Tanpa awalan, lima komentar itu terasa seperti lima tuntutan yang sama beratnya.
 

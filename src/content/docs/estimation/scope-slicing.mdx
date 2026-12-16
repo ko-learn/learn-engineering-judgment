@@ -17,38 +17,19 @@ Contoh fitur "laporan penjualan". Irisan horizontal: skema laporan, lalu endpoin
 
 ## Menyusun dan memilih irisan
 
-Skrip berikut menyusun irisan berdasarkan nilai per hari kerja, lalu memilih sebanyak yang muat dalam anggaran waktu. Ini menyederhanakan kenyataan, tapi memperlihatkan cara berpikirnya: urutkan berdasarkan nilai yang dibagi usaha, dan berhenti saat anggaran habis.
+Tabel berikut menyusun irisan berdasarkan nilai per hari kerja, lalu memilih sebanyak yang muat dalam anggaran waktu. Ini menyederhanakan kenyataan, tapi memperlihatkan cara berpikirnya: urutkan berdasarkan nilai yang dibagi usaha, dan berhenti saat anggaran habis.
 
-```js
-const slices = [
-  { name: 'laporan harian total', days: 2, value: 8 },
-  { name: 'filter tanggal', days: 1, value: 5 },
-  { name: 'ekspor CSV', days: 2, value: 4 },
-  { name: 'grafik tren', days: 4, value: 5 },
-  { name: 'laporan per produk', days: 3, value: 6 },
-];
+| Irisan | Hari | Nilai | Nilai per hari |
+| --- | --- | --- | --- |
+| filter tanggal | 1 | 5 | 5 |
+| laporan harian total | 2 | 8 | 4 |
+| ekspor CSV | 2 | 4 | 2 |
+| laporan per produk | 3 | 6 | 2 |
+| grafik tren | 4 | 5 | 1,25 |
 
-const budget = 6;
-const ranked = [...slices].sort((a, b) => b.value / b.days - a.value / a.days);
+Dengan anggaran 6 hari, tiga baris teratas muat: filter tanggal, laporan harian total, dan ekspor CSV, total 5 hari.
 
-let used = 0;
-const chosen = [];
-for (const s of ranked) {
-  if (used + s.days <= budget) {
-    chosen.push(s.name);
-    used += s.days;
-  }
-}
-console.log('dikerjakan:', chosen);
-console.log('hari terpakai:', used, 'dari', budget);
-```
-
-```text
-dikerjakan: [ 'filter tanggal', 'laporan harian total', 'ekspor CSV' ]
-hari terpakai: 5 dari 6
-```
-
-Perhatikan bahwa urutan pengerjaan nggak sama dengan urutan nilai per hari. Filter tanggal nggak berguna tanpa laporan dasarnya, jadi dalam praktik kamu memperhatikan ketergantungan. Skrip ini alat berpikir, bukan alat penjadwal. Yang penting ialah kebiasaannya: tiap potongan punya nilai dan biaya yang eksplisit, sehingga yang ditunda dipilih dengan sadar.
+Perhatikan bahwa urutan pengerjaan nggak sama dengan urutan nilai per hari. Filter tanggal nggak berguna tanpa laporan dasarnya, jadi dalam praktik kamu memperhatikan ketergantungan. Tabel ini alat berpikir, bukan penjadwal. Yang penting ialah kebiasaannya: tiap potongan punya nilai dan biaya yang eksplisit, sehingga yang ditunda dipilih dengan sadar.
 
 ## Potongan pertama harus mengajarkan sesuatu
 

@@ -23,27 +23,13 @@ Hindari kata pengisi dan penegas kosong seperti "sangat penting" atau "tentu saj
 
 ## Ukur keterbacaan secara kasar
 
-Ukuran sederhana nggak menggantikan penilaian, tapi menangkap masalah umum seperti kalimat yang kepanjangan. Skrip ini menghitung rata-rata panjang kalimat dan menandai yang terlalu panjang.
+Ukuran sederhana nggak menggantikan penilaian, tapi menangkap masalah umum seperti kalimat yang kepanjangan. Hitung jumlah kata per kalimat, lalu tandai yang melewati sekitar 25 kata. Contoh satu paragraf berisi tiga kalimat:
 
-```js
-const text = `Layanan pembayaran perlu timeout 5 detik. Panggilan tanpa timeout menahan koneksi. Karena koneksi yang tertahan itu terus menumpuk selama jam sibuk dan akhirnya menghabiskan seluruh kolam koneksi yang tersedia sehingga layanan lain yang bergantung pada database yang sama ikut melambat dan gagal, kita perlu memasang batas waktu pada setiap panggilan keluar.`;
-
-const sentences = text.split('. ').map((s) => s.trim()).filter(Boolean);
-const lengths = sentences.map((s) => s.split(/\s+/).length);
-const average = lengths.reduce((a, b) => a + b, 0) / lengths.length;
-
-console.log('jumlah kalimat:', sentences.length);
-console.log('panjang (kata):', lengths.join(', '));
-console.log('rata-rata:', average.toFixed(1));
-console.log('terlalu panjang:', lengths.filter((n) => n > 25).length);
-```
-
-```text
-jumlah kalimat: 3
-panjang (kata): 6, 5, 40
-rata-rata: 17.0
-terlalu panjang: 1
-```
+| Kalimat | Jumlah kata |
+| --- | --- |
+| Layanan pembayaran perlu timeout 5 detik. | 6 |
+| Panggilan tanpa timeout menahan koneksi. | 5 |
+| Karena koneksi yang tertahan itu terus menumpuk selama jam sibuk dan akhirnya menghabiskan seluruh kolam koneksi yang tersedia sehingga layanan lain yang bergantung pada database yang sama ikut melambat dan gagal, kita perlu memasang batas waktu pada setiap panggilan keluar. | 40 |
 
 Rata-rata 17 terlihat wajar, tapi kalimat ketiga berisi 40 kata dan sulit diikuti. Rata-rata menyembunyikan masalah, jadi lihat juga nilai terpanjang. Kalimat itu bisa dipecah menjadi tiga: koneksi yang tertahan menumpuk saat jam sibuk, kolam koneksi habis dan layanan lain ikut melambat, jadi semua panggilan keluar perlu batas waktu.
 

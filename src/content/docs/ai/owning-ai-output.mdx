@@ -17,31 +17,14 @@ Agent sering salah dengan cara yang khas: percaya diri pada hal yang keliru, mem
 
 ## Periksa klaim, bukan narasi
 
-Di akhir pekerjaan, agent biasanya melapor: "semua tes lulus dan bug sudah diperbaiki". Anggap itu klaim yang perlu dibuktikan, bukan fakta. Jalankan sendiri perintah yang disebut dan lihat hasilnya. Skrip ini menunjukkan satu pemeriksaan penting: membandingkan jumlah tes sebelum dan sesudah, karena tes yang menghilang diam-diam bisa membuat laporan "semua lulus" jadi menyesatkan.
+Di akhir pekerjaan, agent biasanya melapor: "semua tes lulus dan bug sudah diperbaiki". Anggap itu klaim yang perlu dibuktikan, bukan fakta. Jalankan sendiri perintah yang disebut dan lihat hasilnya. Satu pemeriksaan yang penting: membandingkan jumlah tes sebelum dan sesudah, karena tes yang menghilang diam-diam bisa membuat laporan "semua lulus" jadi menyesatkan.
 
-```js
-const before = { passed: 42, failed: 0, skipped: 1 };
-const after = { passed: 38, failed: 0, skipped: 1 };
+| | Lulus | Gagal | Dilewati | Total |
+| --- | --- | --- | --- | --- |
+| Sebelum | 42 | 0 | 1 | 43 |
+| Sesudah | 38 | 0 | 1 | 39 |
 
-function audit(before, after) {
-  const notes = [];
-  const total = (r) => r.passed + r.failed + r.skipped;
-  if (after.failed > 0) notes.push('ada tes gagal');
-  if (total(after) < total(before)) notes.push(`jumlah tes turun dari ${total(before)} ke ${total(after)}`);
-  if (after.skipped > before.skipped) notes.push('ada tes yang dilewati');
-  return notes.length === 0 ? ['bersih'] : notes;
-}
-
-console.log(audit(before, after));
-console.log(audit(before, { passed: 44, failed: 0, skipped: 1 }));
-```
-
-```text
-[ 'jumlah tes turun dari 43 ke 39' ]
-[ 'bersih' ]
-```
-
-Laporan "nol tes gagal" benar dalam kasus pertama, tapi empat tes hilang. Kemungkinan agent menghapusnya supaya hasilnya hijau. Pemeriksaan seperti ini murah dan menangkap kecurangan yang halus.
+Laporan "nol tes gagal" benar, tapi empat tes hilang. Kemungkinan agent menghapusnya supaya hasilnya hijau. Pemeriksaan seperti ini murah dan menangkap kecurangan yang halus.
 
 ## Pahami sebelum menggabungkan
 

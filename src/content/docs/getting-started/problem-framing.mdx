@@ -19,30 +19,16 @@ Kalau kamu langsung membangun tombolnya, kamu mengerjakan tiket dengan benar tap
 
 ## Pernyataan masalah yang bisa diuji
 
-Pernyataan masalah yang baik menyebut siapa, apa yang sulit, dan bagaimana kita tahu sudah teratasi. Skrip kecil ini memeriksa kelengkapan sebuah bingkai, sebagai kebiasaan, bukan sebagai alat serius.
+Pernyataan masalah yang baik menyebut siapa, apa yang sulit, dan bagaimana kita tahu sudah teratasi. Tabel ini bisa kamu salin sebagai templat bingkai. Isinya contoh untuk permintaan tombol ekspor tadi.
 
-```js
-const framing = {
-  who: 'tim keuangan',
-  pain: 'menyalin angka bulanan ke email auditor secara manual, 2 jam tiap bulan',
-  done: 'auditor menerima laporan otomatis tanggal 1 tanpa campur tangan manusia',
-  notDoing: 'ekspor bebas untuk semua halaman',
-};
+| Bagian | Contoh isinya | Kalau kosong |
+| --- | --- | --- |
+| Siapa | tim keuangan | Kamu membangun untuk "pengguna" yang abstrak |
+| Rasa sakit | menyalin angka bulanan ke email auditor secara manual, 2 jam tiap bulan | Nggak ada alasan untuk menilai apakah masalah ini layak |
+| Selesai kalau | auditor menerima laporan otomatis tanggal 1 tanpa campur tangan manusia | Proyek nggak pernah berakhir |
+| Nggak dikerjakan | ekspor bebas untuk semua halaman | Cakupan melebar tanpa terasa |
 
-const missing = ['who', 'pain', 'done', 'notDoing'].filter((key) => !framing[key]);
-console.log(missing.length === 0 ? 'bingkai lengkap' : `kurang: ${missing.join(', ')}`);
-
-delete framing.done;
-const missing2 = ['who', 'pain', 'done', 'notDoing'].filter((key) => !framing[key]);
-console.log(missing2.length === 0 ? 'bingkai lengkap' : `kurang: ${missing2.join(', ')}`);
-```
-
-```text
-bingkai lengkap
-kurang: done
-```
-
-Empat bagian itu masing-masing punya fungsi. Siapa mencegah kamu membangun untuk "pengguna" yang abstrak. Rasa sakit yang diukur, seperti dua jam tiap bulan, memberi alasan untuk menilai apakah masalah ini layak. Kriteria selesai mencegah proyek yang nggak pernah berakhir. Dan bagian yang sengaja nggak dikerjakan menetapkan batas, yang sering lebih menentukan daripada daftar fitur.
+Empat bagian itu masing-masing punya fungsi. Bagian siapa mencegah kamu membangun untuk "pengguna" yang abstrak. Rasa sakit yang diukur, seperti dua jam tiap bulan, memberi alasan untuk menilai apakah masalah ini layak. Kriteria selesai mencegah proyek yang nggak pernah berakhir. Dan bagian yang sengaja nggak dikerjakan menetapkan batas, yang sering lebih menentukan daripada daftar fitur.
 
 ## Cari akar, jangan berhenti di gejala
 

@@ -17,33 +17,17 @@ Tugasmu bukan menyetujui permintaan, melainkan mengubahnya jadi sesuatu yang bis
 
 ## Kategori pertanyaan
 
-Daftar kategori membantu supaya nggak ada yang terlewat. Untuk fitur apa pun, tanyakan seputar: siapa pemakainya dan apa izinnya, kondisi awal dan akhir, kasus kosong dan kasus ekstrem, kegagalan (apa yang terjadi saat layanan luar mati), skala (seratus baris atau sejuta), dan efek ke sistem lain. Skrip berikut menghasilkan daftar pertanyaan dari kategori itu untuk sebuah fitur, supaya kamu bisa menjadikannya templat rapat.
+Daftar kategori membantu supaya nggak ada yang terlewat. Untuk fitur apa pun, tanyakan seputar: siapa pemakainya dan apa izinnya, kondisi awal dan akhir, kasus kosong dan kasus ekstrem, kegagalan (apa yang terjadi saat layanan luar mati), skala (seratus baris atau sejuta), dan efek ke sistem lain. Tabel berikut mengubah kategori itu menjadi pertanyaan siap pakai, supaya bisa jadi templat rapat.
 
-```js
-const categories = {
-  siapa: 'Siapa yang boleh melakukan ini, dan siapa yang terdampak?',
-  kosong: 'Apa yang terjadi saat datanya kosong atau belum ada?',
-  ekstrem: 'Berapa jumlah terbesar yang masuk akal?',
-  gagal: 'Apa yang terjadi kalau layanan yang dipanggil gagal di tengah jalan?',
-  efek: 'Sistem atau tim lain apa yang ikut terpengaruh?',
-};
+| Kategori | Pertanyaan untuk fitur "batalkan pesanan" |
+| --- | --- |
+| Siapa | Siapa yang boleh membatalkan, dan siapa yang terdampak? |
+| Kasus kosong | Apa yang terjadi saat datanya kosong atau belum ada? |
+| Ekstrem | Berapa jumlah terbesar yang masuk akal? |
+| Kegagalan | Apa yang terjadi kalau layanan yang dipanggil gagal di tengah jalan? |
+| Efek | Sistem atau tim lain apa yang ikut terpengaruh? |
 
-function questionsFor(feature) {
-  return Object.values(categories).map((q, i) => `${i + 1}. [${feature}] ${q}`);
-}
-
-console.log(questionsFor('batalkan pesanan').slice(0, 3).join('\n'));
-console.log('total pertanyaan:', questionsFor('batalkan pesanan').length);
-```
-
-```text
-1. [batalkan pesanan] Siapa yang boleh melakukan ini, dan siapa yang terdampak?
-2. [batalkan pesanan] Apa yang terjadi saat datanya kosong atau belum ada?
-3. [batalkan pesanan] Berapa jumlah terbesar yang masuk akal?
-total pertanyaan: 5
-```
-
-Daftar semacam ini bukan pengganti berpikir. Fungsinya memaksa pertanyaan yang biasanya kamu lewati karena merasa sudah paham.
+Tabel semacam ini bukan pengganti berpikir. Fungsinya memaksa pertanyaan yang biasanya kamu lewati karena merasa sudah paham.
 
 ## Kebutuhan, keinginan, dan solusi
 
