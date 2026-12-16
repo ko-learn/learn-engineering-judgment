@@ -25,7 +25,7 @@ The lessons are located in `src/content/docs/`, with one folder per section:
 |---|---|
 | `getting-started/` | Membingkai Masalah, Menggali Kebutuhan dengan Pertanyaan Tepat |
 | `review/` | Mereview Kode dengan Berguna, Memberi Umpan Balik yang Diterima |
-| `decisions/` | Catatan Keputusan Arsitektur (ADR), Matriks Trade-off, Keputusan yang Bisa Dibalik dan yang Tidak |
+| `decisions/` | Catatan Keputusan Arsitektur (ADR), Matriks Trade-off, Keputusan yang Bisa Dibalik dan yang Sulit Dibalik |
 | `estimation/` | Estimasi yang Jujur, Memotong Cakupan, Memutuskan Soal Utang Teknis |
 | `writing/` | Tulisan Teknis yang Dibaca, Deskripsi Pull Request yang Membantu Reviewer, Update Status yang Jelas |
 | `ai/` | Mendelegasikan Kerja ke AI Agent, Bertanggung Jawab atas Hasil AI, Memverifikasi Klaim Agent |
