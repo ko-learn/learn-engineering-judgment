@@ -15,6 +15,8 @@ Review kode ialah salah satu kebiasaan paling berpengaruh dalam tim. Tapi review
 
 Mulai dari hal yang paling mahal kalau salah, turun ke yang paling murah. Pertama, apakah perubahan ini memecahkan masalah yang dimaksud? Baca deskripsinya dulu, baru kodenya. Kedua, apakah benar: kasus tepi, penanganan kegagalan, dan keamanan. Ketiga, apakah desainnya cocok dengan sisa sistem: nama, batas modul, dan duplikasi. Keempat, apakah ada tes yang akan gagal kalau perilakunya rusak. Terakhir, gaya dan keterbacaan, yang idealnya sudah ditangani formatter dan linter, bukan manusia.
 
+![Urutan memeriksa sebuah perubahan](../../../assets/diagrams/review-order.svg)
+
 Urutan ini mencegah kesalahan umum: menghabiskan seluruh energi pada nama variabel sementara celah keamanan lolos.
 
 ## Apa yang dicari di dalam diff

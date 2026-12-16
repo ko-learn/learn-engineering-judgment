@@ -13,6 +13,8 @@ Saat estimasi terlalu besar, godaannya ialah bekerja lebih cepat atau lebih lama
 
 Cara memotong yang umum tapi keliru ialah per lapisan: minggu pertama database, minggu kedua API, minggu ketiga tampilan. Selama tiga minggu nggak ada yang bisa dipakai atau dicoba, dan masalah integrasi baru muncul di akhir. Irisan vertikal memotong menurut kemampuan: satu alur sempit yang menembus semua lapisan, dari tampilan sampai database, dan sudah bisa dipakai.
 
+![Irisan vertikal menembus semua lapisan](../../../assets/diagrams/vertical-slice.svg)
+
 Contoh fitur "laporan penjualan". Irisan horizontal: skema laporan, lalu endpoint, lalu halaman. Irisan vertikal: pertama, satu laporan harian total penjualan, tanpa filter, dengan tabel sederhana. Kedua, filter tanggal. Ketiga, ekspor. Keempat, grafik. Setelah irisan pertama, ada sesuatu yang bisa diperlihatkan ke pengguna, dan kamu belajar apakah arah kerjanya benar.
 
 ## Menyusun dan memilih irisan
