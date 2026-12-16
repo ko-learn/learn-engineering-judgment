@@ -1,0 +1,68 @@
+---
+title: Mereview Kode dengan Berguna
+description: Menentukan apa yang layak diperiksa saat review, dari kebenaran sampai keterbacaan, memakai daftar periksa berurutan, dan menjaga review kecil dan cepat supaya benar-benar menangkap masalah.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Review kode ialah salah satu kebiasaan paling berpengaruh dalam tim. Tapi review yang buruk, yang cuma mengomentari spasi atau langsung menyetujui diff besar, memberi rasa aman palsu. Review yang baik tahu apa yang dicari dan dalam urutan apa.
+
+## Urutan yang masuk akal
+
+Mulai dari hal yang paling mahal kalau salah, turun ke yang paling murah. Pertama, apakah perubahan ini memecahkan masalah yang dimaksud? Baca deskripsinya dulu, baru kodenya. Kedua, apakah benar: kasus tepi, penanganan kegagalan, dan keamanan. Ketiga, apakah desainnya cocok dengan sisa sistem: nama, batas modul, dan duplikasi. Keempat, apakah ada tes yang akan gagal kalau perilakunya rusak. Terakhir, gaya dan keterbacaan, yang idealnya sudah ditangani formatter dan linter, bukan manusia.
+
+Urutan ini mencegah kesalahan umum: menghabiskan seluruh energi pada nama variabel sementara celah keamanan lolos.
+
+## Apa yang dicari di dalam diff
+
+Beberapa pola yang layak selalu dicurigai: input dari luar yang langsung dipakai tanpa validasi, kueri database di dalam perulangan, error yang ditelan diam-diam, perubahan yang menyentuh data pengguna tanpa tes, dan konfigurasi atau rahasia yang ikut ter-commit. Skrip sederhana berikut memindai diff untuk beberapa tanda itu. Ia bukan pengganti membaca, tapi menunjukkan bagaimana pemeriksaan mekanis bisa membebaskan perhatianmu.
+
+```js
+const diff = `
++  const rows = await db.query("SELECT * FROM users WHERE id = " + req.query.id);
++  try { await save(order); } catch (e) {}
++  const key = "sk_live_abc123";
++  console.log("saved", order.id);
+`;
+
+const checks = [
+  { name: 'SQL dirangkai dari string', test: /query\(.*\+/ },
+  { name: 'error ditelan', test: /catch\s*\(\w*\)\s*\{\s*\}/ },
+  { name: 'kemungkinan rahasia', test: /(sk_live|password\s*=|api[_-]?key\s*=)/i },
+];
+
+for (const check of checks) {
+  console.log(check.test.test(diff) ? 'TEMUAN' : 'bersih ', check.name);
+}
+```
+
+```text
+TEMUAN SQL dirangkai dari string
+TEMUAN error ditelan
+TEMUAN kemungkinan rahasia
+```
+
+Ketiga temuan itu serius dan layak memblokir penggabungan. Perhatikan bahwa yang paling berharga dari review bukan menemukan salah ketik, tapi menangkap hal yang baru terasa mahal beberapa minggu kemudian.
+
+## Ukuran menentukan kualitas
+
+Penelitian dan pengalaman sama-sama menunjukkan: makin besar diff, makin dangkal review. Orang yang melihat empat ratus baris cenderung menyetujui dengan cepat, tapi sepuluh baris diperiksa teliti. Kalau kamu penulisnya, pecah perubahan jadi bagian kecil yang masing-masing punya satu tujuan. Kalau kamu pereviewnya dan diff terlalu besar, mintalah dipecah. Itu bukan sikap menyulitkan, tapi cara menjaga kualitas.
+
+Review juga perlu cepat. Diff yang menunggu dua hari memblokir penulisnya dan memaksanya berpindah konteks. Tetapkan kebiasaan tim, misalnya merespons dalam satu hari kerja.
+
+## Pahami sebelum menyetujui
+
+Persetujuan berarti kamu ikut bertanggung jawab. Kalau ada bagian yang nggak kamu pahami, katakan, jangan menyetujui supaya cepat. Menyetujui kode yang nggak kamu mengerti ialah cara terbaik membuat review jadi formalitas.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Diff buatan agent sering besar dan rapi, sehingga mudah disetujui sekilas. Perlakukan lebih ketat: jalankan tesnya sendiri, cari file yang diubah di luar permintaan, dan periksa apakah ada tes yang dilemahkan atau dihapus supaya hasilnya hijau. Diff yang rapi bukan bukti diff yang benar.
+</Aside>
+
+## Ringkasan
+
+- Review dari yang paling mahal ke yang paling murah: tujuan, kebenaran, desain, tes, lalu gaya.
+- Otomatiskan yang bisa diotomatiskan, dan fokuskan perhatian manusia pada hal yang butuh penilaian.
+- Diff besar menghasilkan review dangkal, jadi pecah perubahan jadi bagian kecil dan tinjau dengan cepat.
+- Menyetujui berarti ikut bertanggung jawab, termasuk untuk diff buatan agent.

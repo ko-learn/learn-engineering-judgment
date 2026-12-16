@@ -1,0 +1,76 @@
+---
+title: Deskripsi Pull Request yang Membantu Reviewer
+description: Menulis deskripsi PR berisi alasan, perubahan, cara menguji, dan risiko, memakai templat, dan memeriksa kelengkapannya otomatis supaya reviewer nggak perlu menebak.
+sidebar:
+  order: 2
+---
+
+Deskripsi pull request ialah tulisan teknis yang paling sering kamu buat dan paling sering diabaikan. Deskripsi kosong memaksa reviewer menyusun ulang konteks dari diff, dan itu memperlambat review sekaligus menurunkan kualitasnya.
+
+## Apa yang perlu dijawab
+
+Reviewer ingin tahu empat hal sebelum membaca satu baris kode. Kenapa perubahan ini ada, dan masalah apa yang dipecahkan? Apa yang berubah, di tingkat tinggi? Bagaimana kamu mengujinya, dan bagaimana ia bisa mengujinya sendiri? Apa risikonya, dan bagaimana mengembalikannya kalau bermasalah?
+
+Bagian "kenapa" paling sering hilang, padahal paling berguna. Diff menunjukkan apa yang berubah, tapi nggak pernah menjelaskan alasannya. Tanpa alasan, reviewer nggak bisa menilai apakah pendekatannya tepat, hanya apakah kodenya rapi.
+
+## Templat
+
+Templat membuat tim konsisten dan membantu penulis nggak lupa bagian penting. Simpan sebagai berkas di repositori supaya otomatis muncul setiap kali PR dibuat. Berikut contoh isinya.
+
+```md title="pr-template.md"
+## Kenapa
+Checkout lambat saat layanan email lambat (p95 3 detik). Tiket CHK-412.
+
+## Apa yang berubah
+Pengiriman email dipindah ke antrean. Checkout hanya menaruh pesan.
+
+## Cara menguji
+Jalankan tes lalu coba checkout dengan layanan email dimatikan. Respons harus tetap di bawah 500 ms.
+
+## Risiko dan rollback
+Email bisa terlambat beberapa detik. Rollback dengan mematikan flag antrean.
+```
+
+Templat itu pendek dengan sengaja. Templat yang terlalu panjang membuat orang mengisi asal atau menghapusnya.
+
+## Memeriksa kelengkapan otomatis
+
+Karena bentuknya tetap, kelengkapan deskripsi bisa diperiksa mesin. Skrip ini memeriksa apakah tiap bagian ada dan terisi lebih dari sekadar judul, dan bisa dipasang di CI untuk mengingatkan penulis.
+
+```js
+import fs from 'node:fs';
+
+const body = fs.readFileSync('pr-template.md', 'utf8');
+const required = ['Kenapa', 'Apa yang berubah', 'Cara menguji', 'Risiko dan rollback'];
+
+const sections = body.split(/^## /m).slice(1);
+const problems = [];
+for (const name of required) {
+  const section = sections.find((s) => s.startsWith(name));
+  if (!section) problems.push(`bagian hilang: ${name}`);
+  else if (section.replace(name, '').trim().length < 20) problems.push(`terlalu singkat: ${name}`);
+}
+
+console.log(problems.length === 0 ? 'deskripsi lengkap' : problems.join('\n'));
+console.log('jumlah bagian:', sections.length);
+```
+
+```text
+deskripsi lengkap
+jumlah bagian: 4
+```
+
+Skrip ini hanya memeriksa kehadiran, bukan kualitas. Kalimat "perbaikan" di bagian Kenapa akan lolos. Pemeriksaan mekanis menutup kelalaian, tapi isi yang bagus tetap tanggung jawab penulis.
+
+## Ukuran dan fokus
+
+Deskripsi yang baik bergantung pada PR yang fokus. Kalau kamu kesulitan menulis bagian "apa yang berubah" dalam dua kalimat, PR-nya mungkin berisi terlalu banyak hal dan sebaiknya dipecah. Pisahkan perubahan mekanis, seperti penamaan ulang atau pemformatan, dari perubahan perilaku, supaya reviewer bisa melewati bagian pertama dengan cepat dan memusatkan perhatian pada bagian kedua.
+
+Sertakan tangkapan layar untuk perubahan tampilan dan hasil sebelum dan sesudah untuk perubahan performa. Satu angka nyata lebih meyakinkan daripada tiga kalimat klaim.
+
+## Ringkasan
+
+- Deskripsi PR menjawab kenapa, apa yang berubah, cara menguji, dan risiko beserta rollback.
+- Bagian kenapa paling berguna dan paling sering hilang, karena diff nggak pernah menjelaskan alasan.
+- Simpan templat pendek di repositori, dan periksa kehadiran bagiannya lewat CI.
+- PR yang fokus lebih mudah dijelaskan. Pisahkan perubahan mekanis dari perubahan perilaku.

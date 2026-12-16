@@ -1,0 +1,68 @@
+---
+title: Memotong Cakupan
+description: Mengiris fitur besar jadi potongan tipis yang bisa dirilis sendiri, memilih potongan pertama yang memberi nilai dan pelajaran, dan menunda sisanya tanpa merusak keseluruhan.
+sidebar:
+  order: 2
+---
+
+Saat estimasi terlalu besar, godaannya ialah bekerja lebih cepat atau lebih lama. Pilihan yang lebih baik hampir selalu: kerjakan lebih sedikit. Memotong cakupan ialah keterampilan paling berharga untuk menepati jadwal tanpa mengorbankan kualitas.
+
+## Irisan vertikal, bukan horizontal
+
+Cara memotong yang umum tapi keliru ialah per lapisan: minggu pertama database, minggu kedua API, minggu ketiga tampilan. Selama tiga minggu nggak ada yang bisa dipakai atau dicoba, dan masalah integrasi baru muncul di akhir. Irisan vertikal memotong menurut kemampuan: satu alur sempit yang menembus semua lapisan, dari tampilan sampai database, dan sudah bisa dipakai.
+
+Contoh fitur "laporan penjualan". Irisan horizontal: skema laporan, lalu endpoint, lalu halaman. Irisan vertikal: pertama, satu laporan harian total penjualan, tanpa filter, dengan tabel sederhana. Kedua, filter tanggal. Ketiga, ekspor. Keempat, grafik. Setelah irisan pertama, ada sesuatu yang bisa diperlihatkan ke pengguna, dan kamu belajar apakah arah kerjanya benar.
+
+## Menyusun dan memilih irisan
+
+Skrip berikut menyusun irisan berdasarkan nilai per hari kerja, lalu memilih sebanyak yang muat dalam anggaran waktu. Ini menyederhanakan kenyataan, tapi memperlihatkan cara berpikirnya: urutkan berdasarkan nilai yang dibagi usaha, dan berhenti saat anggaran habis.
+
+```js
+const slices = [
+  { name: 'laporan harian total', days: 2, value: 8 },
+  { name: 'filter tanggal', days: 1, value: 5 },
+  { name: 'ekspor CSV', days: 2, value: 4 },
+  { name: 'grafik tren', days: 4, value: 5 },
+  { name: 'laporan per produk', days: 3, value: 6 },
+];
+
+const budget = 6;
+const ranked = [...slices].sort((a, b) => b.value / b.days - a.value / a.days);
+
+let used = 0;
+const chosen = [];
+for (const s of ranked) {
+  if (used + s.days <= budget) {
+    chosen.push(s.name);
+    used += s.days;
+  }
+}
+console.log('dikerjakan:', chosen);
+console.log('hari terpakai:', used, 'dari', budget);
+```
+
+```text
+dikerjakan: [ 'filter tanggal', 'laporan harian total', 'ekspor CSV' ]
+hari terpakai: 5 dari 6
+```
+
+Perhatikan bahwa urutan pengerjaan nggak sama dengan urutan nilai per hari. Filter tanggal nggak berguna tanpa laporan dasarnya, jadi dalam praktik kamu memperhatikan ketergantungan. Skrip ini alat berpikir, bukan alat penjadwal. Yang penting ialah kebiasaannya: tiap potongan punya nilai dan biaya yang eksplisit, sehingga yang ditunda dipilih dengan sadar.
+
+## Potongan pertama harus mengajarkan sesuatu
+
+Pilih irisan pertama yang menjawab pertanyaan paling berisiko. Kalau ketidakpastian terbesar ialah apakah API partner bisa diandalkan, irisan pertama sebaiknya satu panggilan nyata ke API itu, bukan tampilan yang cantik. Dengan begitu, kabar buruk datang di hari kedua, bukan di minggu keenam. Prinsipnya: kerjakan hal yang paling berisiko lebih dulu, bukan yang paling mudah.
+
+## Yang ditunda tetap tercatat
+
+Memotong cakupan bukan membuang. Catat apa yang ditunda dan alasannya, supaya pemangku kepentingan tahu bahwa grafik tren ada di giliran berikutnya, bukan dilupakan. Sampaikan dalam bentuk pilihan: "kita bisa rilis laporan dasar minggu depan, atau semua fitur dalam enam minggu. Mana yang lebih berguna?" Pilihan yang jelas membuat percakapan jadi soal prioritas, bukan soal kamu terlalu lambat.
+
+## Hati-hati dengan pemotongan yang merusak
+
+Ada hal yang nggak boleh dipotong demi jadwal: keamanan, pencadangan data, dan tes untuk logika yang menyentuh uang atau data pengguna. Memotong bagian ini menciptakan utang yang bunganya jauh lebih mahal daripada fitur yang tertunda. Potong lebar fitur, bukan kualitas fondasinya.
+
+## Ringkasan
+
+- Saat estimasi terlalu besar, kerjakan lebih sedikit, bukan lebih cepat.
+- Iris secara vertikal: tiap potongan menembus semua lapisan dan sudah bisa dipakai.
+- Pilih potongan pertama yang menjawab ketidakpastian terbesar, lalu urutkan sisanya menurut nilai dibanding usaha.
+- Catat yang ditunda, sampaikan sebagai pilihan, dan jangan memotong keamanan atau tes untuk logika kritis.

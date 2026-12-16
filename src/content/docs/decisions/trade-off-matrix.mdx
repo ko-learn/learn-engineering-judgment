@@ -1,0 +1,84 @@
+---
+title: Matriks Trade-off
+description: Membandingkan opsi teknis secara terstruktur dengan kriteria berbobot, menguji sensitivitas hasil terhadap bobot, dan memakai matriks untuk memicu diskusi, bukan menggantikannya.
+sidebar:
+  order: 2
+---
+
+Dua insinyur pintar bisa memandang dua opsi yang sama dan sampai ke kesimpulan berlawanan, tanpa ada yang salah. Biasanya mereka memberi bobot berbeda pada hal yang penting. Matriks trade-off membuat perbedaan bobot itu terlihat, sehingga perdebatan beralih dari "opsi mana yang benar" ke "apa yang kita pentingkan".
+
+## Membangun matriks
+
+Langkahnya sederhana. Tulis opsi yang serius dipertimbangkan, biasanya dua sampai empat. Tulis kriteria yang penting untuk kasus ini, bukan daftar umum. Beri bobot tiap kriteria sesuai kepentingannya, lalu beri nilai tiap opsi per kriteria. Skor akhir ialah jumlah nilai dikali bobot.
+
+```js
+function score(options, weights) {
+  return options
+    .map((o) => ({
+      name: o.name,
+      total: Object.entries(weights).reduce((sum, [k, w]) => sum + w * o.scores[k], 0),
+    }))
+    .sort((a, b) => b.total - a.total);
+}
+
+const options = [
+  { name: 'Postgres saja', scores: { simplicity: 5, speed: 3, cost: 5, team: 5 } },
+  { name: 'Postgres + Redis', scores: { simplicity: 3, speed: 5, cost: 3, team: 3 } },
+];
+
+const weights = { simplicity: 3, speed: 2, cost: 2, team: 3 };
+for (const row of score(options, weights)) console.log(row.name, row.total);
+```
+
+```text
+Postgres saja 46
+Postgres + Redis 34
+```
+
+Dengan bobot ini, solusi sederhana menang. Perhatikan bahwa hasilnya bergantung pada bobot dan nilai, yang semuanya penilaian manusia. Angka 46 versus 34 terlihat objektif, tapi sebenarnya merangkum pendapat tim.
+
+## Uji sensitivitas
+
+Pertanyaan paling berguna setelah mendapat hasil: seberapa mudah hasilnya terbalik? Kalau mengubah satu bobot sedikit saja membalik pemenang, keputusannya tipis dan perlu diskusi lebih lanjut. Kalau pemenangnya tetap di berbagai bobot masuk akal, keputusannya kokoh.
+
+```js
+const options = [
+  { name: 'Postgres saja', scores: { simplicity: 5, speed: 3 } },
+  { name: 'Postgres + Redis', scores: { simplicity: 3, speed: 5 } },
+];
+
+for (const speedWeight of [1, 2, 3, 4, 5]) {
+  const weights = { simplicity: 3, speed: speedWeight };
+  const best = options
+    .map((o) => ({ name: o.name, total: 3 * o.scores.simplicity + speedWeight * o.scores.speed }))
+    .sort((a, b) => b.total - a.total)[0];
+  console.log(`bobot kecepatan ${speedWeight}: ${best.name}`);
+}
+```
+
+```text
+bobot kecepatan 1: Postgres saja
+bobot kecepatan 2: Postgres saja
+bobot kecepatan 3: Postgres saja
+bobot kecepatan 4: Postgres + Redis
+bobot kecepatan 5: Postgres + Redis
+```
+
+Pembalikan terjadi saat bobot kecepatan melewati tiga, yaitu bobot kesederhanaan. Informasi ini lebih berguna daripada skor: pertanyaan yang perlu dijawab tim ialah apakah kecepatan benar-benar lebih penting daripada kesederhanaan untuk produk ini. Itu pertanyaan yang bisa dijawab dengan data beban, bukan dengan selera.
+
+## Kriteria yang sering terlupa
+
+Daftar kriteria yang baik mencakup hal di luar fitur: biaya operasional (siapa yang bangun tengah malam), keakraban tim, seberapa sulit diganti kalau salah (reversibilitas), risiko vendor, dan dampak ke keamanan. Keputusan yang mudah dibatalkan layak dibuat cepat dengan analisis tipis. Keputusan yang sulit dibatalkan layak mendapat analisis yang jauh lebih teliti.
+
+## Matriks bukan pengambil keputusan
+
+Jangan memperlakukan skor sebagai vonis. Kalau hasilnya bertentangan dengan intuisi kuat seorang senior, itu sinyal bahwa ada kriteria yang terlewat, bukan bahwa intuisi salah. Tambahkan kriterianya dan hitung ulang. Sebaliknya, kalau kamu menyesuaikan angka sampai opsi favoritmu menang, itu pembenaran, bukan analisis. Cara jujurnya: tetapkan kriteria dan bobot sebelum menilai opsi.
+
+Hasil akhir matriks cocok dijadikan bahan bagian konteks dan konsekuensi sebuah ADR, lengkap dengan opsi yang ditolak.
+
+## Ringkasan
+
+- Matriks trade-off membuat bobot yang berbeda antar-orang terlihat, sehingga debat beralih ke apa yang penting.
+- Pilih dua sampai empat opsi serius dan kriteria yang relevan, lalu hitung nilai dikali bobot.
+- Uji sensitivitas: lihat seberapa mudah pemenang terbalik saat bobot berubah.
+- Tetapkan kriteria dan bobot sebelum menilai opsi, dan jangan memperlakukan skor sebagai vonis.

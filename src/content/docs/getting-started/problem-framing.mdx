@@ -1,0 +1,62 @@
+---
+title: Membingkai Masalah
+description: Menggeser pertanyaan dari "bagaimana membangunnya" ke "masalah apa yang sebenarnya dipecahkan", dengan pernyataan masalah yang bisa diuji, kriteria selesai, dan batas yang jelas.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Developer pemula biasanya diukur dari seberapa cepat tiket selesai. Developer senior diukur dari seberapa sering tiket yang dikerjakannya memang layak dikerjakan. Selisihnya ada di satu kebiasaan: membingkai masalah sebelum menulis kode.
+
+## Permintaan bukan masalah
+
+Permintaan datang dalam bentuk solusi: "tambahkan tombol ekspor ke Excel di halaman laporan". Itu sudah keputusan desain yang dibuat orang lain, dengan informasi yang kamu belum punya. Masalah di baliknya mungkin "tim keuangan perlu mengirim angka bulanan ke auditor", dan itu bisa dipecahkan dengan cara yang jauh lebih murah, misalnya laporan terjadwal lewat email.
+
+Kalau kamu langsung membangun tombolnya, kamu mengerjakan tiket dengan benar tapi bisa saja memecahkan masalah yang salah. Bingkai ulang dulu dengan tiga pertanyaan: siapa yang mengalami masalah ini, apa yang mereka coba capai, dan apa yang terjadi kalau kita nggak melakukan apa-apa.
+
+## Pernyataan masalah yang bisa diuji
+
+Pernyataan masalah yang baik menyebut siapa, apa yang sulit, dan bagaimana kita tahu sudah teratasi. Skrip kecil ini memeriksa kelengkapan sebuah bingkai, sebagai kebiasaan, bukan sebagai alat serius.
+
+```js
+const framing = {
+  who: 'tim keuangan',
+  pain: 'menyalin angka bulanan ke email auditor secara manual, 2 jam tiap bulan',
+  done: 'auditor menerima laporan otomatis tanggal 1 tanpa campur tangan manusia',
+  notDoing: 'ekspor bebas untuk semua halaman',
+};
+
+const missing = ['who', 'pain', 'done', 'notDoing'].filter((key) => !framing[key]);
+console.log(missing.length === 0 ? 'bingkai lengkap' : `kurang: ${missing.join(', ')}`);
+
+delete framing.done;
+const missing2 = ['who', 'pain', 'done', 'notDoing'].filter((key) => !framing[key]);
+console.log(missing2.length === 0 ? 'bingkai lengkap' : `kurang: ${missing2.join(', ')}`);
+```
+
+```text
+bingkai lengkap
+kurang: done
+```
+
+Empat bagian itu masing-masing punya fungsi. Siapa mencegah kamu membangun untuk "pengguna" yang abstrak. Rasa sakit yang diukur, seperti dua jam tiap bulan, memberi alasan untuk menilai apakah masalah ini layak. Kriteria selesai mencegah proyek yang nggak pernah berakhir. Dan bagian yang sengaja nggak dikerjakan menetapkan batas, yang sering lebih menentukan daripada daftar fitur.
+
+## Cari akar, jangan berhenti di gejala
+
+Teknik lima kali kenapa membantu: dari "laporan lambat" tanya kenapa sampai kamu menemukan hal yang bisa diubah. Laporan lambat karena query berat, query berat karena tabel nggak punya indeks, tabel nggak punya indeks karena nggak ada yang meninjau skema. Perbaikan di lapisan paling bawah yang masih ada dalam kendalimu biasanya paling awet. Tapi berhenti saat jawabannya sudah di luar kendalimu, jangan sampai menyalahkan "budaya perusahaan" untuk masalah yang bisa diselesaikan dengan satu indeks.
+
+## Biaya diam
+
+Pertanyaan yang sering terlupa: bagaimana kalau kita nggak melakukan apa-apa? Kalau jawabannya "tim keuangan tetap menyalin dua jam sebulan", itu masalah nyata tapi kecil. Kalau jawabannya "auditor menolak laporan dan perusahaan kena denda", prioritasnya berubah drastis. Membandingkan biaya masalah dengan biaya solusi ialah inti dari menilai apakah sebuah pekerjaan layak diambil.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Agent akan dengan senang hati membangun apa pun yang kamu minta, termasuk solusi untuk masalah yang salah. Sebelum memberi tugas, tulis tiga baris: siapa yang terdampak, apa kriteria selesai, dan apa yang nggak dikerjakan. Tempel ketiganya di awal prompt supaya agent punya batas yang sama denganmu.
+</Aside>
+
+## Ringkasan
+
+- Permintaan sering sudah berbentuk solusi. Gali masalah di baliknya sebelum membangun.
+- Pernyataan masalah yang baik menyebut siapa, rasa sakitnya yang terukur, kriteria selesai, dan apa yang nggak dikerjakan.
+- Lima kali kenapa membantu menemukan akar, dan berhenti saat jawabannya di luar kendalimu.
+- Bandingkan biaya masalah dengan biaya solusi, termasuk biaya kalau nggak melakukan apa-apa.

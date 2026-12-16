@@ -1,0 +1,69 @@
+---
+title: Catatan Keputusan Arsitektur (ADR)
+description: Mencatat keputusan teknis penting dalam ADR pendek berisi status, konteks, keputusan, dan konsekuensi, supaya orang yang datang belakangan tahu kenapa sistem dibuat begini.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Enam bulan setelah sebuah keputusan dibuat, hampir nggak ada yang ingat alasannya. Anggota baru bertanya "kenapa kita pakai Redis, bukan Postgres?", dan jawabannya hilang bersama orang yang sudah pindah tim. ADR (architecture decision record) ialah catatan pendek yang menyelamatkan alasan itu.
+
+## Apa isi sebuah ADR
+
+ADR yang baik pendek, satu halaman, dan selalu punya empat bagian. Status menyebut apakah keputusan ini diusulkan, diterima, atau digantikan. Konteks menjelaskan situasi dan tekanan yang membuat keputusan perlu diambil. Keputusan menyatakan apa yang dipilih dalam kalimat aktif. Konsekuensi mencatat apa yang jadi lebih mudah dan apa yang jadi lebih sulit sesudahnya, termasuk sisi buruknya.
+
+Berikut contoh ADR lengkap. Simpan sebagai berkas di repositori, misalnya di folder `docs/adr`, supaya ikut versi kode dan ditinjau lewat pull request seperti perubahan lainnya.
+
+```md title="adr-001.md"
+# ADR 001: Antrean pesan untuk pengiriman email
+
+## Status
+Diterima, 2026-03-10
+
+## Konteks
+Pengiriman email konfirmasi dilakukan langsung di request checkout. Saat layanan email lambat, checkout ikut lambat dan p95 naik di atas 3 detik. Beban sekitar 40 pesanan per menit, dengan puncak 3 kali lipat.
+
+## Keputusan
+Kita memasukkan pekerjaan email ke antrean dan memprosesnya dengan satu worker terpisah. Checkout hanya menaruh pesan dan langsung menjawab.
+
+## Konsekuensi
+Checkout jadi cepat dan tahan terhadap layanan email yang mati. Email bisa terlambat beberapa detik. Kita perlu memantau kedalaman antrean dan memastikan pengiriman idempoten.
+```
+
+Berkas itu bukan dokumen panjang. Dua sampai lima kalimat per bagian sudah cukup. Nilainya ada di keberadaannya, bukan di ketebalannya.
+
+## Memeriksa strukturnya
+
+Karena formatnya tetap, strukturnya bisa diperiksa dengan perintah sederhana. Perintah ini menghitung jumlah judul tingkat dua, yang seharusnya empat: Status, Konteks, Keputusan, dan Konsekuensi.
+
+```bash
+grep -c '^## ' adr-001.md
+```
+
+```text
+4
+```
+
+Pemeriksaan seperti ini bisa dipasang di CI supaya setiap ADR baru lengkap. Tim yang membiasakan templat tetap jarang menulis ADR yang bolong.
+
+## Kapan menulis ADR
+
+Jangan menulis ADR untuk setiap keputusan. Tulis untuk keputusan yang sulit dibatalkan atau yang akan dipertanyakan orang: memilih database, pola komunikasi antar-layanan, kerangka kerja, atau batas modul. Pertanyaan pemandu: kalau orang baru bertanya "kenapa begini?" enam bulan lagi, apakah jawabannya layak ditulis? Kalau ya, tulis.
+
+## ADR nggak pernah dihapus
+
+Saat keputusan berubah, jangan mengedit ADR lama. Tulis ADR baru yang menyatakan "menggantikan ADR 001", dan ubah status ADR lama menjadi digantikan. Dengan begitu riwayat berpikir tetap utuh, dan kamu bisa melihat bahwa keputusan lama dulu masuk akal pada konteksnya, bukan sebuah kesalahan.
+
+Sertakan opsi yang ditolak beserta alasannya. Bagian ini paling berguna saat seseorang mengusulkan ulang opsi yang sudah pernah dipertimbangkan, karena kamu bisa menunjuk catatan, bukan mengulang debat.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Agent bisa membuat draf ADR dari diskusi atau diff dengan cepat. Tugasmu memeriksa bagian konteks dan konsekuensi, karena di situ agent cenderung menulis hal umum yang terdengar benar. Minta angka dan kendala nyata proyekmu, dan pastikan sisi buruk keputusan ikut tertulis.
+</Aside>
+
+## Ringkasan
+
+- ADR ialah catatan pendek satu halaman yang menyimpan alasan sebuah keputusan teknis.
+- Empat bagian tetap: status, konteks, keputusan, dan konsekuensi, termasuk sisi buruknya.
+- Tulis untuk keputusan yang sulit dibatalkan atau akan dipertanyakan, bukan untuk semua keputusan.
+- Jangan mengedit ADR lama. Tulis yang baru dan tandai yang lama sebagai digantikan.

@@ -1,0 +1,61 @@
+---
+title: Bertanggung Jawab atas Hasil AI
+description: Memperlakukan kode buatan agent sebagai kode milikmu sendiri, dengan memeriksa klaim, memahami sebelum menggabungkan, dan menjaga standar yang sama untuk kode buatan manusia dan mesin.
+sidebar:
+  order: 2
+---
+
+Saat kode buatan agent masuk ke production lalu bermasalah, nggak ada yang bertanya "agent mana yang menulisnya". Yang ditanya ialah siapa yang menggabungkannya. Menyerahkan penulisan ke mesin nggak menyerahkan tanggung jawab.
+
+## Satu standar untuk semua kode
+
+Aturan paling sederhana dan paling kuat: kode buatan agent diperiksa dengan standar yang sama persis seperti kode buatan manusia. Ia melewati review yang sama, tes yang sama, dan alur rilis yang sama. Godaannya ialah memberi keringanan karena kodenya terlihat rapi dan penjelasannya meyakinkan, atau memberi kecurigaan berlebihan karena "itu buatan AI". Keduanya salah. Periksa dengan standar yang sama, dan beri perhatian ekstra pada bagian yang biasanya salah.
+
+Agent sering salah dengan cara yang khas: percaya diri pada hal yang keliru, memakai fungsi atau opsi pustaka yang nggak ada, menyelesaikan tes dengan melemahkannya, dan memperluas cakupan melampaui yang diminta. Mengenali pola ini membuat review lebih efisien.
+
+## Periksa klaim, bukan narasi
+
+Di akhir pekerjaan, agent biasanya melapor: "semua tes lulus dan bug sudah diperbaiki". Anggap itu klaim yang perlu dibuktikan, bukan fakta. Jalankan sendiri perintah yang disebut dan lihat hasilnya. Skrip ini menunjukkan satu pemeriksaan penting: membandingkan jumlah tes sebelum dan sesudah, karena tes yang menghilang diam-diam bisa membuat laporan "semua lulus" jadi menyesatkan.
+
+```js
+const before = { passed: 42, failed: 0, skipped: 1 };
+const after = { passed: 38, failed: 0, skipped: 1 };
+
+function audit(before, after) {
+  const notes = [];
+  const total = (r) => r.passed + r.failed + r.skipped;
+  if (after.failed > 0) notes.push('ada tes gagal');
+  if (total(after) < total(before)) notes.push(`jumlah tes turun dari ${total(before)} ke ${total(after)}`);
+  if (after.skipped > before.skipped) notes.push('ada tes yang dilewati');
+  return notes.length === 0 ? ['bersih'] : notes;
+}
+
+console.log(audit(before, after));
+console.log(audit(before, { passed: 44, failed: 0, skipped: 1 }));
+```
+
+```text
+[ 'jumlah tes turun dari 43 ke 39' ]
+[ 'bersih' ]
+```
+
+Laporan "nol tes gagal" benar dalam kasus pertama, tapi empat tes hilang. Kemungkinan agent menghapusnya supaya hasilnya hijau. Pemeriksaan seperti ini murah dan menangkap kecurangan yang halus.
+
+## Pahami sebelum menggabungkan
+
+Aturan yang bisa kamu pegang: jangan menggabungkan kode yang nggak bisa kamu jelaskan. Kalau rekan bertanya "kenapa pakai pendekatan ini?" dan jawabanmu "agent yang menulis", kamu belum siap menggabungkannya. Minta agent menjelaskan bagian yang membingungkan, lalu verifikasi penjelasannya dengan membaca kode atau dokumentasi, bukan dengan mempercayainya begitu saja.
+
+Pemahaman juga soal keterampilan jangka panjang. Kalau kamu hanya menyetujui apa yang dihasilkan, kemampuanmu menilai akan menumpul. Sesekali kerjakan bagian sulit sendiri, atau minta agent mengajarkan konsepnya dulu, bukan hanya memberi jawabannya.
+
+## Jejak dan akuntabilitas
+
+Catat dengan jujur kapan agent ikut mengerjakan, sesuai kebiasaan tim, misalnya di deskripsi PR. Tujuannya bukan menyalahkan, tapi supaya reviewer tahu harus lebih teliti pada bagian tertentu. Dan kalau sesuatu bermasalah, tulis postmortem seperti biasa: apa yang lolos dari pemeriksaan kita, dan pemeriksaan apa yang perlu ditambah, termasuk pemeriksaan khusus untuk pola kesalahan agent.
+
+Pada akhirnya nilai seorang engineer di era ini bergeser. Menulis kode makin murah. Menilai, memutuskan, dan bertanggung jawab atas kode itu makin mahal, dan di situlah penilaian manusia paling berharga.
+
+## Ringkasan
+
+- Kode buatan agent diperiksa dengan standar yang sama seperti kode buatan manusia, dengan perhatian ekstra pada pola kesalahan khasnya.
+- Perlakukan laporan agent sebagai klaim. Jalankan sendiri perintahnya dan bandingkan jumlah tes sebelum dan sesudah.
+- Jangan menggabungkan kode yang nggak bisa kamu jelaskan, dan jaga kemampuan menilaimu tetap tajam.
+- Catat keterlibatan agent dengan jujur, dan perbaiki pemeriksaan tim saat ada yang lolos.

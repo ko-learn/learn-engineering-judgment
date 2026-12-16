@@ -1,0 +1,65 @@
+---
+title: Mendelegasikan Kerja ke AI Agent
+description: Memberi tugas ke agent dengan konteks, batas, dan kriteria selesai yang jelas, memilih tugas yang cocok didelegasikan, dan menentukan titik pemeriksaan sebelum hasilnya dipercaya.
+sidebar:
+  order: 1
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Mendelegasikan ke AI agent ialah keterampilan yang sama dengan mendelegasikan ke rekan junior: hasilnya hanya sebaik instruksinya, dan tanggung jawab akhir tetap di tanganmu. Bedanya, agent bekerja sangat cepat dan hampir nggak pernah bertanya balik, jadi instruksi yang kabur menghasilkan pekerjaan yang salah dengan sangat cepat.
+
+## Tugas yang cocok
+
+Agent paling baik pada tugas yang batasnya jelas dan hasilnya bisa diperiksa mesin. Contohnya: menulis tes untuk fungsi yang sudah ada, memindahkan kode dari satu pola ke pola lain, memperbarui dependensi, menulis skrip sekali pakai, dan menjelaskan kode yang belum kamu kenal. Kurang cocok: keputusan arsitektur dengan banyak trade-off, perubahan yang menyentuh keamanan atau uang tanpa pengawasan, dan hal yang kriteria benarnya hanya ada di kepala orang.
+
+Pertanyaan penyaring: kalau agent salah, seberapa cepat aku tahu, dan seberapa mahal kesalahannya? Tugas yang salahnya cepat ketahuan dan murah diperbaiki cocok didelegasikan bebas. Tugas yang salahnya baru terasa di production perlu pengawasan ketat.
+
+## Brief yang baik
+
+Tugas yang baik punya konteks, batas, dan kriteria selesai. Konteks: apa tujuan akhirnya dan di mana kodenya. Batas: file mana yang boleh diubah dan apa yang dilarang. Kriteria selesai: perintah yang harus lulus. Skrip ini mengevaluasi sebuah brief terhadap tiga kriteria itu, sebagai pengingat kebiasaan, bukan alat serius.
+
+```js
+function reviewBrief(brief) {
+  const gaps = [];
+  if (!/\b(src|lib|app|test)\b|\.\w{2,4}\b/.test(brief)) gaps.push('konteks: sebut file atau folder');
+  if (!/(jangan|hanya|tanpa)/i.test(brief)) gaps.push('batas: sebut apa yang tidak boleh diubah');
+  if (!/(npm|pytest|make|go test|lulus)/i.test(brief)) gaps.push('selesai: sebut perintah yang harus lulus');
+  return gaps;
+}
+
+console.log(reviewBrief('Perbaiki bug login'));
+console.log(reviewBrief('Perbaiki bug login di src/auth.js. Jangan ubah skema database. Selesai kalau npm test lulus.'));
+```
+
+```text
+[
+  'konteks: sebut file atau folder',
+  'batas: sebut apa yang tidak boleh diubah',
+  'selesai: sebut perintah yang harus lulus'
+]
+[]
+```
+
+Brief pertama membuat agent menebak: bug yang mana, boleh mengubah apa, dan kapan dianggap selesai. Brief kedua memberi pagar yang jelas. Perbedaan ini sering menentukan apakah hasilnya berguna atau harus dibuang.
+
+## Bekerja dalam langkah kecil
+
+Jangan menyerahkan fitur besar sekaligus. Minta rencana dulu dan koreksi sebelum kode ditulis. Lalu minta satu langkah pada satu waktu, dengan tes yang dijalankan di tiap langkah. Perubahan kecil mudah ditinjau, dan kalau agent tersesat, kamu hanya kehilangan satu langkah, bukan satu hari.
+
+Simpan pekerjaan di bawah kontrol versi dengan commit sering, supaya kamu bisa kembali ke keadaan baik. Ini asuransi termurah yang ada.
+
+## Beri sinyal kebenaran
+
+Agent bekerja jauh lebih baik kalau punya cara memeriksa dirinya sendiri: tes yang bisa dijalankan, linter, atau contoh keluaran yang benar. Tanpa itu, ia hanya bisa memastikan kodenya terlihat masuk akal. Kalau proyekmu belum punya tes, menulis satu tes yang menangkap perilaku yang diinginkan sebelum mendelegasikan sering jadi langkah paling berharga.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Sebelum menekan enter pada tugas yang nggak sepele, periksa tiga hal di promptmu: apakah ada file atau folder yang disebut, apakah ada larangan yang eksplisit, dan apakah ada perintah yang menentukan selesai. Setelah selesai, jalankan perintah itu sendiri dan baca `git diff --stat` untuk melihat apakah ada file di luar rencana yang berubah.
+</Aside>
+
+## Ringkasan
+
+- Delegasikan tugas yang batasnya jelas dan hasilnya bisa diperiksa mesin. Awasi ketat yang salahnya baru terasa di production.
+- Brief yang baik memuat konteks, batas, dan kriteria selesai yang bisa dijalankan.
+- Kerjakan dalam langkah kecil dengan rencana lebih dulu, tes di tiap langkah, dan commit sering.
+- Beri agent cara memeriksa dirinya, seperti tes atau linter. Tanpa itu, kamu yang jadi satu-satunya pemeriksa.

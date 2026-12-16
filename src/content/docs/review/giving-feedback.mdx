@@ -1,0 +1,66 @@
+---
+title: Memberi Umpan Balik yang Diterima
+description: Menulis komentar review yang jelas, spesifik, dan menghargai penulisnya, membedakan yang wajib diubah dari saran, dan menerima umpan balik tanpa defensif.
+sidebar:
+  order: 2
+---
+
+Komentar review yang benar secara teknis tapi disampaikan buruk sering menghasilkan perdebatan, bukan perbaikan. Cara menyampaikan menentukan apakah komentarmu diterapkan dengan senang hati atau diterima dengan kesal.
+
+## Kritik kode, bukan orangnya
+
+Bandingkan dua komentar tentang hal yang sama. "Kamu selalu lupa menangani error" menyerang orang dan melebih-lebihkan. "Fungsi ini nggak menangani kegagalan jaringan, jadi pesanan bisa tersimpan setengah jalan" menunjuk masalah spesifik dan akibatnya. Yang kedua memberi informasi, dan penulisnya bisa langsung bertindak.
+
+Pola komentar yang berguna punya tiga bagian: apa yang kamu amati, kenapa itu penting, dan saran yang bisa dilakukan. Pertanyaan sering lebih baik daripada perintah: "bagaimana kalau `fetch` ini gagal di tengah transaksi?" mengajak penulis berpikir, tapi "tambahkan try/catch" bisa terasa seperti diperintah dan mungkin bukan solusi terbaik.
+
+## Tandai tingkat kewajiban
+
+Penulis sering nggak tahu mana komentar yang wajib dan mana yang sekadar selera, jadi semuanya diperlakukan sama berat atau sama ringan. Tandai dengan awalan yang disepakati tim. Skrip kecil ini menunjukkan bagaimana awalan membantu menghitung apa yang masih menghalangi penggabungan.
+
+```js
+const comments = [
+  'blocker: query ini rentan SQL injection',
+  'saran: nama `tmp` kurang jelas, mungkin `pendingOrders`',
+  'blocker: tidak ada tes untuk kasus stok habis',
+  'nit: spasi berlebih di baris 40',
+  'pertanyaan: kenapa timeout-nya 30 detik?',
+];
+
+const count = (prefix) => comments.filter((c) => c.startsWith(prefix)).length;
+console.log('blocker  :', count('blocker'));
+console.log('saran    :', count('saran'));
+console.log('nit      :', count('nit'));
+console.log('pertanyaan:', count('pertanyaan'));
+console.log(count('blocker') === 0 ? 'boleh digabung' : 'selesaikan blocker dulu');
+```
+
+```text
+blocker  : 2
+saran    : 1
+nit      : 1
+pertanyaan: 1
+selesaikan blocker dulu
+```
+
+Dengan awalan itu, penulis tahu persis dua hal yang harus beres, dan sisanya boleh dipertimbangkan. Tanpa awalan, lima komentar itu terasa seperti lima tuntutan yang sama beratnya.
+
+## Puji yang bagus
+
+Review nggak harus selalu berisi masalah. Kalau ada solusi yang elegan atau tes yang teliti, katakan. Bukan basa-basi, tapi supaya penulis tahu apa yang perlu diulang. Orang yang hanya menerima kritik belajar menyembunyikan pekerjaan, tapi orang yang juga menerima pengakuan yang spesifik belajar lebih cepat.
+
+## Kapan pindah dari teks
+
+Kalau komentar bolak-balik lebih dari dua kali tentang hal yang sama, berhenti. Teks kehilangan nada dan mudah salah dibaca. Ajak bicara singkat lewat panggilan atau tatap muka, lalu catat hasil keputusannya di diff supaya reviewer berikutnya paham.
+
+## Saat kamu yang menerima
+
+Terima umpan balik sebagai informasi tentang kodemu, bukan penilaian atas dirimu. Beberapa kebiasaan membantu: baca semua komentar sebelum membalas, tanyakan maksudnya kalau belum jelas, dan kalau kamu nggak setuju, jelaskan alasannya dengan fakta, bukan perasaan. Kalau komentarnya benar, cukup tulis "benar, diperbaiki" dan kerjakan. Nggak perlu membela diri atas hal yang jelas keliru.
+
+Sesekali kamu memang benar dan reviewernya keliru. Tetap sampaikan dengan sopan dan sertakan bukti, misalnya tes atau tautan dokumentasi. Debat yang berlarut-larut jarang dimenangkan lewat volume.
+
+## Ringkasan
+
+- Kritik kodenya dan jelaskan akibatnya. Komentar yang baik punya pengamatan, alasan, dan saran.
+- Tandai tingkat kewajiban dengan awalan seperti blocker, saran, nit, dan pertanyaan.
+- Puji hal yang bagus secara spesifik, dan pindah ke percakapan langsung kalau komentar berputar-putar.
+- Saat menerima, anggap umpan balik sebagai informasi, dan bantah dengan fakta, bukan perasaan.

@@ -1,0 +1,63 @@
+---
+title: Menggali Kebutuhan dengan Pertanyaan Tepat
+description: Menyusun pertanyaan klarifikasi yang mengungkap asumsi tersembunyi, membedakan kebutuhan dari keinginan, dan mengubah jawaban menjadi daftar kasus tepi yang bisa diuji.
+sidebar:
+  order: 2
+---
+
+Kebanyakan bug mahal bukan kesalahan kode, tapi kesalahpahaman yang baru ketahuan setelah rilis. Pertanyaan yang tepat di awal murah, tapi memperbaiki fitur yang salah arah mahal.
+
+## Asumsi yang nggak terucap
+
+Setiap permintaan membawa asumsi yang menurut penulisnya terlalu jelas untuk disebut. "Pengguna bisa membatalkan pesanan" terdengar lengkap. Tapi kapan? Sebelum dibayar, sebelum dikirim, atau kapan saja? Apakah uangnya dikembalikan otomatis? Bagaimana dengan pesanan yang sudah dipecah jadi dua pengiriman? Tiap pertanyaan itu mengubah desain, dan penjawabnya sering orang berbeda: produk, keuangan, atau logistik.
+
+Tugasmu bukan menyetujui permintaan, melainkan mengubahnya jadi sesuatu yang bisa diuji. Cara cepatnya: bayangkan sebuah tes untuk fitur itu, lalu lihat bagian mana yang nggak bisa kamu tulis karena jawabannya belum ada.
+
+## Kategori pertanyaan
+
+Daftar kategori membantu supaya nggak ada yang terlewat. Untuk fitur apa pun, tanyakan seputar: siapa pemakainya dan apa izinnya, kondisi awal dan akhir, kasus kosong dan kasus ekstrem, kegagalan (apa yang terjadi saat layanan luar mati), skala (seratus baris atau sejuta), dan efek ke sistem lain. Skrip berikut menghasilkan daftar pertanyaan dari kategori itu untuk sebuah fitur, supaya kamu bisa menjadikannya templat rapat.
+
+```js
+const categories = {
+  siapa: 'Siapa yang boleh melakukan ini, dan siapa yang terdampak?',
+  kosong: 'Apa yang terjadi saat datanya kosong atau belum ada?',
+  ekstrem: 'Berapa jumlah terbesar yang masuk akal?',
+  gagal: 'Apa yang terjadi kalau layanan yang dipanggil gagal di tengah jalan?',
+  efek: 'Sistem atau tim lain apa yang ikut terpengaruh?',
+};
+
+function questionsFor(feature) {
+  return Object.values(categories).map((q, i) => `${i + 1}. [${feature}] ${q}`);
+}
+
+console.log(questionsFor('batalkan pesanan').slice(0, 3).join('\n'));
+console.log('total pertanyaan:', questionsFor('batalkan pesanan').length);
+```
+
+```text
+1. [batalkan pesanan] Siapa yang boleh melakukan ini, dan siapa yang terdampak?
+2. [batalkan pesanan] Apa yang terjadi saat datanya kosong atau belum ada?
+3. [batalkan pesanan] Berapa jumlah terbesar yang masuk akal?
+total pertanyaan: 5
+```
+
+Daftar semacam ini bukan pengganti berpikir. Fungsinya memaksa pertanyaan yang biasanya kamu lewati karena merasa sudah paham.
+
+## Kebutuhan, keinginan, dan solusi
+
+Saat jawaban datang, pilah. Kebutuhan ialah hal yang kalau hilang, fitur gagal mencapai tujuan. Keinginan ialah hal yang menyenangkan tapi bisa ditunda. Solusi ialah cara tertentu mewujudkan keduanya. Peminta sering mencampur ketiganya dalam satu kalimat. Memisahkannya memberimu ruang: kebutuhan harus dipenuhi, keinginan bisa dijadwalkan, dan solusi boleh diganti kalau ada cara yang lebih murah.
+
+Tanyakan juga "kalau hanya bisa memilih satu, mana yang paling penting?" Jawabannya memberitahumu prioritas sebenarnya, yang sering berbeda dari urutan di tiket.
+
+## Menulis ulang sebagai contoh
+
+Cara memverifikasi pemahaman paling kuat ialah menulis contoh konkret dan menunjukkannya ke peminta: "kalau pesanan sudah dikirim, tombol batal hilang dan pengguna melihat opsi retur. Benar?" Contoh dengan angka dan kondisi spesifik lebih mudah dikoreksi daripada paragraf umum. Orang yang bilang "iya" pada kalimat abstrak sering menolak contoh konkret yang sama.
+
+Setelah itu, catat kesepakatan di tempat yang bisa ditemukan lagi: tiket atau dokumen, bukan hanya di obrolan. Keputusan yang hanya ada di kepala akan terlupakan atau diingat berbeda oleh tiap orang.
+
+## Ringkasan
+
+- Setiap permintaan membawa asumsi yang nggak terucap, dan di situlah kesalahpahaman mahal bersembunyi.
+- Pakai kategori pertanyaan: siapa, kasus kosong, ekstrem, kegagalan, dan efek ke sistem lain.
+- Pisahkan kebutuhan, keinginan, dan solusi, lalu tanyakan mana yang paling penting kalau harus memilih satu.
+- Konfirmasi lewat contoh konkret dan catat kesepakatan di tempat yang bisa ditemukan lagi.
