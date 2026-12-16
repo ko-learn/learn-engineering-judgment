@@ -1,0 +1,69 @@
+---
+title: Memverifikasi Klaim Agent
+description: Membiasakan diri memeriksa apa yang dikatakan agent dengan bukti yang bisa dijalankan sendiri, membedakan klaim yang sudah diuji dari yang cuma terdengar meyakinkan, dan menentukan kedalaman verifikasi menurut risikonya.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Agent menulis dengan percaya diri, baik saat benar maupun saat keliru. Nada yang meyakinkan nggak memberi informasi tentang kebenaran. Kebiasaan yang membedakan engineer yang efektif dari yang kebobolan ialah memisahkan apa yang dikatakan dari apa yang sudah dibuktikan.
+
+![Ilustrasi untuk bab Memverifikasi Klaim Agent](../../../assets/chapter-art/ai-verifying-ai-claims.svg)
+
+## Tiga jenis klaim
+
+Pisahkan klaim agent menjadi tiga. Klaim yang sudah diuji: agent menjalankan sesuatu dan menunjukkan hasilnya. Klaim yang dibaca: agent membaca kode dan menyimpulkan. Klaim yang diingat: agent menyatakan dari pengetahuan umum, seperti "fungsi ini ada di pustaka itu". Bobot kepercayaannya makin turun, dan klaim ketiga paling sering keliru.
+
+## Minta bukti yang bisa kamu ulang
+
+Bukti yang baik ialah perintah dan keluarannya, bukan kalimat "sudah dites dan berjalan". Kamu harus bisa menjalankan perintah yang sama dan mendapat hasil yang sama. Dua hal yang sering lolos tanpa bukti: "semua tes lulus" tanpa jumlah tes, dan "nggak ada perubahan lain" tanpa diff.
+
+```js
+function check(claim) {
+  const evidence = claim.evidence ?? [];
+  const hasCommand = evidence.some((e) => e.startsWith('$ '));
+  const hasOutput = evidence.some((e) => !e.startsWith('$ '));
+  if (hasCommand && hasOutput) return 'bisa diulang';
+  if (evidence.length > 0) return 'sebagian';
+  return 'tanpa bukti';
+}
+
+const claims = [
+  { text: 'Semua tes lulus', evidence: [] },
+  { text: 'Bug sudah diperbaiki', evidence: ['sudah saya coba'] },
+  { text: 'Tes lulus', evidence: ['$ npm test', '42 passed, 0 failed'] },
+];
+for (const c of claims) console.log(c.text, '->', check(c));
+```
+
+```text
+Semua tes lulus -> tanpa bukti
+Bug sudah diperbaiki -> sebagian
+Tes lulus -> bisa diulang
+```
+
+Hanya klaim ketiga yang bisa diulang. Dua lainnya terdengar baik tapi nggak memberi apa pun yang bisa kamu periksa. Menjadikan ini kebiasaan, yaitu selalu meminta perintah dan keluarannya, menghapus sebagian besar kejutan.
+
+## Samakan kedalaman dengan risiko
+
+Nggak semua klaim butuh verifikasi penuh. Perubahan teks di halaman bantuan cukup dilihat sekilas. Perubahan pada perhitungan uang, izin akses, atau migrasi data butuh bukti kuat: tes baru, kasus tepi, dan pemeriksaan manual. Tanyakan: kalau klaim ini keliru dan lolos, apa yang terjadi? Makin mahal akibatnya, makin dalam pemeriksaannya.
+
+## Cara cepat yang murah
+
+Beberapa pemeriksaan murah menangkap banyak masalah. Jalankan sendiri tes dan lihat jumlahnya. Baca `git diff --stat` untuk melihat berkas apa saja yang tersentuh. Cari nama fungsi atau paket yang disebut agent untuk memastikan benar-benar ada. Ubah satu baris logika dan lihat apakah tes gagal, supaya tahu tesnya bermakna.
+
+## Tanggung jawab tetap padamu
+
+Saat sesuatu lolos ke produksi, "agent bilang sudah benar" bukan jawaban yang diterima siapa pun. Kamulah yang menggabungkan perubahan, jadi kamulah yang menjamin. Anggap agent sebagai kolega junior yang cepat dan rajin tapi perlu ditinjau, bukan sebagai pihak yang bisa menanggung kesalahan.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Tambahkan ke instruksi agent: setiap klaim "selesai" harus disertai perintah yang dijalankan dan keluarannya, plus `git diff --stat`. Tolak laporan yang hanya berisi kata-kata tanpa bukti yang bisa diulang.
+</Aside>
+
+## Ringkasan
+
+- Bedakan klaim yang diuji, dibaca, dan diingat, dengan kepercayaan makin turun.
+- Minta bukti berupa perintah dan keluaran yang bisa kamu ulang sendiri.
+- Samakan kedalaman verifikasi dengan akibat kalau klaimnya keliru.
+- Tanggung jawab tetap pada orang yang menggabungkan perubahan.

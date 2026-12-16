@@ -1,0 +1,70 @@
+---
+title: Memutuskan Soal Utang Teknis
+description: Menimbang kapan utang teknis layak diambil dan kapan harus dilunasi, dengan cara mencatatnya, menaksir bunganya, dan memilih yang paling mahal untuk dibereskan lebih dulu.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Utang teknis bukan selalu hal buruk. Seperti utang keuangan, ia bisa jadi alat yang masuk akal: kamu rilis lebih cepat sekarang dan membayar nanti. Masalahnya muncul saat utang menumpuk tanpa dicatat dan tanpa rencana melunasi.
+
+![Ilustrasi untuk bab Memutuskan Soal Utang Teknis](../../../assets/chapter-art/estimation-technical-debt.svg)
+
+## Pokok dan bunga
+
+Pikirkan utang teknis dengan dua angka. Pokok ialah biaya membereskannya: berapa hari kerja untuk merapikan modul itu. Bunga ialah biaya tambahan yang kamu bayar setiap kali menyentuh kode itu: setiap fitur di modul itu makan lebih lama, atau setiap insiden butuh waktu ekstra.
+
+Utang dengan bunga tinggi di kode yang sering diubah layak dilunasi segera. Utang di kode yang jarang disentuh bisa dibiarkan, karena bunganya hampir nol. Kode yang jelek tapi nggak pernah diubah bukan masalah besar.
+
+## Menaksir dengan sederhana
+
+Taksiran kasar sudah cukup untuk memutuskan. Berikut cara menghitung kapan sebuah perbaikan balik modal.
+
+```js
+function paybackWeeks({ fixDays, extraDaysPerChange, changesPerWeek }) {
+  const wastePerWeek = extraDaysPerChange * changesPerWeek;
+  return fixDays / wastePerWeek;
+}
+
+const modules = {
+  'modul pembayaran': { fixDays: 6, extraDaysPerChange: 1, changesPerWeek: 3 },
+  'modul laporan lama': { fixDays: 8, extraDaysPerChange: 2, changesPerWeek: 0.1 },
+  'skrip impor data': { fixDays: 2, extraDaysPerChange: 0.5, changesPerWeek: 1 },
+};
+
+for (const [name, m] of Object.entries(modules)) {
+  console.log(name, '| balik modal dalam', paybackWeeks(m).toFixed(1), 'minggu');
+}
+```
+
+```text
+modul pembayaran | balik modal dalam 2.0 minggu
+modul laporan lama | balik modal dalam 40.0 minggu
+skrip impor data | balik modal dalam 4.0 minggu
+```
+
+Modul pembayaran balik modal dalam 2 minggu karena sering disentuh dan tiap perubahan boros sehari. Modul laporan lama butuh 40 minggu, jadi nggak mendesak walau kodenya jelek. Angkanya taksiran, tapi urutannya biasanya cukup meyakinkan untuk memilih prioritas.
+
+## Mencatat utang
+
+Utang yang nggak tercatat nggak bisa dikelola. Simpan daftar sederhana: apa utangnya, di mana, kenapa diambil, perkiraan pokok, dan perkiraan bunga. Daftar itu mengubah keluhan samar seperti "kode ini buruk" menjadi bahan keputusan, dan membantu menjelaskan ke non-teknis kenapa waktu pelunasan diperlukan.
+
+## Kapan sengaja berutang
+
+Mengambil jalan pintas sering benar: demo untuk pelanggan besok, eksperimen yang mungkin dibuang, atau tenggat tetap. Syaratnya dilakukan sadar dan dicatat. Tuliskan di kode atau di daftar, misalnya "jalan pintas: data disimpan di memori, ganti ke database saat pengguna melebihi 1000". Utang yang diambil dengan sadar bisa dilunasi tepat waktu, tapi yang diambil tanpa sadar baru ketahuan saat menyakitkan.
+
+## Melunasi sedikit demi sedikit
+
+Hindari proyek pelunasan raksasa yang dijanjikan dikerjakan "nanti kalau senggang". Cara yang lebih berhasil: sisihkan porsi tetap tiap siklus, dan rapikan area yang sedang kamu sentuh untuk fitur. Perbaikan kecil yang konsisten jauh lebih mungkin selesai daripada penulisan ulang besar.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Kalau agent mengambil jalan pintas, minta ia menuliskannya sebagai komentar atau entri daftar utang, lengkap dengan kapan sebaiknya dilunasi. Jangan biarkan jalan pintas berlalu tanpa catatan, karena itu akan jadi kejutan nanti.
+</Aside>
+
+## Ringkasan
+
+- Utang teknis punya pokok (biaya memperbaiki) dan bunga (biaya tambahan tiap menyentuh kode itu).
+- Lunasi dulu yang bunganya tinggi di kode yang sering berubah, dan biarkan yang jarang disentuh.
+- Catat utang beserta alasan, pokok, dan perkiraan bunganya.
+- Berutang boleh asalkan sadar dan dicatat, lalu lunasi sedikit demi sedikit secara rutin.

@@ -1,0 +1,55 @@
+---
+title: Keputusan yang Bisa Dibalik dan yang Tidak
+description: Membedakan keputusan pintu dua arah dari pintu satu arah, menyesuaikan seberapa lama kamu berpikir dengan harga kesalahannya, dan membuat keputusan sulit jadi lebih mudah dibalik.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Tim sering menghabiskan seminggu memperdebatkan warna tombol dan sepuluh menit memutuskan skema database. Urutannya terbalik. Waktu berpikir seharusnya mengikuti harga kesalahan, dan harga itu ditentukan oleh seberapa mudah keputusannya dibalik.
+
+![Ilustrasi untuk bab Keputusan yang Bisa Dibalik dan yang Tidak](../../../assets/chapter-art/decisions-reversible-decisions.svg)
+
+## Pintu dua arah dan satu arah
+
+Keputusan pintu dua arah bisa kamu lewati lalu kembali kalau ternyata keliru. Memilih nama fungsi, struktur folder, atau pustaka kecil termasuk di sini. Salah memilih, kamu menggantinya dengan biaya kecil. Keputusan pintu satu arah sulit atau mahal dibalik: format data yang sudah tersimpan jutaan baris, API publik yang dipakai pihak luar, vendor yang datanya terkunci di dalamnya.
+
+Untuk pintu dua arah, putuskan cepat, coba, dan koreksi nanti. Untuk pintu satu arah, perlambat: kumpulkan informasi, bandingkan opsi, dan tulis alasannya.
+
+## Tiga pertanyaan penyaring
+
+Sebelum menghabiskan waktu pada sebuah keputusan, tanyakan tiga hal. Berapa biaya kalau salah, dan siapa yang menanggungnya? Berapa lama dan berapa mahal membalikkannya? Apakah ada cara mendapat informasi lebih murah dari sekadar berdebat, seperti prototipe kecil?
+
+Contoh: memilih pustaka untuk memformat tanggal. Biaya salah kecil, penggantiannya satu hari, jadi pilih yang tampak wajar dan lanjut. Sebaliknya memilih cara menyimpan data pelanggan yang akan dibaca banyak layanan: salah memilih akan terasa bertahun-tahun, jadi layak ditulis sebagai ADR dan ditinjau.
+
+## Membuat keputusan lebih mudah dibalik
+
+Banyak keputusan satu arah bisa dijadikan dua arah dengan sedikit rancangan. Bungkus pustaka eksternal di balik antarmuka kecil milikmu, sehingga menggantinya hanya menyentuh satu berkas. Rilis fitur di balik feature flag supaya bisa dimatikan tanpa deploy. Migrasi data dalam tahap dengan dua jalur berjalan bersamaan sebelum yang lama dimatikan.
+
+```text title="Contoh: membungkus vendor"
+Aplikasi -> PengirimEmail (antarmuka milik kita) -> Vendor A
+Nanti, kalau berganti: Aplikasi -> PengirimEmail -> Vendor B
+Hanya satu adapter yang berubah.
+```
+
+Biayanya sedikit pekerjaan di awal, dan keuntungannya keputusan vendor berubah dari pintu satu arah jadi pintu dua arah.
+
+## Hati-hati dengan kebalikannya
+
+Memperlakukan semua keputusan seperti pintu satu arah membuat tim lambat dan takut. Memperlakukan semuanya sebagai pintu dua arah membuat tim menumpuk utang yang mahal. Kemampuan membedakan keduanya ialah bagian dari penilaian teknis yang baik, dan latihannya ialah menanyakan "kalau salah, apa yang terjadi?" secara rutin.
+
+## Catat yang penting
+
+Untuk pintu satu arah, tuliskan keputusan, alternatif yang dipertimbangkan, dan alasannya. Setahun kemudian, catatan itu menghemat perdebatan ulang dan membantu orang baru memahami konteksnya.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Agent cenderung memperlakukan semua pilihan setara dan memutuskan cepat. Minta ia menandai keputusan mana yang sulit dibalik, seperti skema data dan API publik, dan berhenti meminta persetujuanmu sebelum melanjutkan pada yang itu.
+</Aside>
+
+## Ringkasan
+
+- Keputusan pintu dua arah dibuat cepat dan dikoreksi nanti, tapi pintu satu arah perlu perlambatan.
+- Tiga pertanyaan: biaya kalau salah, biaya membalik, dan adakah cara murah untuk belajar.
+- Antarmuka pembungkus, feature flag, dan migrasi bertahap mengubah pintu satu arah jadi dua arah.
+- Catat keputusan yang sulit dibalik beserta alasannya.

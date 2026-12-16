@@ -1,0 +1,62 @@
+---
+title: Update Status yang Jelas
+description: Menulis kabar kemajuan yang bisa dibaca dalam hitungan detik oleh orang sibuk, dengan struktur capaian, hambatan, dan permintaan, serta menghindari kebiasaan yang menyembunyikan masalah.
+sidebar:
+  order: 3
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Update status ditulis untuk orang yang sibuk dan punya sepuluh hal lain di kepalanya. Kalau mereka harus membaca tiga paragraf untuk tahu apakah semuanya baik-baik saja, mereka akan berhenti membaca. Tugasmu membuat jawaban atas "bagaimana keadaannya" muncul di kalimat pertama.
+
+![Ilustrasi untuk bab Update Status yang Jelas](../../../assets/chapter-art/writing-status-updates.svg)
+
+## Mulai dari kesimpulan
+
+Kalimat pertama menyatakan keadaan: sesuai jadwal, berisiko, atau terhambat. Sisanya mendukung kalimat itu. Pembaca yang hanya membaca satu baris tetap mendapat gambaran yang benar.
+
+## Struktur tiga bagian
+
+Struktur sederhana yang berhasil di banyak tim: apa yang selesai, apa yang menghambat, dan apa yang kamu butuhkan dari pembaca. Bagian ketiga paling sering terlupa, padahal itu alasan banyak update dibaca.
+
+Bandingkan dua update untuk pekerjaan yang sama.
+
+```text title="Kabur"
+Minggu ini saya mengerjakan integrasi pembayaran. Ada beberapa hal yang
+perlu diperhatikan dan masih ada beberapa pekerjaan tersisa. Saya sedang
+melihat apakah semuanya bisa selesai tepat waktu.
+```
+
+```text title="Jelas"
+Status: berisiko, rilis 20 Mei mungkin mundur 3 hari.
+
+Selesai: pembayaran kartu berjalan di staging, tes lulus.
+Terhambat: sandbox penyedia untuk e-wallet belum aktif sejak 12 Mei.
+Butuh: tolong bantu eskalasi tiket #4821 ke penyedia (Dewi?).
+Rencana: kalau sandbox aktif sebelum 15 Mei, jadwal aman.
+```
+
+Versi kedua memuat tanggal, penyebab, tindakan yang diminta, dan syarat agar jadwal aman. Pembaca bisa bertindak tanpa bertanya balik.
+
+## Jujur tentang risiko
+
+Godaan terbesar ialah melaporkan hijau sampai terlambat, berharap masalahnya hilang sendiri. Risiko yang disampaikan lebih awal masih bisa dikelola: ada waktu untuk mengurangi cakupan, menambah orang, atau menggeser tenggat. Risiko yang disampaikan di hari terakhir hanya bisa diratapi. Kabar buruk nggak membaik seiring waktu.
+
+## Angka dan bukti
+
+Ganti kata kabur dengan fakta. "Hampir selesai" jadi "9 dari 12 endpoint selesai". "Agak lambat" jadi "p95 naik dari 200 ke 450 ms". Angka membuat update bisa diperiksa dan mencegah salah paham di antara orang yang membayangkan hal berbeda.
+
+## Format dan frekuensi
+
+Pakai format yang sama setiap kali supaya pembaca tahu di mana mencari. Kirim dengan ritme yang konsisten, misalnya tiap Jumat, dan percepat saat ada perubahan penting. Update yang pendek dan teratur lebih bernilai daripada laporan panjang yang jarang.
+
+<Aside type="tip" title="Kalau dikerjakan AI agent">
+Saat agent diminta merangkum kemajuan, periksa bahwa kalimat pertamanya menyebut keadaan, ada angka konkret, dan hambatan disebut apa adanya. Waspadai ringkasan yang terlalu optimis: cocokkan dengan hasil tes dan diff yang sebenarnya.
+</Aside>
+
+## Ringkasan
+
+- Kalimat pertama menyatakan keadaan: sesuai jadwal, berisiko, atau terhambat.
+- Pakai tiga bagian: selesai, terhambat, dan apa yang dibutuhkan dari pembaca.
+- Sampaikan risiko lebih awal, karena kabar buruk nggak membaik dengan menunggu.
+- Ganti kata kabur dengan angka, dan kirim dengan format dan ritme yang konsisten.
