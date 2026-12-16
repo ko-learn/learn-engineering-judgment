@@ -1,6 +1,6 @@
 # Learn Engineering Judgment
 
-An English-language website: Keputusan dan kerja tim. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
+An English-language website: Decisions and teamwork. Each chapter provides a concise explanation, small runnable examples together with their expected output, and a summary.
 
 Built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The site is published at https://ko-learn.github.io/learn-engineering-judgment/.
 

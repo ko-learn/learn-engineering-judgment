@@ -13,7 +13,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Learn Engineering Judgment',
-			description: "Learn the non-code skills of a software engineer in English: framing problems, code review, ADRs, trade-offs, estimation, technical writing, and how to delegate work to AI agents.",
+			description: "Learn the non-code skills of a software engineer: framing problems, code review, ADRs, trade-offs, estimation, technical writing, and how to delegate work to AI agents.",
 			defaultLocale: 'root',
 			locales: { root: { label: 'English', lang: 'en' } },
 			lastUpdated: false,
