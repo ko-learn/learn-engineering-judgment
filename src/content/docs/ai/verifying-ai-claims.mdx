@@ -7,7 +7,7 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-A weather app says "sunny" in the same calm voice whether it's right or wrong. Agents are like that: they write with confidence either way, so a convincing tone tells you nothing about the truth. Good engineers don't get caught out by this, because they have one habit. They keep what was said apart from what was proven.
+A weather app says "sunny" in the same calm voice whether it's right or wrong. Agents write in that same calm voice, so a convincing tone tells you nothing about the truth. Good engineers don't get caught out by this, because they have one habit. They keep what was said apart from what was proven.
 
 ![Illustration for the chapter Verifying an Agent's Claims](../../../assets/chapter-art/ai-verifying-ai-claims.svg)
 
@@ -57,7 +57,7 @@ A few cheap checks catch a lot of problems. Run the tests yourself and look at t
 
 ## The responsibility stays with you
 
-When something breaks in production, nobody accepts "the agent said it was right" as an answer. You merged the change, so you vouch for it. Think of the agent as a fast and hard-working junior colleague whose work still needs a review. It can't take the blame for you.
+When something breaks in production, nobody accepts "the agent said it was right" as an answer. You merged the change, so you vouch for it. The agent is a fast and hard-working junior colleague whose work still needs a review. It can't take the blame for you.
 
 <Aside type="tip" title="If an AI agent does the work">
 Add this to the agent's instructions: every "done" claim must come with the command that was run and its output, plus `git diff --stat`. Reject reports that are only words, with no evidence that you can repeat.
