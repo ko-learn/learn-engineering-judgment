@@ -7,17 +7,17 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Estimates almost always miss, and not because developers are bad. Software work is full of things that aren't known at the start. The goal of an estimate isn't to guess a date exactly, it is to help others plan honestly about uncertainty.
+Ask someone how long the drive to the airport takes, and a careful person says "forty minutes, or an hour and a half if there's traffic". That's an honest estimate. Software estimates almost always miss, and not because developers are bad at it. The work is full of things that nobody knows at the start. You don't give an estimate to guess the exact date. You give it so that others can plan with the uncertainty in mind.
 
 ![Illustration for the chapter Honest Estimates](../../../assets/chapter-art/estimation-estimating.svg)
 
 ## Give a range, not one number
 
-"Three days" sounds like a promise. And almost always, the person who hears it takes it as the best-case scenario. A range carries the uncertainty: "three to seven days, depending on whether the partner API matches its docs". A wide range isn't a sign you are weak. It is information that there is a risk to manage.
+"Three days" sounds like a promise. And the person who hears it almost always plans as if nothing can go wrong. A range shows the uncertainty: "three to seven days, depending on whether the partner API matches its docs". A wide range doesn't make you look weak. It tells people that there's a risk to manage.
 
-A practical way: give three numbers for each task, optimistic (everything goes smoothly), most likely, and pessimistic (the bad thing that reasonably happens). Then compute a weighted estimate that leans toward the pessimistic side, because work rarely finishes faster than the best case, but often runs slower than the worst case you imagined.
+Here's a practical way to do it. Give three numbers for each task: optimistic (everything goes smoothly), most likely, and pessimistic (something bad happens that you could reasonably expect). Then compute a weighted estimate that leans toward the pessimistic side. Work rarely finishes faster than the best case, but it often takes longer than the worst case you imagined.
 
-The formula: estimate = (optimistic + 4 x most likely + pessimistic) / 6, with spread = (pessimistic - optimistic) / 6. An example in working days:
+The formula: estimate = (optimistic + 4 x most likely + pessimistic) / 6, with spread = (pessimistic - optimistic) / 6. Here's an example in working days:
 
 | Task | Optimistic | Most likely | Pessimistic | Estimate | Spread |
 | --- | --- | --- | --- | --- | --- |
@@ -26,29 +26,28 @@ The formula: estimate = (optimistic + 4 x most likely + pessimistic) / 6, with s
 | data migration | 1 | 3 | 8 | 3.5 | 1.2 |
 | Total | | | | 10.7 | 2.1 |
 
-The total spread is computed as the square root of the sum of the squared spreads of each task, so it isn't a plain sum.
+You don't get the total spread by adding up the spreads. Square the spread of each task, add those squares together, and take the square root of the sum.
 
-This three-point formula is known as PERT. The result isn't truth, but a structured way to think about which tasks are the riskiest. Here the partner integration has the biggest spread, so that is where questions and an early prototype are worth the most.
+This three-point formula is known as PERT. The result isn't the truth. It's a structured way to think about which tasks are the riskiest. Here, the partner integration has the biggest spread, so that's where questions and an early prototype help the most.
 
 ## Break it down until you can picture it
 
-Estimating a big task is nearly a guess. A task you can picture step by step is far more accurate. Break the work down until the pieces are a day or smaller. If there is a piece you can't break down because you don't know how, that isn't a bad estimate, it is a sign you need a short investigation first (a spike) before daring to give a number.
+When you estimate a big task, you're almost guessing. When you can picture a task step by step, your estimate is far more accurate. So break the work down until each piece takes a day or less. Sometimes you can't break a piece down, because you don't know how to do it. That isn't a bad estimate. It means that you need a short investigation first (a spike) before you give a number.
 
 ## Use data, not feelings
 
-The best source for an estimate is what actually happened on similar work. Note the estimate and the actual for your last few tasks. If you have been missing by 1.5 times on average, multiply your gut feeling by 1.5. That isn't pessimism, it is calibration. Teams that rarely compare estimates with results never learn how biased they are.
+The best source for an estimate is what really happened on similar work. For your last few tasks, write down what you estimated and how long they took. If you were off by 1.5 times on average, multiply your gut feeling by 1.5. That isn't pessimism, it's calibration. A team that rarely compares its estimates with the results never learns how far off it is.
 
 ## An estimate is not a commitment
 
-Make it clear that an estimate is a forecast that will be updated. When new information appears, say so early: "the partner integration is more complicated than expected, the new estimate is five to nine days". Bad news that comes early can be handled by cutting scope or moving the schedule. Bad news that arrives a day before the deadline can only be regretted.
+Make it clear that an estimate is a forecast, and that you'll update it. When you learn something new, say so early: "the partner integration is more complicated than expected, the new estimate is five to nine days". If bad news comes early, people can still cut scope or move the schedule. If it comes a day before the deadline, all they can do is regret it.
 
 <Aside type="tip" title="If an AI agent does the work">
-An agent can write code in minutes, so people easily assume estimates shrink too. What doesn't shrink: understanding the requirements, reviewing the result, testing, and releasing safely. Estimate those parts separately, and don't promise a deadline based on the agent's speed alone.
+An agent can write code in minutes, so people easily assume that estimates shrink too. Some parts don't shrink: understanding the requirements, reviewing the result, testing, and releasing safely. Estimate those parts separately, and don't promise a deadline based only on how fast the agent is.
 </Aside>
 
 ## Summary
 
-- Give a range with the reasons for the uncertainty, not a single number that sounds like a promise.
-- Three points (optimistic, most likely, pessimistic) help find the riskiest tasks.
-- Break tasks down until you can picture them, and run a spike for the parts you don't understand yet.
-- Calibrate with data from past work, and speak up early when the estimate changes.
+Give a range and explain where the uncertainty comes from. A single number sounds like a promise. Three points (optimistic, most likely, pessimistic) help you find the riskiest tasks. Break tasks down until you can picture them, and run a spike for the parts that you don't understand yet.
+
+Calibrate with data from past work, and speak up early when the estimate changes.

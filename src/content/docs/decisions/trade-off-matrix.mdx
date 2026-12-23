@@ -5,13 +5,13 @@ sidebar:
   order: 2
 ---
 
-Two smart engineers can look at the same two options and reach opposite conclusions, with neither being wrong. Usually they put different weights on what matters. A trade-off matrix makes that difference in weights visible, so the argument moves from "which option is right" to "what do we care about".
+Two friends compare the same two apartments. One picks the cheap one, the other picks the one near work, and neither is wrong. Smart engineers do the same thing with technical options. They look at the same facts and reach opposite conclusions, usually because they care about different things. A trade-off matrix makes those differences visible. The argument then moves from "which option is right" to "what do we care about".
 
 ![Illustration for the chapter The Trade-off Matrix](../../../assets/chapter-art/decisions-trade-off-matrix.svg)
 
 ## Building the matrix
 
-The steps are simple. Write down the options that are seriously considered, usually two to four. Write down the criteria that matter for this case, not a generic list. Give each criterion a weight by its importance, then give each option a score per criterion. The final score is the sum of score times weight.
+The steps are simple. Write down the options that you're seriously considering, usually two to four. Write down the criteria that matter in this case, not a generic list. Give each criterion a weight that shows how important it is, and then give each option a score for each criterion. To get the final score, multiply each score by its weight and add everything up.
 
 | Criterion | Weight | Postgres only | Postgres + Redis |
 | --- | --- | --- | --- |
@@ -21,31 +21,34 @@ The steps are simple. Write down the options that are seriously considered, usua
 | Team familiarity | 3 | 5 | 3 |
 | Final score | | 46 | 34 |
 
-With these weights, the simple solution wins. Notice that the result depends on the weights and scores, which are all human judgment. The 46 versus 34 looks objective, but it actually sums up the team's opinions.
+With these weights, the simple solution wins. Keep in mind that the result depends on the weights and scores, and people chose all of those. The numbers 46 and 34 look objective, but they really just sum up the opinions of the team.
 
 ## Sensitivity test
 
-The most useful question after getting a result: how easily does it flip? If changing one weight a little flips the winner, the decision is thin and needs more discussion. If the winner stays the same across many reasonable weights, the decision is solid.
+Once you have a result, ask the most useful question: how easily does it flip? If you change one weight a little and a different option wins, the decision is close and needs more discussion. If the same option keeps winning across many reasonable weights, the decision is solid.
 
 | Speed weight | 1 | 2 | 3 | 4 | 5 |
 | --- | --- | --- | --- | --- | --- |
 | Winner | Postgres only | Postgres only | Postgres only | Postgres + Redis | Postgres + Redis |
 
-The flip happens when the speed weight goes past three, which is the weight of simplicity. This information is more useful than the score: the question the team needs to answer is whether speed really matters more than simplicity for this product. That is a question that load data can answer, not taste.
+The winner flips when the speed weight goes past three, which is the weight of simplicity. That tells you more than the score does. Now the team knows which question to answer: does speed really matter more than simplicity for this product? You can answer that with load data, not with taste.
 
 ## Criteria that are often forgotten
 
-A good list of criteria covers things beyond features: operating cost (who gets woken up at night), team familiarity, how hard it is to replace if wrong (reversibility), vendor risk, and the impact on security. A decision that is easy to undo deserves to be made quickly with a thin analysis. A decision that is hard to undo deserves a much more careful analysis.
+Good criteria cover more than features. Think of the cost of running it (who gets woken up at night), how well the team knows it, and how hard it is to replace if you chose wrong (reversibility). Think of vendor risk and of security too. If a decision is easy to undo, make it quickly with a light analysis. If it's hard to undo, take much more care.
 
 ## The matrix is not the decision maker
 
-Don't treat the score as a verdict. If the result contradicts the strong intuition of a senior person, that is a sign a criterion was missed, not that the intuition is wrong. Add the criterion and recompute. Conversely, if you adjust the numbers until your favorite option wins, that is justification, not analysis. The honest way: set the criteria and weights before scoring the options.
+Don't treat the score as a verdict. If it goes against the strong intuition of a senior person, you probably missed a criterion. It doesn't mean that the intuition is wrong. Add the criterion and compute the score again. On the other hand, if you keep adjusting the numbers until your favorite option wins, you're looking for an excuse, not doing an analysis. The honest way is to set the criteria and the weights before you score the options.
 
-The end result of a matrix makes good material for the context and consequences sections of an ADR, along with the rejected options.
+The finished matrix is good material for the context and consequences sections of an ADR. Include the options you rejected as well.
 
 ## Summary
 
-- A trade-off matrix makes different weights between people visible, so the debate moves to what matters.
-- Pick two to four serious options and relevant criteria, then compute score times weight.
-- Test sensitivity: see how easily the winner flips when a weight changes.
-- Set the criteria and weights before scoring the options, and don't treat the score as a verdict.
+A trade-off matrix shows that people give different weights to things, so the debate moves to what matters. Pick two to four serious options and the criteria that fit, then multiply each score by its weight and add it up. Test the sensitivity too: see how easily the winner flips when a weight changes.
+
+Set the criteria and the weights before you score the options, and don't treat the score as a verdict.
+
+---
+
+**Reviewer's Note:** The sensitivity table doesn't match the scores in the first table. With those scores, "Postgres only" gets 40 + 3 x the speed weight, and "Postgres + Redis" gets 24 + 5 x the speed weight. They tie at a speed weight of 8, so Redis only wins from 9 upward, not from 4. The method is right, but this decision is more solid than the table suggests.

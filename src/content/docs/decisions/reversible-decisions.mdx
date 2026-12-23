@@ -7,27 +7,27 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Teams often spend a week arguing about a button color and ten minutes deciding on a database schema. The order is backward. Thinking time should follow the price of a mistake, and that price is set by how easy the decision is to reverse.
+You think longer about a tattoo than about a T-shirt, and that makes sense. Teams often do the opposite. They argue for a week about the color of a button, then decide on a database schema in ten minutes. The time you spend on a decision should match the price of a mistake, and that price depends on how easily you can reverse it.
 
 ![Illustration for the chapter Reversible and Hard-to-Reverse Decisions](../../../assets/chapter-art/decisions-reversible-decisions.svg)
 
 ## Two-way and one-way doors
 
-A two-way door decision is one you can walk through and come back from if it turns out wrong. Picking a function name, a folder structure, or a small library belongs here. If you choose wrong, you swap it at a small cost. A one-way door decision is hard or expensive to reverse: a data format already stored in millions of rows, a public API used by outsiders, a vendor your data is locked into.
+A two-way door is a decision you can walk through, and come back from if it turns out wrong. The name of a function, a folder structure, or a small library belongs here. If you choose wrong, you swap it at a small cost. A one-way door is a decision that's hard or expensive to reverse. Think of a data format that's already stored in millions of rows, a public API that outsiders use, or a vendor that your data is locked into.
 
-For two-way doors, decide fast, try it, and correct later. For one-way doors, slow down: gather information, compare options, and write down the reasons.
+For two-way doors, decide fast, try it, and correct it later. For one-way doors, slow down: gather information, compare options, and write down your reasons.
 
 ## Three filtering questions
 
-Before spending time on a decision, ask three things. What does it cost if wrong, and who pays? How long and how expensive is it to reverse? Is there a way to get information cheaper than arguing, like a small prototype?
+Before you spend time on a decision, ask three things. What does it cost if we're wrong, and who pays? How long does it take to reverse, and how expensive is that? And is there a cheaper way to learn than arguing, like a small prototype?
 
 ![Judging how hard a decision is to reverse](../../../assets/diagrams/door-flow.svg)
 
-An example: choosing a library to format dates. The cost of being wrong is small, replacing it takes a day, so pick one that looks reasonable and move on. By contrast, choosing how to store customer data that many services will read: a wrong choice will be felt for years, so it deserves to be written up as an ADR and reviewed.
+Say you need a library to format dates. A wrong choice costs little, and replacing it takes a day, so pick one that looks reasonable and move on. Now say you need to choose how to store customer data that many services will read. You'd feel a wrong choice for years, so write it up as an ADR and have it reviewed.
 
 ## Making decisions easier to reverse
 
-Many one-way decisions can be turned into two-way ones with a little design. Wrap an external library behind a small interface of your own, so replacing it only touches one file. Release a feature behind a feature flag so it can be turned off without a deploy. Migrate data in stages with two paths running together before the old one is switched off.
+With a little design, you can turn many one-way doors into two-way doors. Wrap an external library behind a small interface of your own, so replacing it only touches one file. Release a feature behind a feature flag, so you can turn it off without a deploy. Migrate data in stages, and let the old and the new path run together before you switch the old one off.
 
 ```text title="Example: wrapping a vendor"
 App -> EmailSender (our own interface) -> Vendor A
@@ -35,23 +35,22 @@ Later, if we switch: App -> EmailSender -> Vendor B
 Only one adapter changes.
 ```
 
-The cost is a bit of work up front, and the gain is that a vendor decision changes from a one-way door into a two-way door.
+It costs you a bit of work up front. What you get back is that the choice of a vendor changes from a one-way door into a two-way door.
 
 ## Watch out for the opposite
 
-Treating every decision like a one-way door makes a team slow and afraid. Treating every decision as a two-way door makes a team pile up expensive debt. The ability to tell them apart is part of good technical judgment, and the practice is asking "if this is wrong, what happens?" routinely.
+You can go wrong in both directions. If a team treats every decision like a one-way door, it gets slow and afraid. If it treats every decision like a two-way door, it piles up expensive debt. Telling them apart is a part of good technical judgment. You practice it by asking "if this is wrong, what happens?" again and again.
 
 ## Write down what matters
 
-For one-way doors, write down the decision, the alternatives that were considered, and the reasons. A year later, that note saves a repeat argument and helps new people understand the context.
+For a one-way door, write down the decision, the other options you considered, and the reasons. A year later, that note saves you from having the same argument again, and it helps new people understand the context.
 
 <Aside type="tip" title="If an AI agent does the work">
-Agents tend to treat all choices as equal and decide fast. Ask it to mark which decisions are hard to reverse, like data schemas and public APIs, and to stop and ask for your approval before going on with those.
+Agents tend to treat all choices as equal and decide fast. Ask the agent to mark the decisions that are hard to reverse, like data schemas and public APIs. For those, it has to stop and ask for your approval before it goes on.
 </Aside>
 
 ## Summary
 
-- Make two-way door decisions fast and correct later, but one-way doors need slowing down.
-- Three questions: the cost if wrong, the cost to reverse, and whether there is a cheap way to learn.
-- Wrapper interfaces, feature flags, and staged migrations turn one-way doors into two-way ones.
-- Write down the hard-to-reverse decisions along with their reasons.
+Make two-way door decisions fast and correct them later, but slow down for one-way doors. Ask three questions: what it costs if you're wrong, what it costs to reverse, and whether there's a cheap way to learn.
+
+Your own interfaces around a vendor, feature flags, and staged migrations turn one-way doors into two-way ones. If a decision is hard to reverse, write it down along with your reasons.

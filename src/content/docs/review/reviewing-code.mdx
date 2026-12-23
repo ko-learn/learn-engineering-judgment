@@ -7,21 +7,21 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Code review is one of the most influential habits in a team. But a bad review, one that only comments on spacing or approves a huge diff right away, gives a false sense of safety. A good review knows what to look for and in what order.
+A pilot who checks the paint but not the fuel hasn't really checked the plane. Few habits shape a team as much as code review, but a bad one gives you a false sense of safety. A reviewer who only comments on spacing, or who approves a huge diff right away, protects nobody. A good reviewer knows what to look for, and in what order.
 
 ![Illustration for the chapter Reviewing Code Usefully](../../../assets/chapter-art/review-reviewing-code.svg)
 
 ## A sensible order
 
-Start from what is most expensive when wrong, and work down to what is cheapest. First, does this change solve the intended problem? Read the description first, then the code. Second, is it correct: edge cases, failure handling, and security. Third, does the design fit the rest of the system: names, module boundaries, and duplication. Fourth, is there a test that will fail if the behavior breaks. Last, style and readability, which ideally are already handled by a formatter and linter, not by a human.
+Start with the things that are most expensive when they're wrong, and work down to the cheapest. First, does this change solve the problem it was meant to solve? Read the description first, then the code. Second, is it correct? Think of edge cases, failure handling, and security. Third, does the design fit the rest of the system: names, module boundaries, and duplication? Fourth, is there a test that will fail if the behavior breaks? Style and readability come last, and ideally a formatter and a linter already handle most of that, not a human.
 
 ![The order for checking a change](../../../assets/diagrams/review-order.svg)
 
-This order prevents a common mistake: spending all your energy on variable names while a security hole gets through.
+This order saves you from a common mistake: you spend all your energy on variable names while a security hole gets through.
 
 ## What to look for in the diff
 
-A few patterns are worth being suspicious of every time: outside input used directly with no validation, database queries inside a loop, errors swallowed silently, changes that touch user data with no tests, and config or secrets that got committed. The table below sums up three of them, with example lines that usually show up in a diff. Patterns like these can be searched for automatically with a linter, which frees your attention for things that need judgment.
+Some patterns should make you suspicious every time. Look for outside input that's used directly with no validation, database queries inside a loop, and errors that are swallowed silently. Look for changes that touch user data with no tests, and for config or secrets that got committed. The table below shows three of these, with lines as you'd see them in a diff. A linter can search for patterns like these automatically, so you can save your attention for the things that need judgment.
 
 | Pattern in the diff | Example line | Why it is dangerous |
 | --- | --- | --- |
@@ -29,25 +29,24 @@ A few patterns are worth being suspicious of every time: outside input used dire
 | Error swallowed | `catch (e) {}` | The failure disappears without a trace, data can be saved halfway |
 | Secret committed | `const key = "sk_live_abc123"` | The key leaks into the repository history |
 
-All three patterns are serious and worth blocking the merge. Notice that the most valuable thing a review does isn't finding typos, but catching what only becomes expensive a few weeks later.
+All three are serious, and each one is a good reason to block the merge. Finding typos isn't the most valuable thing a review does. It's catching the problems that only get expensive a few weeks later.
 
 ## Size decides quality
 
-Research and experience both show it: the bigger the diff, the shallower the review. A person who sees four hundred lines tends to approve quickly, but ten lines get checked carefully. If you are the author, split the change into small parts that each have one purpose. If you are the reviewer and the diff is too big, ask for it to be split. That isn't being difficult, it is a way of keeping quality up.
+Both research and experience show it: the bigger the diff, the shallower the review. Someone who sees four hundred lines tends to approve quickly, but they check ten lines carefully. If you're the author, split the change into small parts that each have one purpose. If you're the reviewer and the diff is too big, ask the author to split it. You're not being difficult. You're keeping the quality up.
 
-Reviews also need to be quick. A diff that waits two days blocks its author and forces a context switch. Set a team habit, for example responding within one working day.
+Reviews also need to be quick. A diff that waits two days blocks its author, who then has to switch to other work and back again. Agree on a habit with your team, for example that you respond within one working day.
 
 ## Understand before approving
 
-Approving means you share the responsibility. If there is a part you don't understand, say so, and don't approve just to be quick. Approving code you don't understand is the best way to turn a review into a formality.
+When you approve, you share the responsibility. If there's a part you don't understand, say so, and don't approve just to be quick. If you approve code that you don't understand, the review means nothing.
 
 <Aside type="tip" title="If an AI agent does the work">
-An agent's diffs are often big and tidy, so they are easy to approve at a glance. Treat them more strictly: run the tests yourself, look for files changed outside the request, and check whether any test was weakened or deleted to turn the result green. A tidy diff isn't proof of a correct diff.
+The diffs that agents write are often big and tidy, so it's easy to approve them after a quick look. Be stricter with them. Run the tests yourself, look for changed files that have nothing to do with the request, and check whether a test was weakened or deleted to make everything pass. A tidy diff isn't proof of a correct one.
 </Aside>
 
 ## Summary
 
-- Review from the most expensive to the cheapest: the goal, correctness, design, tests, then style.
-- Automate what can be automated, and focus human attention on what needs judgment.
-- A big diff gets a shallow review, so split changes into small parts and review them quickly.
-- Approving means sharing responsibility, including for agent-written diffs.
+Review from the most expensive to the cheapest: the goal, correctness, design, tests, then style. Automate what you can, and save human attention for the things that need judgment. A big diff gets a shallow review, so split changes into small parts and review them quickly.
+
+When you approve, you share the responsibility, and that includes diffs written by an agent.

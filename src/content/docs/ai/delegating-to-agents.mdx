@@ -7,19 +7,19 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Delegating to an AI agent is the same skill as delegating to a junior teammate: the result is only as good as the instructions, and final responsibility stays with you. The difference is that an agent works very fast and almost never asks questions back, so a vague instruction produces the wrong work very quickly.
+Picture a very fast new colleague who never asks a question. If your instructions are clear, that's wonderful. If they're vague, you get the wrong work very quickly. An AI agent is that colleague. You need the same skill as when you delegate to a junior teammate: the result is only as good as your instructions, and you stay responsible for it. The difference is that an agent works very fast and almost never asks anything back.
 
 ![Illustration for the chapter Delegating Work to AI Agents](../../../assets/chapter-art/ai-delegating-to-agents.svg)
 
 ## Tasks that fit
 
-Agents are best at tasks with clear limits whose result a machine can check. Examples: writing tests for an existing function, moving code from one pattern to another, updating dependencies, writing a throwaway script, and explaining code you don't know yet. A poorer fit: architecture decisions with many trade-offs, changes touching security or money without supervision, and things where the criteria for "right" live only in someone's head.
+Agents are best at tasks with clear limits, where a machine can check the result. Examples are writing tests for an existing function, moving code from one pattern to another, updating dependencies, writing a throwaway script, and explaining code you don't know yet. Other tasks don't fit as well: architecture decisions with many trade-offs, changes that touch security or money without supervision, and work where only one person's head knows what "right" means.
 
-A filtering question: if the agent gets it wrong, how fast will I know, and how costly is the mistake? A task where a mistake shows up fast and is cheap to fix can be delegated freely. A task where a mistake is only felt in production needs close supervision.
+Ask yourself: if the agent gets it wrong, how fast will I know, and how much will the mistake cost? If a mistake shows up fast and is cheap to fix, delegate freely. If you'd only notice it in production, supervise closely.
 
 ## A good brief
 
-A good task has context, limits, and a definition of done. Context: what the end goal is and where the code is. Limits: which files may change and what is off limits. Definition of done: the command that must pass. This table compares a weak brief and a strong brief for the same task.
+A good task has context, limits, and a definition of done. Context says what the end goal is and where the code is. Limits say which files may change and what's off limits. The definition of done is the command that must pass. This table compares a weak brief with a strong one for the same task.
 
 | Part | Weak brief | Strong brief |
 | --- | --- | --- |
@@ -27,25 +27,24 @@ A good task has context, limits, and a definition of done. Context: what the end
 | Limits | (not mentioned) | Don't change the database schema |
 | Done when | (not mentioned) | `npm test` passes |
 
-A weak brief makes the agent guess: which bug, what may it change, and when is it done. A strong brief gives clear fences. This difference often decides whether the result is useful or has to be thrown away.
+With a weak brief, the agent has to guess: which bug is it, what may it change, and when is it done? A strong brief puts up clear fences. This difference often decides whether you can use the result or have to throw it away.
 
 ## Work in small steps
 
-Don't hand over a big feature all at once. Ask for a plan first and correct it before any code is written. Then ask for one step at a time, with tests run at each step. Small changes are easy to review, and if the agent gets lost, you lose one step, not one day.
+Don't hand over a big feature all at once. Ask for a plan first, and correct it before the agent writes any code. Then ask for one step at a time, and have the tests run at each step. Small changes are easy to review. If the agent gets lost, you lose one step, not one day.
 
-Keep the work under version control with frequent commits, so you can go back to a good state. This is the cheapest insurance there is.
+Keep the work under version control and commit often, so you can always go back to a good state. You won't find cheaper insurance.
 
 ## Give it a signal of correctness
 
-An agent works much better when it has a way to check itself: tests it can run, a linter, or an example of correct output. Without that, all it can do is make sure the code looks reasonable. If your project has no tests yet, writing one test that captures the behavior you want before you delegate is often the most valuable step.
+An agent works much better when it can check itself, with tests it can run, a linter, or an example of correct output. Without that, it can only make sure that the code looks reasonable. If your project has no tests yet, write one before you delegate, and let it capture the behavior you want. That's often the most valuable step.
 
 <Aside type="tip" title="If an AI agent does the work">
-Before you press enter on a non-trivial task, check three things in your prompt: is a file or folder named, is there an explicit prohibition, and is there a command that decides when it's done. When it finishes, run that command yourself and read `git diff --stat` to see whether any files outside the plan changed.
+Before you press enter on a task that isn't small, check three things in your prompt. Does it name a file or folder? Does it clearly say what the agent must not do? Does it have a command that decides when the work is done? When the agent finishes, run that command yourself, and read `git diff --stat` to see whether any files outside the plan changed.
 </Aside>
 
 ## Summary
 
-- Delegate tasks with clear limits and results a machine can check. Supervise closely where a mistake is only felt in production.
-- A good brief holds the context, the limits, and a definition of done that can be run.
-- Work in small steps with a plan first, tests at each step, and frequent commits.
-- Give the agent a way to check itself, like tests or a linter. Without that, you are the only checker.
+Delegate tasks that have clear limits and results a machine can check. Supervise closely where you'd only notice a mistake in production. A good brief holds the context, the limits, and a definition of done that someone can run. Work in small steps, with a plan first, tests at each step, and frequent commits.
+
+Give the agent a way to check itself, like tests or a linter. Without that, you're the only one who checks.

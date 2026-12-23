@@ -5,21 +5,21 @@ sidebar:
   order: 2
 ---
 
-When an estimate is too big, the temptation is to work faster or longer. The better choice is almost always: do less. Slicing scope is the most valuable skill for keeping to a schedule without giving up quality.
+If you're hungry and the whole cake takes three hours, bake one cupcake first. When an estimate is too big, people are tempted to work faster or longer. It's almost always better to do less. No other skill helps you more to keep a schedule without giving up quality than slicing the scope.
 
 ![Illustration for the chapter Slicing the Scope](../../../assets/chapter-art/estimation-scope-slicing.svg)
 
 ## Vertical slices, not horizontal
 
-The common but mistaken way to cut is by layer: the database in week one, the API in week two, the screens in week three. For three weeks nothing can be used or tried, and integration problems only show up at the end. A vertical slice cuts by capability: one narrow flow that goes through every layer, from the screen to the database, and is already usable.
+The usual way to cut is by layer: the database in week one, the API in week two, the screens in week three. That's a mistake. For three weeks, nobody can use or try anything, and integration problems only show up at the end. A vertical slice cuts by what the user can do. It's one narrow flow that goes through every layer, from the screen to the database, and people can already use it.
 
 ![A vertical slice cutting through every layer](../../../assets/diagrams/vertical-slice.svg)
 
-Take a "sales report" feature. Horizontal slices: the report schema, then the endpoint, then the page. Vertical slices: first, one daily report of total sales, with no filters, in a simple table. Second, a date filter. Third, export. Fourth, a chart. After the first slice, there is something to show users, and you learn whether the direction is right.
+Take a "sales report" feature. Horizontal slices would be the report schema, then the endpoint, then the page. Vertical slices look different. The first one is a daily report of total sales, with no filters, in a simple table. The second adds a date filter, the third adds export, and the fourth adds a chart. After the first slice, you already have something to show to users, and you learn whether you're going in the right direction.
 
 ## Arranging and choosing slices
 
-The table below ranks slices by value per working day, then picks as many as fit in the time budget. It simplifies reality, but it shows the way of thinking: sort by value divided by effort, and stop when the budget runs out.
+The table below ranks slices by value per working day, then picks as many as fit in the time budget. Reality is messier, but it shows how to think: sort by value divided by effort, and stop when the budget runs out.
 
 | Slice | Days | Value | Value per day |
 | --- | --- | --- | --- |
@@ -29,25 +29,24 @@ The table below ranks slices by value per working day, then picks as many as fit
 | report per product | 3 | 6 | 2 |
 | trend chart | 4 | 5 | 1.25 |
 
-With a budget of 6 days, the top three rows fit: the date filter, the daily total report, and the CSV export, 5 days in total.
+With a budget of 6 days, the top three rows fit: the date filter, the daily total report, and the CSV export. Together they take 5 days.
 
-Notice that the order of work isn't the same as the order of value per day. A date filter is useless without the basic report behind it, so in practice you watch the dependencies. This table is a thinking tool, not a scheduler. What matters is the habit: each slice has an explicit value and cost, so what gets postponed is chosen on purpose.
+You won't always work in the order of value per day. A date filter is useless without the basic report behind it, so you also have to look at what depends on what. The table helps you think, but it doesn't make your schedule. What matters is the habit: every slice has a value and a cost that you wrote down, so you choose on purpose what to postpone.
 
 ## The first slice must teach something
 
-Pick the first slice that answers the riskiest question. If the biggest uncertainty is whether the partner API can be relied on, the first slice should be one real call to that API, not a pretty screen. That way the bad news arrives on day two, not in week six. The principle: do the riskiest thing first, not the easiest.
+For the first slice, pick the one that answers the riskiest question. Say you're most unsure whether you can rely on the partner API. Then the first slice should be one real call to that API, not a pretty screen. That way the bad news arrives on day two, not in week six. In short, do the riskiest thing first, not the easiest.
 
 ## What is postponed stays on record
 
-Slicing scope isn't throwing away. Note what is postponed and why, so stakeholders know the trend chart is next in line, not forgotten. Present it as a choice: "we can release the basic report next week, or all the features in six weeks. Which is more useful?" A clear choice turns the conversation into one about priorities, not about you being too slow.
+When you slice the scope, you aren't throwing anything away. Write down what you postponed and why, so stakeholders know that the trend chart is next in line and that nobody forgot it. Present it as a choice: "we can release the basic report next week, or all the features in six weeks. Which is more useful?" With a clear choice, you talk about priorities, not about whether you're too slow.
 
 ## Beware of cuts that do damage
 
-Some things must not be cut for the schedule: security, data backups, and tests for logic that touches money or user data. Cutting these creates debt whose interest is far more expensive than a delayed feature. Cut the breadth of the feature, not the quality of the foundation.
+Never cut some things to save time: security, data backups, and tests for logic that touches money or user data. If you cut these, you take on debt, and its interest costs far more than a delayed feature. Make the feature smaller, but keep the foundation solid.
 
 ## Summary
 
-- When an estimate is too big, do less, not faster.
-- Slice vertically: each slice goes through every layer and is already usable.
-- Pick the first slice that answers the biggest uncertainty, then order the rest by value against effort.
-- Note what is postponed, present it as a choice, and don't cut security or tests for critical logic.
+When an estimate is too big, do less, not faster. Slice vertically, so each slice goes through every layer and people can already use it. Pick the first slice that answers the biggest uncertainty, then order the rest by value against effort.
+
+Write down what you postpone, and present it as a choice. Don't cut security or the tests for critical logic.

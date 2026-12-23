@@ -5,19 +5,19 @@ sidebar:
   order: 2
 ---
 
-Most expensive bugs aren't code mistakes, but misunderstandings that only come to light after the release. The right questions at the start are cheap, but fixing a feature that went the wrong way is expensive.
+Ask two people to picture "a big dog", and they'll see two different dogs. The same thing happens with a feature request. Most expensive bugs aren't mistakes in the code. They're misunderstandings that only come out after the release. Asking the right questions at the start is cheap, and fixing a feature that went the wrong way is expensive.
 
 ![Illustration for the chapter Digging Out Requirements with the Right Questions](../../../assets/chapter-art/getting-started-clarifying-requirements.svg)
 
 ## Assumptions nobody says out loud
 
-Every request carries assumptions that its author thinks are too obvious to mention. "Users can cancel an order" sounds complete. But when? Before payment, before shipping, or any time? Is the money refunded automatically? What about an order that has been split into two shipments? Each of those questions changes the design, and the people who answer are often different: product, finance, or logistics.
+Every request carries assumptions that its author finds too obvious to mention. "Users can cancel an order" sounds complete. But when? Before payment, before shipping, or any time? Is the money refunded automatically? What about an order that has been split into two shipments? Each answer changes the design, and often a different person has it: someone in product, finance, or logistics.
 
-Your job isn't to agree to the request, it is to turn it into something that can be tested. A quick way: imagine a test for the feature, then see which parts you can't write because the answer doesn't exist yet.
+Your job isn't to agree with the request. It's to turn it into something you can test. Here's a quick way: imagine a test for the feature, then look for the parts that you can't write because nobody has given the answer yet.
 
 ## Categories of questions
 
-A list of categories helps so nothing is missed. For any feature, ask about: who uses it and what they are allowed to do, the starting and ending conditions, empty cases and extreme cases, failures (what happens when an outside service is down), scale (a hundred rows or a million), and effects on other systems. The table below turns those categories into ready-made questions, so it can become a meeting template.
+A list of categories helps you not miss anything. For any feature, ask who uses it and what they're allowed to do. Ask about the state before and after, about empty cases and extreme cases, and about failures (what happens when an outside service is down). Ask about scale (a hundred rows or a million) and about the effects on other systems. The table below turns these categories into ready-made questions, so you can use it as a template in a meeting.
 
 | Category | Question for the "cancel order" feature |
 | --- | --- |
@@ -27,23 +27,22 @@ A list of categories helps so nothing is missed. For any feature, ask about: who
 | Failure | What happens if the service being called fails halfway? |
 | Effects | Which other systems or teams are affected? |
 
-A table like this doesn't replace thinking. Its job is to force the questions you usually skip because you feel you already understand.
+A table like this doesn't replace thinking. It makes you ask the questions that you usually skip because you feel you already understand.
 
 ## Needs, wants, and solutions
 
-When the answers come, sort them. A need is something that, if missing, makes the feature fail its goal. A want is nice to have but can wait. A solution is one particular way to deliver both. Requesters often mix the three in a single sentence. Separating them gives you room: needs must be met, wants can be scheduled, and solutions may be swapped if there is a cheaper way.
+When the answers come in, sort them. A need is something the feature can't do without: if it's missing, the feature fails its goal. A want is nice to have, but it can wait. A solution is one particular way to deliver both. People who make requests often mix the three in one sentence. Once you separate them, you have room to move. You must meet the needs, you can schedule the wants, and you can swap the solution if there's a cheaper way.
 
-Also ask "if you could only pick one, which matters most?" The answer tells you the real priority, which is often different from the order in the ticket.
+Also ask, "if you could only pick one, which matters most?" The answer tells you the real priority, and it's often different from the order in the ticket.
 
 ## Rewriting as examples
 
-The strongest way to verify understanding is to write a concrete example and show it to the requester: "if the order has shipped, the cancel button disappears and the user sees a return option. Right?" An example with numbers and specific conditions is easier to correct than a general paragraph. People who say "yes" to an abstract sentence often reject the same thing as a concrete example.
+The best way to check that you understood is to write a concrete example and show it to the person who asked: "if the order has shipped, the cancel button disappears and the user sees a return option. Right?" It's easier to correct an example with numbers and specific conditions than a general paragraph. People who say "yes" to an abstract sentence often reject the same thing when they see it as an example.
 
-After that, write down the agreement somewhere it can be found again: a ticket or a document, not only in chat. A decision that lives only in heads will be forgotten or remembered differently by each person.
+After that, write the agreement down somewhere you can find it again, in a ticket or a document and not only in chat. If a decision lives only in people's heads, they'll forget it, or everyone will remember it differently.
 
 ## Summary
 
-- Every request carries assumptions nobody says out loud, and that is where costly misunderstandings hide.
-- Use categories of questions: who, empty cases, extremes, failures, and effects on other systems.
-- Separate needs, wants, and solutions, then ask which matters most if you must pick one.
-- Confirm through concrete examples and write down the agreement where it can be found again.
+Every request carries assumptions that nobody says out loud, and expensive misunderstandings hide there. Use categories to find them: who, empty cases, extremes, failures, and effects on other systems.
+
+Separate needs, wants, and solutions, then ask which one matters most if they could only pick one. Confirm your understanding with concrete examples, and write the agreement down where people can find it again.

@@ -7,17 +7,17 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Six months after a decision is made, almost nobody remembers the reason. A new member asks "why do we use Redis instead of Postgres?", and the answer left with the people who moved to another team. An ADR (architecture decision record) is a short note that saves that reason.
+You find a wall in the middle of a room in your new house. Can you knock it down, or does it hold up the roof? Only the builder knows, and the builder is gone. Code has walls like that too. Six months after a decision, almost nobody remembers the reason for it. A new member asks "why do we use Redis instead of Postgres?", and the people who knew have moved to another team. An ADR (architecture decision record) is a short note that saves the reason.
 
 ![Illustration for the chapter Architecture Decision Records (ADR)](../../../assets/chapter-art/decisions-adr.svg)
 
 ## What goes in an ADR
 
-A good ADR is short, one page, and always has four parts. Status says whether the decision is proposed, accepted, or superseded. Context explains the situation and the pressures that made the decision necessary. Decision states what was chosen in active sentences. Consequences note what becomes easier and what becomes harder afterward, including the downsides.
+A good ADR is short, about one page, and it always has four parts. Status says whether the decision is proposed, accepted, or superseded (replaced by a newer one). Context explains the situation and the pressures that made a decision necessary. Decision says what you chose, in active sentences. Consequences describe what gets easier and what gets harder afterward, and that includes the downsides.
 
 ![The four parts of an ADR](../../../assets/diagrams/adr-parts.svg)
 
-Here is a complete ADR example. Keep it as a file in the repository, for example in a `docs/adr` folder, so it versions with the code and is reviewed through a pull request like any other change.
+Here's a complete ADR. Keep it as a file in the repository, for example in a `docs/adr` folder. That way it gets versioned with the code, and people review it in a pull request like any other change.
 
 ```md title="adr-001.md"
 # ADR 001: Message queue for sending email
@@ -35,11 +35,11 @@ We put the email work into a queue and process it with one separate worker. Chec
 Checkout becomes fast and survives a dead email service. Emails can be a few seconds late. We need to watch the queue depth and make sure sending is idempotent.
 ```
 
-That file isn't a long document. Two to five sentences per part is enough. The value is in its existence, not its thickness.
+As you can see, it isn't a long document. Two to five sentences per part is enough. It's valuable because it exists, not because it's thick.
 
 ## Checking the structure
 
-Because the format is fixed, the structure can be checked with a simple command. This command counts the second-level headings, which should be four: Status, Context, Decision, and Consequences.
+Because the format is fixed, a simple command can check the structure. This one counts the second-level headings. There should be four: Status, Context, Decision, and Consequences.
 
 ```bash
 grep -c '^## ' adr-001.md
@@ -49,25 +49,24 @@ grep -c '^## ' adr-001.md
 4
 ```
 
-A check like this can be put in CI so every new ADR is complete. Teams that get used to a fixed template rarely write ADRs with holes in them.
+You can put a check like this in CI, so every new ADR is complete. Teams that get used to a fixed template rarely write ADRs with parts missing.
 
 ## When to write an ADR
 
-Don't write an ADR for every decision. Write one for decisions that are hard to undo or that people will question: choosing a database, the communication pattern between services, a framework, or module boundaries. A guiding question: if a new person asks "why is it like this?" in six months, is the answer worth writing down? If yes, write it.
+Don't write an ADR for every decision. Write one for a decision that's hard to undo, or that people will question later: the choice of a database, how services talk to each other, a framework, or module boundaries. Ask yourself this: if a new person asks "why is it like this?" in six months, will you wish you had written the answer down? If so, write it.
 
 ## ADRs are never deleted
 
-When a decision changes, don't edit the old ADR. Write a new ADR that says "supersedes ADR 001", and change the old ADR's status to superseded. That way the history of thinking stays whole, and you can see that the old decision made sense in its context, rather than being a mistake.
+When a decision changes, don't rewrite the old ADR. Write a new one that says "supersedes ADR 001", and change the status of the old one to superseded. That way you keep the whole history of your thinking. People can see that the old decision made sense at the time, and that it wasn't simply a mistake.
 
-Include the options that were rejected, with the reasons. This part is most useful when someone proposes again an option that was already considered, because you can point to the record instead of repeating the debate.
+Include the options you rejected, and say why. This part helps most when someone proposes an option that you've already considered. You can point to the record and skip the debate.
 
 <Aside type="tip" title="If an AI agent does the work">
-An agent can draft an ADR quickly from a discussion or a diff. Your job is to check the context and consequences, because that is where the agent tends to write generic things that sound right. Ask for your project's real numbers and constraints, and make sure the downsides of the decision are written down.
+An agent can quickly draft an ADR from a discussion or a diff. Your job is to check the context and the consequences, because that's where an agent tends to write generic things that sound right. Ask for the real numbers and limits of your project, and make sure the downsides of the decision are in there.
 </Aside>
 
 ## Summary
 
-- An ADR is a short one-page note that keeps the reason for a technical decision.
-- Four fixed parts: status, context, decision, and consequences, including the downsides.
-- Write one for decisions that are hard to undo or will be questioned, not for every decision.
-- Don't edit an old ADR. Write a new one and mark the old one as superseded.
+An ADR is a short note of about one page that keeps the reason for a technical decision. It has four fixed parts: status, context, decision, and consequences, with the downsides included. Write one when a decision is hard to undo or people will question it, not for every decision.
+
+Don't rewrite an old ADR. Write a new one, and mark the old one as superseded.

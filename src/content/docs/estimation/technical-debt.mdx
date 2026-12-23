@@ -7,19 +7,19 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Technical debt isn't always bad. Like financial debt, it can be a sensible tool: you ship faster now and pay later. The trouble starts when debt piles up unrecorded and with no plan to pay it off.
+Borrowing money to buy a van for your delivery business can be smart. Borrowing and forgetting that you did isn't. Technical debt works the same way. It can be a sensible tool: you ship faster now and pay later. The trouble starts when the debt piles up, nobody writes it down, and nobody plans to pay it off.
 
 ![Illustration for the chapter Deciding About Technical Debt](../../../assets/chapter-art/estimation-technical-debt.svg)
 
 ## Principal and interest
 
-Think of technical debt with two numbers. The principal is the cost of fixing it: how many working days to tidy that module. The interest is the extra cost you pay every time you touch that code: every feature in that module takes longer, or every incident needs extra time.
+Think of technical debt as two numbers. The principal is the cost of fixing it: how many working days it takes to clean up that module. The interest is the extra cost you pay every time you touch that code. Every feature in that module takes longer, or every incident needs extra time.
 
-Debt with high interest in code that changes often is worth paying off soon. Debt in code that is rarely touched can be left alone, because its interest is nearly zero. Ugly code that is never changed isn't a big problem.
+If the interest is high and the code changes often, pay the debt off soon. If hardly anyone touches the code, you can leave the debt alone, because the interest is nearly zero. Ugly code that never changes isn't a big problem.
 
 ## Estimating simply
 
-A rough estimate is enough to decide. Here is how to work out when a fix pays for itself.
+A rough estimate is enough to decide. This code works out when a fix pays for itself.
 
 ```js
 function paybackWeeks({ fixDays, extraDaysPerChange, changesPerWeek }) {
@@ -44,27 +44,26 @@ old reports module | pays back in 40.0 weeks
 data import script | pays back in 4.0 weeks
 ```
 
-The payments module pays back in 2 weeks because it is touched often and every change wastes a day. The old reports module would take 40 weeks, so it isn't urgent even though its code is ugly. The numbers are estimates, but the order is usually convincing enough to set priorities.
+The payments module pays back in 2 weeks, because people touch it often and every change wastes a day. The old reports module would take 40 weeks, so it isn't urgent, even though its code is ugly. The numbers are estimates, but the order is usually clear enough to set priorities.
 
 ## Recording debt
 
-Debt that isn't recorded can't be managed. Keep a simple list: what the debt is, where, why it was taken, the estimated principal, and the estimated interest. That list turns a vague complaint like "this code is bad" into material for a decision, and helps explain to non-technical people why time for paying it off is needed.
+You can't manage debt that nobody wrote down. Keep a simple list: what the debt is, where it is, why you took it, and your estimates of the principal and the interest. With that list, a vague complaint like "this code is bad" becomes something you can decide on. It also helps you explain to people without a technical background why you need time to pay it off.
 
 ## When to take on debt on purpose
 
-Taking a shortcut is often right: a demo for a big customer tomorrow, an experiment that may be thrown away, or a fixed deadline. The condition is that it is done knowingly and recorded. Write it in the code or in the list, for example "shortcut: data is kept in memory, switch to a database when users pass 1000". Debt taken knowingly can be paid off on time, but debt taken unknowingly is only noticed when it hurts.
+A shortcut is often the right choice. You may have a demo for a big customer tomorrow, an experiment that you may throw away, or a fixed deadline. There's one condition: take the shortcut knowingly, and write it down. Put it in the code or in the list, for example "shortcut: data is kept in memory, switch to a database when users pass 1000". If you know about a debt, you can pay it off on time. If you don't, you only notice it when it hurts.
 
 ## Paying it off bit by bit
 
-Avoid giant payoff projects that are promised "later when we have time". A way that works better: set aside a fixed share each cycle, and tidy the area you are already touching for a feature. Small, consistent fixes are far more likely to get finished than a big rewrite.
+Avoid giant cleanup projects that are promised for "later when we have time". It works better to set aside a fixed share of each cycle, and to clean up the area you're already touching for a feature. Small, steady fixes are far more likely to get finished than a big rewrite.
 
 <Aside type="tip" title="If an AI agent does the work">
-If an agent takes a shortcut, ask it to write it down as a comment or a debt list entry, along with when it should be paid off. Don't let a shortcut pass without a note, because it will be a surprise later.
+If an agent takes a shortcut, ask it to write that down in a comment or in the debt list, along with when it should be paid off. Don't let a shortcut pass without a note, because it'll surprise you later.
 </Aside>
 
 ## Summary
 
-- Technical debt has a principal (the cost of fixing) and interest (the extra cost each time you touch that code).
-- Pay off high-interest debt in often-changed code first, and leave what is rarely touched.
-- Record the debt with its reason, principal, and estimated interest.
-- Taking on debt is fine as long as it is done knowingly and recorded, then pay it off bit by bit on a regular basis.
+Technical debt has a principal (the cost of fixing it) and interest (the extra cost each time you touch that code). Pay off high-interest debt first in code that changes often, and leave the code that hardly anyone touches. For each debt, record the reason, the principal, and the estimated interest.
+
+You can take on debt, as long as you do it knowingly and write it down. Then pay it off bit by bit, on a regular basis.

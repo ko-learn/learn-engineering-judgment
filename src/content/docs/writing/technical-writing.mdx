@@ -7,23 +7,23 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-The more senior an engineer is, the bigger the share of their work that is writing: design proposals, postmortems, documentation, and messages that persuade others. Good code doesn't count for much if others don't understand why it should be used.
+A map is only useful if someone else can read it. The more senior you become as an engineer, the more of your work is making such maps: design proposals, postmortems, documentation, and messages that persuade others. Good code doesn't count for much if other people don't understand why they should use it.
 
 ![Illustration for the chapter Technical Writing That Gets Read](../../../assets/chapter-art/writing-technical-writing.svg)
 
 ## Conclusion first
 
-Technical readers are busy and often stop reading at the first paragraph. Put the most important thing at the start: what you are asking, what you decided, or what you found. Details and background follow for those who want them. Compare two openings. The first: "Over the past few weeks we have observed various patterns in the payments service and after a long analysis..." The second: "The payments service needs a 5 second timeout on calls to the gateway, because calls with no timeout hold connections and caused the March 12 incident." The second version tells readers in one sentence whether the document is relevant to them.
+Technical readers are busy, and they often stop after the first paragraph. So put the most important thing at the start: what you're asking, what you decided, or what you found. Details and background come later, for the people who want them. Compare two openings. The first: "Over the past few weeks we have observed various patterns in the payments service and after a long analysis..." The second: "The payments service needs a 5 second timeout on calls to the gateway, because calls with no timeout hold connections and caused the March 12 incident." After one sentence of the second version, readers know whether the document matters to them.
 
 ## Short sentences, concrete words
 
-Long sentences with many clauses are tiring, especially when the reader isn't a native speaker of the language you use. One sentence, one idea. Swap abstract words for concrete ones: not "performance needs to be improved", but "the order list page takes 4 seconds, the target is 1 second". Numbers, file names, and examples make writing testable and arguable, and that is the sign of good writing.
+Long sentences with many clauses are tiring, especially if the reader isn't a native speaker of your language. Put one idea in one sentence. Swap abstract words for concrete ones. Don't write "performance needs to be improved". Write "the order list page takes 4 seconds, the target is 1 second". With numbers, file names, and examples, readers can check what you say and argue with it, and that's a sign of good writing.
 
-Avoid filler and empty emphasis like "very important" or "of course". If something is important, show the consequence.
+Avoid filler and empty emphasis like "very important" or "of course". If something is important, show what happens when people ignore it.
 
 ## Measure readability roughly
 
-A simple measure doesn't replace judgment, but it catches common problems like overlong sentences. Count the words per sentence, then flag the ones over about 25 words. An example paragraph with three sentences:
+A simple measure doesn't replace your judgment, but it catches common problems, like sentences that are too long. Count the words in each sentence, then mark the ones with more than about 25. Here's an example paragraph with three sentences:
 
 | Sentence | Word count |
 | --- | --- |
@@ -31,21 +31,20 @@ A simple measure doesn't replace judgment, but it catches common problems like o
 | Calls with no timeout hold connections. | 6 |
 | Because those held connections keep piling up at peak hours and use up the whole connection pool, other services on the same database slow down and fail too, so we need to put a time limit on every outgoing call. | 40 |
 
-An average of 17 looks reasonable, but the third sentence has 40 words and is hard to follow. The average hides the problem, so look at the longest value too. That sentence can be split into three: held connections pile up at peak hours, the connection pool runs out and other services slow down, so every outgoing call needs a time limit.
+An average of 17 looks reasonable, but the third sentence has 40 words and is hard to follow. The average hides the problem, so look at the longest value too. You can split that sentence into three. Held connections pile up at peak hours. The connection pool runs out and other services slow down. So every outgoing call needs a time limit.
 
 ## Write for one specific reader
 
-Ask: who is reading this, what do they already know, and what do they need to do after reading? A document for a new team member is different from one for a manager who has to decide on a budget. One document that tries to serve every reader usually serves none of them well.
+Ask yourself: who is reading this, what do they already know, and what do they need to do after reading? A document for a new team member is different from one for a manager who has to decide on a budget. If one document tries to serve every reader, it usually serves none of them well.
 
-Add examples. An abstract explanation of an API response format is much clearer with one real request and reply. And before sending, reread from the point of view of a reader who doesn't know your context. Abbreviations that were never explained and assumptions that were never stated are easiest to spot on a second read.
+Add examples. An abstract explanation of an API response format gets much clearer with one real request and its reply. And before you send the document, read it again as someone who doesn't know your context. On that second read, you'll find the abbreviations you never explained and the assumptions you never wrote down.
 
 <Aside type="tip" title="If an AI agent does the work">
-Agent-written text is usually tidy but generic: lots of sentences that sound right and hold nothing specific. Check each paragraph with one question: is there a number, a name, or an example that only applies to this project? If not, ask the agent to add one or delete the paragraph.
+Text from an agent is usually tidy but generic, with lots of sentences that sound right and say nothing specific. Check each paragraph with one question: does it have a number, a name, or an example that only fits this project? If not, ask the agent to add one, or delete the paragraph.
 </Aside>
 
 ## Summary
 
-- Put the conclusion or request at the start, so readers know right away whether it is relevant.
-- One sentence, one idea, with concrete numbers, names, and examples.
-- Simple measures like sentence length catch common problems, but look at the longest value too, not just the average.
-- Write for one specific reader, and reread from the view of someone who doesn't know your context.
+Put the conclusion or the request at the start, so readers know right away whether the document matters to them. Put one idea in one sentence, and use concrete numbers, names, and examples. Simple measures like sentence length catch common problems. Look at the longest value too, not just the average.
+
+Write for one specific reader. Then read the text again as someone who doesn't know your context.

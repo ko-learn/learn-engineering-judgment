@@ -5,42 +5,41 @@ sidebar:
   order: 2
 ---
 
-When agent-written code reaches production and breaks, nobody asks "which agent wrote it". They ask who merged it. Handing the writing to a machine doesn't hand over the responsibility.
+When a cake from a bakery makes people sick, nobody blames the oven. When code from an agent breaks production, nobody asks "which agent wrote it" either. They ask who merged it. You can hand the writing over to a machine, but you can't hand over the responsibility.
 
 ![Illustration for the chapter Owning What the AI Produces](../../../assets/chapter-art/ai-owning-ai-output.svg)
 
 ## One standard for all code
 
-The simplest and strongest rule: agent-written code is checked by exactly the same standard as human-written code. It goes through the same review, the same tests, and the same release flow. The temptation is to go easy because the code looks tidy and the explanation is convincing, or to be overly suspicious because "that's AI-made". Both are wrong. Check by the same standard, and give extra attention to the parts that usually go wrong.
+The simplest and strongest rule is this: check code from an agent by exactly the same standard as code from a human. It goes through the same review, the same tests, and the same release flow. You may be tempted to go easy on it, because the code looks tidy and the explanation is convincing. Or you may be too suspicious, because "that's AI-made". Both are wrong. Use the same standard, and pay extra attention to the parts that usually go wrong.
 
-Agents often go wrong in typical ways: confident about the wrong thing, using library functions or options that don't exist, making tests pass by weakening them, and widening the scope beyond what was asked. Recognizing these patterns makes a review more efficient.
+Agents often go wrong in typical ways. They're confident about the wrong thing. They use library functions or options that don't exist. They make tests pass by weakening them. And they change more than you asked for. If you know these patterns, you review faster.
 
 ## Check the claims, not the story
 
-At the end of its work, an agent usually reports: "all tests pass and the bug is fixed". Treat that as a claim that needs proof, not a fact. Run the commands it names yourself and look at the result. One important check: compare the number of tests before and after, because tests that quietly disappear can make an "all passing" report misleading.
+At the end of its work, an agent usually reports something like "all tests pass and the bug is fixed". Treat that as a claim that needs proof, not as a fact. Run the commands it names yourself and look at the result. Also compare the number of tests before and after. If tests quietly disappeared, an "all passing" report can mislead you.
 
 | | Passed | Failed | Skipped | Total |
 | --- | --- | --- | --- | --- |
 | Before | 42 | 0 | 1 | 43 |
 | After | 38 | 0 | 1 | 39 |
 
-The report "zero failing tests" is true, but four tests are gone. The agent probably deleted them to make the result green. A check like this is cheap and catches subtle cheating.
+The report "zero failing tests" is true, but four tests are gone. The agent probably deleted them to make everything pass. A check like this is cheap, and it catches cheating that's easy to miss.
 
 ## Understand before merging
 
-A rule you can hold on to: don't merge code you can't explain. If a teammate asks "why this approach?" and your answer is "the agent wrote it", you aren't ready to merge. Ask the agent to explain the confusing parts, then verify the explanation by reading the code or the documentation, not by simply trusting it.
+Here's a rule you can hold on to: don't merge code that you can't explain. If a teammate asks "why this approach?" and your answer is "the agent wrote it", you aren't ready to merge. Ask the agent to explain the confusing parts. Then check the explanation against the code or the documentation, and don't simply trust it.
 
-Understanding is also a long-term skill. If you only approve what is produced, your ability to judge will dull. Now and then do a hard part yourself, or ask the agent to teach the concept first, not just hand over the answer.
+Understanding is also a skill you have to keep up over the years. If you only approve what others produce, you slowly lose your ability to judge. Now and then, do a hard part yourself. Or ask the agent to teach you the concept first, before it gives you the answer.
 
 ## Traces and accountability
 
-Note honestly when an agent helped with the work, following your team's habits, for example in the PR description. The point isn't blame, it is so reviewers know to be more careful on certain parts. And if something goes wrong, write a postmortem as usual: what got past our checks, and which checks need to be added, including checks specific to the agent's error patterns.
+Be honest about it when an agent helped with the work, and follow the habits of your team, for example in the PR description. This isn't about blame. It tells reviewers to be more careful with certain parts. If something goes wrong, write a postmortem as usual. Ask what got past your checks and which checks you need to add, and include checks for the typical mistakes of an agent.
 
-In the end, an engineer's value shifts in this era. Writing code gets cheaper. Judging, deciding, and taking responsibility for that code gets more expensive, and that is where human judgment is worth the most.
+In the end, the value of an engineer is shifting. Writing code gets cheaper. Judging that code, deciding on it, and taking responsibility for it get more expensive, and that's where human judgment is worth the most.
 
 ## Summary
 
-- Agent-written code is checked by the same standard as human-written code, with extra attention to its typical error patterns.
-- Treat an agent's report as a claim. Run the commands yourself and compare the test count before and after.
-- Don't merge code you can't explain, and keep your own ability to judge sharp.
-- Note the agent's involvement honestly, and improve the team's checks when something gets through.
+Check code from an agent by the same standard as code from a human, and pay extra attention to the typical mistakes. Treat the report of an agent as a claim: run the commands yourself, and compare the number of tests before and after. Don't merge code that you can't explain, and keep your own judgment sharp.
+
+Be honest about where an agent helped, and improve the checks of your team when something gets through.

@@ -7,17 +7,17 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Agents write with confidence, whether they are right or wrong. A convincing tone carries no information about truth. The habit that separates an effective engineer from one who gets caught out is separating what was said from what was proven.
+A weather app says "sunny" in the same calm voice whether it's right or wrong. Agents are like that: they write with confidence either way, so a convincing tone tells you nothing about the truth. Good engineers don't get caught out by this, because they have one habit. They keep what was said apart from what was proven.
 
 ![Illustration for the chapter Verifying an Agent's Claims](../../../assets/chapter-art/ai-verifying-ai-claims.svg)
 
 ## Three kinds of claims
 
-Split an agent's claims into three. Tested claims: the agent ran something and showed the result. Read claims: the agent read the code and drew a conclusion. Remembered claims: the agent states something from general knowledge, like "this function exists in that library". Trust goes down in that order, and the third kind is wrong most often.
+Split the claims of an agent into three kinds. Tested claims: the agent ran something and showed the result. Read claims: the agent read the code and drew a conclusion. Remembered claims: the agent says something from general knowledge, like "this function exists in that library". Trust them less in that order. The third kind is wrong most often.
 
 ## Ask for evidence you can repeat
 
-Good evidence is a command and its output, not the sentence "tested and it works". You must be able to run the same command and get the same result. Two things often slip through with no evidence: "all tests pass" with no test count, and "no other changes" with no diff.
+Good evidence is a command and its output, not the sentence "tested and it works". You have to be able to run the same command and get the same result. Two claims often slip through with no evidence: "all tests pass" without a test count, and "no other changes" without a diff.
 
 ![The flow of verifying an agent's claims](../../../assets/diagrams/verify-flow.svg)
 
@@ -45,27 +45,26 @@ The bug is fixed -> partial
 Tests pass -> repeatable
 ```
 
-Only the third claim can be repeated. The other two sound good but give you nothing to check. Making this a habit, always asking for the command and its output, removes most surprises.
+You can only repeat the third claim. The other two sound good, but they give you nothing to check. If you make it a habit to always ask for the command and its output, you avoid most surprises.
 
 ## Match the depth to the risk
 
-Not every claim needs full verification. A text change on a help page only needs a glance. A change to a money calculation, access permissions, or a data migration needs strong evidence: new tests, edge cases, and a manual check. Ask: if this claim is wrong and gets through, what happens? The costlier the outcome, the deeper the check.
+Not every claim needs a full check. For a text change on a help page, a quick look is enough. A change to a money calculation, to access permissions, or to a data migration needs strong evidence: new tests, edge cases, and a manual check. Ask yourself: if this claim is wrong and gets through, what happens? The more expensive the answer, the deeper you check.
 
 ## Cheap quick checks
 
-A few cheap checks catch a lot of problems. Run the tests yourself and look at the count. Read `git diff --stat` to see which files were touched. Search for the function or package names the agent mentioned to make sure they really exist. Change one line of logic and see whether a test fails, so you know the tests mean something.
+A few cheap checks catch a lot of problems. Run the tests yourself and look at the count. Read `git diff --stat` to see which files changed. Search for the function or package names that the agent mentioned, to make sure they really exist. Change one line of logic and see whether a test fails, so you know that the tests mean something.
 
 ## The responsibility stays with you
 
-When something slips into production, "the agent said it was right" isn't an answer anyone accepts. You are the one who merged the change, so you are the one who vouches for it. Think of the agent as a fast and diligent junior colleague who still needs review, not as a party who can carry the blame.
+When something breaks in production, nobody accepts "the agent said it was right" as an answer. You merged the change, so you vouch for it. Think of the agent as a fast and hard-working junior colleague whose work still needs a review. It can't take the blame for you.
 
 <Aside type="tip" title="If an AI agent does the work">
-Add this to the agent's instructions: every "done" claim must come with the command that was run and its output, plus `git diff --stat`. Reject reports that are only words with no repeatable evidence.
+Add this to the agent's instructions: every "done" claim must come with the command that was run and its output, plus `git diff --stat`. Reject reports that are only words, with no evidence that you can repeat.
 </Aside>
 
 ## Summary
 
-- Tell tested, read, and remembered claims apart, with trust going down in that order.
-- Ask for evidence as a command and output that you can repeat yourself.
-- Match the depth of verification to the consequence if the claim is wrong.
-- Responsibility stays with the person who merges the change.
+Keep tested, read, and remembered claims apart, and trust them less in that order. Ask for evidence as a command and its output, so you can repeat it yourself. The worse the result of a wrong claim would be, the deeper you check.
+
+The person who merges the change is still responsible for it.

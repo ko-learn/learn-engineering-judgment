@@ -7,21 +7,21 @@ sidebar:
 
 import { Aside } from '@astrojs/starlight/components';
 
-Beginner developers are usually measured by how fast tickets get done. Senior developers are measured by how often the tickets they work on were worth working on. The difference lies in one habit: framing the problem before writing code.
+A patient asks the doctor for a certain pill. A good doctor doesn't write the prescription yet. They first ask what hurts. In software, junior developers are usually measured by how fast they finish tickets, and senior developers by how often those tickets were worth doing at all. The difference is one habit: they frame the problem before they write code.
 
 ![Illustration for the chapter Framing the Problem](../../../assets/chapter-art/getting-started-problem-framing.svg)
 
 ## A request is not a problem
 
-Requests arrive in the form of a solution: "add an Excel export button to the report page". That is already a design decision made by someone else, with information you don't have. The problem behind it may be "the finance team needs to send monthly numbers to the auditor", and that can be solved in a much cheaper way, for example a scheduled report by email.
+Requests often arrive as a solution: "add an Excel export button to the report page". Someone else already made a design decision there, with information that you don't have. The problem behind it may be "the finance team needs to send monthly numbers to the auditor". You could solve that in a much cheaper way, for example with a scheduled report by email.
 
 ![From request to solution through the problem](../../../assets/diagrams/framing.svg)
 
-If you go straight to building the button, you are doing the ticket right but may be solving the wrong problem. Reframe first with three questions: who has this problem, what are they trying to achieve, and what happens if we do nothing?
+If you start building the button right away, you may do the ticket right and still solve the wrong problem. So ask three questions first. Who has this problem? What are they trying to achieve? And what happens if we do nothing?
 
 ## A testable problem statement
 
-A good problem statement says who, what is hard, and how we will know it is solved. You can copy this table as a framing template. It holds an example for the export button request above.
+A good problem statement says who has the problem, what's hard for them, and how we'll know that it's solved. You can copy the table below as a template. It's filled in for the export button request above.
 
 | Part | Example content | If it is empty |
 | --- | --- | --- |
@@ -30,23 +30,22 @@ A good problem statement says who, what is hard, and how we will know it is solv
 | Done when | the auditor gets a report automatically on the 1st with no human involved | The project never ends |
 | Not doing | free export for every page | The scope widens without anyone noticing |
 
-Each of those four parts has a job. The who part keeps you from building for an abstract "user". Measured pain, like two hours a month, gives a reason to judge whether the problem is worth solving. The definition of done prevents a project that never ends. And the part about what is deliberately not being done sets the boundary, which often decides more than the feature list.
+Each of those four parts has a job. The "who" part keeps you from building for an abstract "user". Pain that you can measure, like two hours a month, helps you judge whether the problem is worth solving. The definition of done stops the project from going on forever. And the part about what you won't do sets the limits, which often decides more than the list of features.
 
 ## Find the root, don't stop at the symptom
 
-The five whys technique helps: from "the report is slow", ask why until you find something you can change. The report is slow because the query is heavy, the query is heavy because the table has no index, the table has no index because nobody reviews the schema. A fix at the lowest layer that is still within your control usually lasts the longest. But stop when the answer is out of your control, and don't blame "company culture" for a problem one index could solve.
+The "five whys" technique helps here. Start from "the report is slow" and keep asking why, until you find something you can change. The report is slow because the query is heavy. The query is heavy because the table has no index. The table has no index because nobody reviews the schema. Fix the deepest cause that's still in your control, and the fix usually lasts the longest. But stop when the answer is out of your control, and don't blame "company culture" for a problem that one index could solve.
 
 ## The cost of doing nothing
 
-A question that is often forgotten: what if we do nothing? If the answer is "the finance team keeps copying two hours a month", that is a real but small problem. If the answer is "the auditor rejects the report and the company is fined", the priority changes drastically. Comparing the cost of the problem with the cost of the solution is the core of judging whether a piece of work is worth taking.
+People often forget to ask: what if we do nothing? If the answer is "the finance team keeps copying two hours a month", the problem is real but small. If the answer is "the auditor rejects the report and the company is fined", the priority is completely different. To judge whether work is worth taking, compare the cost of the problem with the cost of the solution.
 
 <Aside type="tip" title="If an AI agent does the work">
-An agent will happily build whatever you ask for, including a solution to the wrong problem. Before handing over a task, write three lines: who is affected, what the definition of done is, and what isn't being done. Paste all three at the start of the prompt so the agent has the same limits you do.
+An agent will happily build whatever you ask for, including a solution to the wrong problem. Before you hand over a task, write three lines: who is affected, what "done" means, and what you won't do. Paste all three at the start of the prompt, so the agent works within the same limits as you.
 </Aside>
 
 ## Summary
 
-- Requests often come already shaped as a solution. Dig out the problem behind them before building.
-- A good problem statement names who, the measured pain, the definition of done, and what isn't being done.
-- Five whys helps find the root, and stop when the answer is out of your control.
-- Compare the cost of the problem with the cost of the solution, including the cost of doing nothing.
+Requests often arrive already shaped as a solution, so dig out the problem behind them before you build. A good problem statement names who has the problem, pain that you can measure, the definition of done, and what you won't do.
+
+Five whys helps you find the root, and you stop when the answer is out of your control. Then compare the cost of the problem with the cost of the solution, and don't forget the cost of doing nothing.

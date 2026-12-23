@@ -5,19 +5,19 @@ sidebar:
   order: 2
 ---
 
-A pull request description is the technical writing you do most often and ignore most often. An empty description forces the reviewer to rebuild the context from the diff, and that slows the review down and lowers its quality.
+Imagine that a colleague drops a box on your desk and says "please check this". What's in it? What are you checking for? A pull request with an empty description feels just like that. It's the technical writing you do most often, and people ignore it most often too. The reviewer has to work out the context from the diff, which makes the review slower and worse.
 
 ![Illustration for the chapter Pull Request Descriptions That Help Reviewers](../../../assets/chapter-art/writing-pr-descriptions.svg)
 
 ## What needs answering
 
-A reviewer wants to know four things before reading a line of code. Why does this change exist, and what problem does it solve? What changed, at a high level? How did you test it, and how can they test it themselves? What are the risks, and how do we roll it back if something goes wrong?
+A reviewer wants to know four things before reading a line of code. Why does this change exist, and what problem does it solve? What changed, in broad terms? How did you test it, and how can they test it themselves? What are the risks, and how do we roll it back if something goes wrong?
 
-The "why" is the part most often missing, yet the most useful. A diff shows what changed, but never explains the reason. Without the reason, a reviewer can't judge whether the approach is right, only whether the code is tidy.
+The "why" is missing most often, and it's also the most useful part. A diff shows what changed, but it never explains the reason. Without the reason, a reviewer can judge whether the code is tidy, but not whether the approach is right.
 
 ## A template
 
-A template keeps a team consistent and helps authors not forget the important parts. Keep it as a file in the repository so it shows up automatically every time a PR is created. Here is an example of its content.
+A template keeps a team consistent and helps authors remember the important parts. Keep it as a file in the repository, so it shows up automatically every time someone creates a PR. Here's an example of what it can contain.
 
 ```md title="pr-template.md"
 ## Why
@@ -33,11 +33,11 @@ Run the tests, then try checkout with the email service turned off. The response
 Emails can be a few seconds late. Roll back by turning off the queue flag.
 ```
 
-The template is short on purpose. A template that is too long makes people fill it in carelessly or delete it.
+The template is short on purpose. If it's too long, people fill it in carelessly or delete it.
 
 ## Checking completeness automatically
 
-Because the shape is fixed, the completeness of a description is easy to check, by a reviewer or by a simple CI rule that checks each section is there and filled in with more than just a heading. A guide for reviewers:
+Because the shape is fixed, you can easily check whether a description is complete. A reviewer can do it, or a simple CI rule that checks that each section is there and has more in it than just a heading. Here's a guide for reviewers:
 
 | Section | Passes when | Example that fails |
 | --- | --- | --- |
@@ -46,17 +46,16 @@ Because the shape is fixed, the completeness of a description is easy to check, 
 | How to test | Has a command or steps that can be repeated | "Tested" |
 | Risk and rollback | Has a way back | Left blank because it is "safe" |
 
-A mechanical check only covers neglect: the word "fix" in the Why section will pass a CI rule, but it won't pass a reviewer's eye. Good content is still the author's responsibility.
+An automatic check only catches carelessness. The word "fix" in the Why section will pass a CI rule, but it won't get past a reviewer. The author is still responsible for good content.
 
 ## Size and focus
 
-A good description depends on a focused PR. If you struggle to write the "what changed" part in two sentences, the PR may contain too many things and should be split. Separate mechanical changes, like renames or formatting, from behavior changes, so reviewers can skim past the first quickly and focus on the second.
+You can only write a good description for a focused PR. If you struggle to fit the "what changed" part into two sentences, the PR may contain too many things, and you should split it. Keep mechanical changes, like renames or formatting, apart from changes in behavior. Then reviewers can skim the first kind quickly and focus on the second.
 
-Include a screenshot for a visual change and before and after results for a performance change. One real number is more convincing than three sentences of claims.
+Include a screenshot for a visual change, and before and after results for a performance change. One real number convinces people more than three sentences of claims.
 
 ## Summary
 
-- A PR description answers why, what changed, how to test, and the risk along with the rollback.
-- The why is the most useful part and the most often missing, because a diff never explains the reason.
-- Keep a short template in the repository, and check that its sections are present through CI.
-- A focused PR is easier to explain. Separate mechanical changes from behavior changes.
+A PR description answers four questions: why, what changed, how to test it, and what the risk is, along with the way to roll back. The why is the most useful part and the one that's missing most often, because a diff never explains the reason.
+
+Keep a short template in the repository, and let CI check that its sections are there. A focused PR is easier to explain, so keep mechanical changes apart from changes in behavior.

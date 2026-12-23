@@ -5,19 +5,19 @@ sidebar:
   order: 2
 ---
 
-A review comment that is technically right but delivered badly often leads to an argument, not a fix. How you deliver it decides whether your comment is applied gladly or taken with irritation.
+"You have spinach in your teeth" can be a kindness or an insult. It depends on how you say it. Review comments are the same. A comment that's technically right but badly delivered often starts an argument and fixes nothing. The way you say it decides whether the author is happy to use your comment or annoyed by it.
 
 ![Illustration for the chapter Giving Feedback That Gets Accepted](../../../assets/chapter-art/review-giving-feedback.svg)
 
 ## Critique the code, not the person
 
-Compare two comments about the same thing. "You always forget to handle errors" attacks the person and exaggerates. "This function doesn't handle network failures, so an order can be saved halfway" points at a specific problem and its consequence. The second one gives information, and the author can act on it right away.
+Compare two comments about the same thing. "You always forget to handle errors" attacks the person, and it exaggerates. "This function doesn't handle network failures, so an order can be saved halfway" points at a specific problem and shows what it leads to. The second one gives information, and the author can do something with it right away.
 
-A useful comment pattern has three parts: what you observed, why it matters, and a suggestion that can be acted on. A question is often better than an order: "what if this `fetch` fails in the middle of the transaction?" invites the author to think, but "add try/catch" can feel like being ordered around and may not be the best fix.
+A useful comment has three parts: what you noticed, why it matters, and a suggestion the author can act on. A question often works better than an order. "What if this `fetch` fails in the middle of the transaction?" invites the author to think. "Add try/catch" can feel like being ordered around, and it may not even be the best fix.
 
 ## Mark how mandatory it is
 
-Authors often don't know which comments are required and which are just taste, so they treat everything as equally heavy or equally light. Mark them with a prefix your team agrees on. The example below shows five comments on one PR, with prefixes that show which ones still block the merge.
+Authors often can't tell which comments are required and which are just taste. So they treat them all as equally heavy, or all as equally light. Mark your comments with a prefix that your team agrees on. The example below shows five comments on one PR, and the prefixes show which ones still block the merge.
 
 | Prefix | Comment | Blocks the merge? |
 | --- | --- | --- |
@@ -27,25 +27,24 @@ Authors often don't know which comments are required and which are just taste, s
 | nit | extra space on line 40 | No |
 | question | why is the timeout 30 seconds? | No, but it needs an answer |
 
-With those prefixes, the author knows exactly which two things must be settled, and the rest can be considered. Without prefixes, those five comments feel like five demands of equal weight.
+Now the author knows exactly which two things have to be settled, and can decide about the rest. Without prefixes, those five comments feel like five demands of the same weight.
 
 ## Praise what is good
 
-A review doesn't always have to be about problems. If there is an elegant solution or a careful test, say so. Not as small talk, but so the author knows what to repeat. People who only receive criticism learn to hide their work, but people who also receive specific recognition learn faster.
+A review doesn't always have to be about problems. If you see an elegant solution or a careful test, say so. This isn't small talk. It tells the author what to do again. People who only get criticism learn to hide their work, and people who also hear exactly what they did well learn faster.
 
 ## When to move off text
 
-If comments go back and forth more than twice about the same thing, stop. Text loses tone and is easy to misread. Have a short talk by call or in person, then write the outcome of the decision in the diff so the next reviewer understands.
+If comments about the same thing go back and forth more than twice, stop. Text loses your tone, and it's easy to misread. Have a short talk by call or in person. Then write down what you decided in the diff, so the next reviewer understands.
 
 ## When you are the one receiving
 
-Take feedback as information about your code, not a judgment of yourself. A few habits help: read all the comments before replying, ask what is meant if it isn't clear, and if you disagree, explain why with facts, not feelings. If the comment is right, just write "right, fixed" and do it. There is no need to defend yourself over something that is plainly wrong.
+When you get feedback, treat it as information about your code, not as a judgment of you. A few habits help. Read all the comments before you reply. Ask what someone means if it isn't clear. If you disagree, explain why with facts, not feelings. If the comment is right, just write "right, fixed" and do it. You don't need to defend something that's plainly wrong.
 
-Once in a while you are right and the reviewer is wrong. Say so politely and bring evidence, such as a test or a link to the documentation. A long argument is rarely won by volume.
+Once in a while you'll be right and the reviewer will be wrong. Say so politely, and bring evidence, such as a test or a link to the documentation. Being louder rarely wins a long argument.
 
 ## Summary
 
-- Critique the code and explain the consequence. A good comment has an observation, a reason, and a suggestion.
-- Mark how mandatory a comment is with prefixes like blocker, suggestion, nit, and question.
-- Praise what is good in a specific way, and move to a live conversation if comments go in circles.
-- When receiving, treat feedback as information, and push back with facts, not feelings.
+Criticize the code, not the person, and explain what the problem leads to. A good comment has an observation, a reason, and a suggestion. Use prefixes like blocker, suggestion, nit, and question, so the author knows what's required.
+
+Praise good work in a specific way, and talk live if the comments go in circles. When you're the one who gets feedback, treat it as information, and disagree with facts, not feelings.
